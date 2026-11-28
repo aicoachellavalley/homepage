@@ -372,6 +372,7 @@ const schemaGraph = {
   <div class="gar-v2-eyebrow">CHOOSE YOUR FUTURE</div>
   <h2 class="gar-v2-tiers-h">Start free. Build when you're ready.</h2>
 
+  <div class="gar-v2-offer-layout">
   <div class="gar-v2-tier-grid">
     <!-- TIER 0: Agent Visibility card -->
     <div class="gar-v2-tier-card">
@@ -420,6 +421,19 @@ const schemaGraph = {
       <a href={pricing.tiers[2].url} target="_blank" rel="noopener noreferrer" class="gar-v2-tier-cta">Book a conversation with Sat&nbsp;→</a>
       <button type="button" class="gar-v2-tier-inc" onclick="document.getElementById('inc-consulting').classList.add('on');return false;">What's included</button>
     </div>
+  </div>
+  <aside class="gr-hub-sidecar" aria-labelledby="gr-hub-sidecard-title">
+    <p class="gr-hub-sidecard-label">NEW FROM OPENAI</p>
+    <h3 id="gr-hub-sidecard-title">ChatGPT Business Hub</h3>
+    <p class="gr-hub-sidecard-summary">Eligible organizations can claim and update their information in ChatGPT. Explore it yourself, or have AICV help with the research and review.</p>
+    <div class="gr-hub-sidecard-bottom">
+      <div class="gr-hub-sidecard-divider" aria-hidden="true"></div>
+      <p class="gr-hub-sidecard-service">OPTIONAL AICV AUDIT &amp; REVIEW</p>
+      <div class="gr-hub-sidecard-price"><strong>$500</strong><span>one-time</span></div>
+      <a href="/chatgpt-business-hub/" class="gr-hub-sidecard-link">Explore Business Hub <span aria-hidden="true">↗</span></a>
+      <p class="gr-hub-sidecard-note">The $500 is for AICV assistance, not for using OpenAI's Business Hub.</p>
+    </div>
+  </aside>
   </div>
   <p class="purchase-match-note" id="purchase-match-note"><strong>Buying Agent Ready?</strong> <a href="/desks/join/">Check eligibility</a> and confirm your business before checkout. A place is free and is not what you are buying.</p>
   <p class="gar-v2-tier-note">We take on only as much work as we can deliver. Questions? Email <a href="mailto:sat@aicv.co">sat@aicv.co</a>.</p>
@@ -2540,13 +2554,13 @@ const schemaGraph = {
   .gr-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
-  /* Tiers: 4 compact flat cards */
+  /* Three Agent Ready tiers, with a separate OpenAI Business Hub sidecard */
   .gar-v2-tiers { background: var(--pine-mist); font-family: 'DM Sans', sans-serif; }
   .gar-v2-tiers-h { font-family: 'DM Sans', sans-serif; font-weight: 500; letter-spacing: -.01em; text-transform: none; color: var(--pine-dark); }
   .gar-v2-tier-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .gar-v2-tier-card { background: #fff; border: .5px solid rgba(18,43,34,.18); border-radius: 12px; padding: 22px; box-shadow: none; min-width: 0; }
   /* Share actual row sizes, including wrapped prices/buttons at browser zoom.
-     Each four-, two-, or one-card group aligns without fixed copy heights. */
+     Each three-, two-, or one-card group aligns without fixed copy heights. */
   @supports (grid-template-rows: subgrid) {
     .gar-v2-tier-card { grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
   }
@@ -2556,13 +2570,142 @@ const schemaGraph = {
   .gar-v2-tier-price-main { font-family: 'DM Sans', sans-serif; font-weight: 500; color: var(--pine-dark); }
   .gar-v2-tier-price-cadence { display: inline-block; white-space: nowrap; }
   /* Equal button height so 1-line ("Join Premium") and 2-line CTAs share a grid row,
-     keeping price + CTA baselines aligned across all four cards. */
+     keeping price + CTA baselines aligned across the three offers. */
   .gar-v2-tier-cta { background: var(--pine); color: #fff; border: none; min-height: 82px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; }
   .gar-v2-tier-cta:hover { background: var(--pine-dark); }
   .gar-v2-booking-btn { background: var(--pine); color: #fff; }
   .gr-cta-volt { background: var(--volt); color: var(--pine-dark); font-weight: 600; }
   .gr-cta-volt:hover { background: var(--volt); filter: brightness(.95); }
   .gr-starthere { display: inline-block; background: var(--pine-dark); color: #fff; font-size: .58rem; font-weight: 700; letter-spacing: .06em; padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+
+
+  /* Separate OpenAI informational sidecard — not a fourth AICV pricing tier. */
+  .gar-v2-offer-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 3.12fr) minmax(0, 1fr);
+    gap: clamp(20px, 2.4vw, 38px);
+    align-items: stretch;
+  }
+  .gar-v2-offer-layout .gar-v2-tier-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    min-width: 0;
+  }
+  .gr-hub-sidecar {
+    align-self: stretch;
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--pine-dark);
+    color: var(--snow);
+    border-left: 4px solid var(--volt);
+    border-radius: 12px;
+    padding: 26px 22px;
+    font-family: 'DM Sans', sans-serif;
+    min-width: 0;
+  }
+  .gr-hub-sidecard-label {
+    color: var(--volt);
+    font-size: .69rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    margin: 0 0 16px;
+  }
+  .gr-hub-sidecar h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(1.2rem, 1.5vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+    color: #fff;
+    margin: 0 0 16px;
+  }
+  .gr-hub-sidecar p:not(.gr-hub-sidecard-label) {
+    font-size: .87rem;
+    line-height: 1.6;
+    color: rgba(255,255,255,.84);
+    margin: 0 0 13px;
+  }
+  .gr-hub-sidecard-bottom { margin-top: auto; }
+  .gr-hub-sidecard-divider {
+    border-top: 1px dashed rgba(255,255,255,.36);
+    margin: 18px 0 18px;
+  }
+  .gr-hub-sidecar .gr-hub-sidecard-service {
+    font-size: .65rem !important;
+    color: rgba(255,255,255,.73) !important;
+    font-weight: 700;
+    letter-spacing: .08em;
+    margin: 0 0 7px !important;
+    line-height: 1.4;
+  }
+  .gr-hub-sidecard-price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 5px;
+    color: #fff;
+  }
+  .gr-hub-sidecard-price strong {
+    font-size: clamp(1.65rem, 2vw, 2.05rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -.035em;
+  }
+  .gr-hub-sidecard-price span { font-size: .82rem; color: rgba(255,255,255,.78); }
+  .gr-hub-sidecard-link {
+    color: var(--pine-dark);
+    background: var(--volt);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 13px;
+    text-decoration: none;
+    font-size: .84rem;
+    font-weight: 700;
+    margin: 22px 0 12px;
+    min-height: 48px;
+    border-radius: 4px;
+  }
+  .gr-hub-sidecard-link:hover { filter: brightness(.94); }
+  .gr-hub-sidecard-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .gr-hub-sidecar .gr-hub-sidecard-note {
+    font-size: .72rem !important;
+    line-height: 1.45 !important;
+    color: rgba(255,255,255,.68) !important;
+    margin: 0 !important;
+  }
+  /* Keep the sidecard beside the three offers in ordinary desktop windows.
+     At 1100–1299px, the site's generic 80% desktop measure is too narrow
+     for four readable cards, so this section alone uses a wider measure. */
+  @media (min-width: 1100px) and (max-width: 1299px) {
+    .gar-v2-tiers .gar-v2-inner { width: 92%; }
+  }
+  @media (max-width: 1024px) {
+    .gar-v2-offer-layout { grid-template-columns: 1fr; gap: 20px; }
+    .gar-v2-offer-layout .gar-v2-tier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gr-hub-sidecar {
+      align-self: start;
+      width: min(100%, 440px);
+      justify-self: end;
+      padding: 26px 24px;
+      gap: 0;
+    }
+    .gr-hub-sidecard-link { margin: 22px 0 16px; }
+  }
+  @media (max-width: 900px) {
+    .gar-v2-offer-layout .gar-v2-tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .gar-v2-offer-layout .gar-v2-tier-grid { grid-template-columns: 1fr; }
+    .gr-hub-sidecar {
+      width: 100%;
+      margin-top: 4px;
+      padding: 24px 22px;
+    }
+    .gr-hub-sidecard-link { min-height: 48px; }
+  }
 
   /* Condensed persuasion */
   .gr-why { background: var(--pine-tint); padding: 48px 0; }
