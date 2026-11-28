@@ -2550,13 +2550,13 @@ const schemaGraph = {
   .gr-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
-  /* Tiers: 4 compact flat cards */
+  /* Three Agent Ready tiers, with a separate OpenAI Business Hub sidecard */
   .gar-v2-tiers { background: var(--pine-mist); font-family: 'DM Sans', sans-serif; }
   .gar-v2-tiers-h { font-family: 'DM Sans', sans-serif; font-weight: 500; letter-spacing: -.01em; text-transform: none; color: var(--pine-dark); }
   .gar-v2-tier-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .gar-v2-tier-card { background: #fff; border: .5px solid rgba(18,43,34,.18); border-radius: 12px; padding: 22px; box-shadow: none; min-width: 0; }
   /* Share actual row sizes, including wrapped prices/buttons at browser zoom.
-     Each four-, two-, or one-card group aligns without fixed copy heights. */
+     Each three-, two-, or one-card group aligns without fixed copy heights. */
   @supports (grid-template-rows: subgrid) {
     .gar-v2-tier-card { grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
   }
@@ -2566,7 +2566,7 @@ const schemaGraph = {
   .gar-v2-tier-price-main { font-family: 'DM Sans', sans-serif; font-weight: 500; color: var(--pine-dark); }
   .gar-v2-tier-price-cadence { display: inline-block; white-space: nowrap; }
   /* Equal button height so 1-line ("Join Premium") and 2-line CTAs share a grid row,
-     keeping price + CTA baselines aligned across all four cards. */
+     keeping price + CTA baselines aligned across the three offers. */
   .gar-v2-tier-cta { background: var(--pine); color: #fff; border: none; min-height: 82px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; }
   .gar-v2-tier-cta:hover { background: var(--pine-dark); }
   .gar-v2-booking-btn { background: var(--pine); color: #fff; }
