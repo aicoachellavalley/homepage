@@ -1,5 +1,5 @@
 {
-  "$comment": "Identity facts rendered VISIBLY on /about/ (key facts list, team, FAQ). Added 2026-09-22. These values already existed in the Organization JSON-LD on index.astro and get-agent-ready.astro and in llms.txt.ts; this file does not add a claim, it gives the visible page one source. index.astro and get-agent-ready.astro still carry their own literals, so scripts/about.test.mjs fails the build if either disagrees with this file. Do not add Notable Clients / Customers Served / Competitors rows here: only facts with a record behind them go on an identity surface. DESCRIPTION (added 2026-09-22, founder positioning: AICV is a decision engine) is the one Organization description: index.astro, get-agent-ready.astro and about.astro all read it. Change it HERE.",
+  "$comment": "Identity facts rendered VISIBLY on /about/ (key facts list, team, FAQ). Added 2026-09-22. These values already existed in the Organization JSON-LD on index.astro and get-agent-ready.astro and in llms.txt.ts; this file does not add a claim, it gives the visible page one source. index.astro and get-agent-ready.astro still carry their own literals, so scripts/about.test.mjs fails the build if either disagrees with this file. Do not add Notable Clients / Customers Served / Competitors rows here: only facts with a record behind them go on an identity surface. DESCRIPTION (added 2026-09-22, founder positioning: AICV is a decision engine) is the one Organization description: index.astro, get-agent-ready.astro and about.astro all read it. Change it HERE. LINKS vs SAMEAS (Phase 1A, 2026-11-28): `links` is the visible Elsewhere list on /about/; `sameAs` is the identity claim in JSON-LD and lists ONLY accounts that ARE this organization. aicv.news and aicoachellavalley.org are separate organizations (AI Coachella Valley, the DCF-sponsored project, and its publication), so they are links, never sameAs.",
   "name": "AI Coachella Valley",
   "alternateName": "AICV",
   "description": "AI Coachella Valley (AICV) is the Coachella Valley's decision engine for the agentic internet. We publish dated, sourced research and agent-readable business profiles so people, AI agents and assistants can decide where to visit, live and build in the valley. AICV is a product and service of SunshineFM LLC.",
@@ -36,7 +36,12 @@
     "Indio",
     "Coachella"
   ],
-  "social": [
+  "sameAs": [
+    "https://x.com/CoachellaAI",
+    "https://github.com/aicoachellavalley",
+    "https://sunshinefm.beehiiv.com"
+  ],
+  "links": [
     {
       "label": "X",
       "href": "https://x.com/CoachellaAI"

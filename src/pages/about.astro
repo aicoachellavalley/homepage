@@ -123,7 +123,7 @@ const schemaGraph = {
         "containsPlace": org.cities.map((name) => ({ "@type": "City", name }))
       },
       "contactPoint": { "@type": "ContactPoint", "email": org.email, "contactType": "general inquiries" },
-      "sameAs": org.social.map((s) => s.href)
+      "sameAs": org.sameAs
     },
     {
       "@type": "FAQPage",
@@ -318,7 +318,7 @@ const schemaGraph = {
       <dt>Research published</dt><dd>{fmt(reportCount)} reports and {fmt(briefCount)} intelligence briefs</dd>
       <dt>Businesses mapped</dt><dd>{fmt(businessesMapped)} Coachella Valley businesses</dd>
       <dt>Contact</dt><dd><a href={`mailto:${org.email}`} class="ab-inline-link">{org.email}</a></dd>
-      <dt>Elsewhere</dt><dd>{org.social.map((s, i) => <><a href={s.href} class="ab-inline-link">{s.label}</a>{i < org.social.length - 1 && <span class="ab-sep"> · </span>}</>)}</dd>
+      <dt>Elsewhere</dt><dd>{org.links.map((s, i) => <><a href={s.href} class="ab-inline-link">{s.label}</a>{i < org.links.length - 1 && <span class="ab-sep"> · </span>}</>)}</dd>
     </dl>
   </div>
 </section>

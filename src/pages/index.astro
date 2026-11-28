@@ -90,6 +90,7 @@ const llcSchema = {
 const orgSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://aicoachellavalley.com/#organization",
   "name": "AI Coachella Valley",
   "alternateName": "AICV",
   "parentOrganization": { "@id": "https://aicoachellavalley.com/#llc" },
@@ -148,8 +149,7 @@ const orgSchema = {
   "sameAs": [
     "https://x.com/CoachellaAI",
     "https://github.com/aicoachellavalley",
-    "https://sunshinefm.beehiiv.com",
-    "https://aicoachellavalley.org"
+    "https://sunshinefm.beehiiv.com"
   ]
 };
 
@@ -159,10 +159,7 @@ const webSiteSchema = {
   "name": "AI Coachella Valley",
   "url": "https://aicoachellavalley.com",
   "description": "The intelligence network for the Coachella Valley. Built for agents. Powered by humans. AI Coachella Valley helps businesses, venues, institutions, and civic assets become easier for AI systems to understand, cite, and route. AICV provides structured regional nodes, intelligence briefs and reports, and Agent Preview — a free diagnostic that shows how visible any website is to AI agents.",
-  "publisher": {
-    "@type": "Organization",
-    "name": "AI Coachella Valley"
-  }
+  "publisher": { "@id": "https://aicoachellavalley.com/#organization" }
 };
 
 /* SERVICE (rewritten 2026-09-22). This block described two FREE services
@@ -252,11 +249,7 @@ const personSchema = {
   "@type": "Person",
   "name": "Sat Singh",
   "jobTitle": "Founder",
-  "worksFor": {
-    "@type": "Organization",
-    "name": "AI Coachella Valley",
-    "url": "https://aicoachellavalley.com"
-  },
+  "worksFor": { "@id": "https://aicoachellavalley.com/#organization" },
   "url": "https://aicoachellavalley.com",
   "email": "sat@aicv.co",
   "sameAs": [
