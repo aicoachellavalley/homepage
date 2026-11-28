@@ -372,6 +372,7 @@ const schemaGraph = {
   <div class="gar-v2-eyebrow">CHOOSE YOUR FUTURE</div>
   <h2 class="gar-v2-tiers-h">Start free. Build when you're ready.</h2>
 
+  <div class="gar-v2-offer-layout">
   <div class="gar-v2-tier-grid">
     <!-- TIER 0: Agent Visibility card -->
     <div class="gar-v2-tier-card">
@@ -420,6 +421,15 @@ const schemaGraph = {
       <a href={pricing.tiers[2].url} target="_blank" rel="noopener noreferrer" class="gar-v2-tier-cta">Book a conversation with Sat&nbsp;→</a>
       <button type="button" class="gar-v2-tier-inc" onclick="document.getElementById('inc-consulting').classList.add('on');return false;">What's included</button>
     </div>
+  </div>
+  <aside class="gr-hub-sidecar" aria-labelledby="gr-hub-sidecard-title">
+    <p class="gr-hub-sidecard-label">NEW FROM OPENAI</p>
+    <h3 id="gr-hub-sidecard-title">ChatGPT Business Hub</h3>
+    <p>Eligible organizations can now verify a listing and request updates to their information in ChatGPT.</p>
+    <p>Explore it yourself—or see how AICV can help with an audit and review.</p>
+    <a href="/chatgpt-business-hub/" class="gr-hub-sidecard-link">Explore Business Hub <span aria-hidden="true">↗</span></a>
+    <p class="gr-hub-sidecard-note">A separate OpenAI feature. AICV assistance is optional.</p>
+  </aside>
   </div>
   <p class="purchase-match-note" id="purchase-match-note"><strong>Buying Agent Ready?</strong> <a href="/desks/join/">Check eligibility</a> and confirm your business before checkout. A place is free and is not what you are buying.</p>
   <p class="gar-v2-tier-note">We take on only as much work as we can deliver. Questions? Email <a href="mailto:sat@aicv.co">sat@aicv.co</a>.</p>
@@ -2563,6 +2573,85 @@ const schemaGraph = {
   .gr-cta-volt { background: var(--volt); color: var(--pine-dark); font-weight: 600; }
   .gr-cta-volt:hover { background: var(--volt); filter: brightness(.95); }
   .gr-starthere { display: inline-block; background: var(--pine-dark); color: #fff; font-size: .58rem; font-weight: 700; letter-spacing: .06em; padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+
+
+  /* Separate OpenAI informational sidecard — not a fourth AICV pricing tier. */
+  .gar-v2-offer-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, .92fr);
+    gap: clamp(20px, 2.4vw, 38px);
+    align-items: start;
+  }
+  .gar-v2-offer-layout .gar-v2-tier-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    min-width: 0;
+  }
+  .gr-hub-sidecar {
+    align-self: start;
+    margin-top: 34px;
+    background: var(--pine-dark);
+    color: var(--snow);
+    border-left: 4px solid var(--volt);
+    border-radius: 0 10px 10px 0;
+    padding: 26px 22px;
+    font-family: 'DM Sans', sans-serif;
+    min-width: 0;
+  }
+  .gr-hub-sidecard-label {
+    color: var(--volt);
+    font-size: .69rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    margin: 0 0 16px;
+  }
+  .gr-hub-sidecar h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(1.2rem, 1.5vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+    color: #fff;
+    margin: 0 0 18px;
+  }
+  .gr-hub-sidecar p:not(.gr-hub-sidecard-label) {
+    font-size: .87rem;
+    line-height: 1.6;
+    color: rgba(255,255,255,.84);
+    margin: 0 0 13px;
+  }
+  .gr-hub-sidecard-link {
+    color: var(--pine-dark);
+    background: var(--volt);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 13px;
+    text-decoration: none;
+    font-size: .84rem;
+    font-weight: 700;
+    margin: 22px 0 16px;
+    border-radius: 4px;
+  }
+  .gr-hub-sidecard-link:hover { filter: brightness(.94); }
+  .gr-hub-sidecard-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .gr-hub-sidecar .gr-hub-sidecard-note {
+    font-size: .73rem !important;
+    color: rgba(255,255,255,.64) !important;
+    margin: 0 !important;
+  }
+  @media (max-width: 1199px) {
+    .gar-v2-offer-layout { grid-template-columns: 1fr; gap: 20px; }
+    .gar-v2-offer-layout .gar-v2-tier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gr-hub-sidecar { margin-top: 10px; width: min(100%, 440px); justify-self: end; }
+  }
+  @media (max-width: 900px) {
+    .gar-v2-offer-layout .gar-v2-tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .gar-v2-offer-layout .gar-v2-tier-grid { grid-template-columns: 1fr; }
+    .gr-hub-sidecar { width: 100%; margin-top: 6px; }
+  }
 
   /* Condensed persuasion */
   .gr-why { background: var(--pine-tint); padding: 48px 0; }
