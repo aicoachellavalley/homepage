@@ -425,10 +425,14 @@ const schemaGraph = {
   <aside class="gr-hub-sidecar" aria-labelledby="gr-hub-sidecard-title">
     <p class="gr-hub-sidecard-label">NEW FROM OPENAI</p>
     <h3 id="gr-hub-sidecard-title">ChatGPT Business Hub</h3>
-    <p>Eligible organizations can now verify a listing and request updates to their information in ChatGPT.</p>
-    <p>Explore it yourself—or see how AICV can help with an audit and review.</p>
-    <a href="/chatgpt-business-hub/" class="gr-hub-sidecard-link">Explore Business Hub <span aria-hidden="true">↗</span></a>
-    <p class="gr-hub-sidecard-note">A separate OpenAI feature. AICV assistance is optional.</p>
+    <p class="gr-hub-sidecard-summary">Eligible organizations can claim and update their information in ChatGPT. Explore it yourself, or have AICV help with the research and review.</p>
+    <div class="gr-hub-sidecard-bottom">
+      <div class="gr-hub-sidecard-divider" aria-hidden="true"></div>
+      <p class="gr-hub-sidecard-service">OPTIONAL AICV AUDIT &amp; REVIEW</p>
+      <div class="gr-hub-sidecard-price"><strong>$500</strong><span>one-time</span></div>
+      <a href="/chatgpt-business-hub/" class="gr-hub-sidecard-link">Explore Business Hub <span aria-hidden="true">↗</span></a>
+      <p class="gr-hub-sidecard-note">The $500 is for AICV assistance, not for using OpenAI's Business Hub.</p>
+    </div>
   </aside>
   </div>
   <p class="purchase-match-note" id="purchase-match-note"><strong>Buying Agent Ready?</strong> <a href="/desks/join/">Check eligibility</a> and confirm your business before checkout. A place is free and is not what you are buying.</p>
@@ -2594,7 +2598,7 @@ const schemaGraph = {
     background: var(--pine-dark);
     color: var(--snow);
     border-left: 4px solid var(--volt);
-    border-radius: 0 10px 10px 0;
+    border-radius: 12px;
     padding: 26px 22px;
     font-family: 'DM Sans', sans-serif;
     min-width: 0;
@@ -2613,7 +2617,7 @@ const schemaGraph = {
     line-height: 1.25;
     letter-spacing: -.02em;
     color: #fff;
-    margin: 0 0 18px;
+    margin: 0 0 16px;
   }
   .gr-hub-sidecar p:not(.gr-hub-sidecard-label) {
     font-size: .87rem;
@@ -2621,6 +2625,34 @@ const schemaGraph = {
     color: rgba(255,255,255,.84);
     margin: 0 0 13px;
   }
+  .gr-hub-sidecard-bottom { margin-top: auto; }
+  .gr-hub-sidecard-divider {
+    border-top: 1px dashed rgba(255,255,255,.36);
+    margin: 18px 0 18px;
+  }
+  .gr-hub-sidecar .gr-hub-sidecard-service {
+    font-size: .65rem !important;
+    color: rgba(255,255,255,.73) !important;
+    font-weight: 700;
+    letter-spacing: .08em;
+    margin: 0 0 7px !important;
+    line-height: 1.4;
+  }
+  .gr-hub-sidecard-price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 5px;
+    color: #fff;
+  }
+  .gr-hub-sidecard-price strong {
+    font-size: clamp(1.65rem, 2vw, 2.05rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -.035em;
+  }
+  .gr-hub-sidecard-price span { font-size: .82rem; color: rgba(255,255,255,.78); }
   .gr-hub-sidecard-link {
     color: var(--pine-dark);
     background: var(--volt);
@@ -2632,15 +2664,16 @@ const schemaGraph = {
     text-decoration: none;
     font-size: .84rem;
     font-weight: 700;
-    margin: auto 0 16px;
+    margin: 22px 0 12px;
     min-height: 48px;
     border-radius: 4px;
   }
   .gr-hub-sidecard-link:hover { filter: brightness(.94); }
   .gr-hub-sidecard-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   .gr-hub-sidecar .gr-hub-sidecard-note {
-    font-size: .73rem !important;
-    color: rgba(255,255,255,.64) !important;
+    font-size: .72rem !important;
+    line-height: 1.45 !important;
+    color: rgba(255,255,255,.68) !important;
     margin: 0 !important;
   }
   /* Keep the sidecard beside the three offers in ordinary desktop windows.
