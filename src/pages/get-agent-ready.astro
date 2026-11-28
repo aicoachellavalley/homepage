@@ -2578,7 +2578,7 @@ const schemaGraph = {
   /* Separate OpenAI informational sidecard — not a fourth AICV pricing tier. */
   .gar-v2-offer-layout {
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, .92fr);
+    grid-template-columns: minmax(0, 3.12fr) minmax(0, 1fr);
     gap: clamp(20px, 2.4vw, 38px);
     align-items: stretch;
   }
@@ -2643,7 +2643,13 @@ const schemaGraph = {
     color: rgba(255,255,255,.64) !important;
     margin: 0 !important;
   }
-  @media (max-width: 1199px) {
+  /* Keep the sidecard beside the three offers in ordinary desktop windows.
+     At 1100–1299px, the site's generic 80% desktop measure is too narrow
+     for four readable cards, so this section alone uses a wider measure. */
+  @media (min-width: 1100px) and (max-width: 1299px) {
+    .gar-v2-tiers .gar-v2-inner { width: 92%; }
+  }
+  @media (max-width: 1024px) {
     .gar-v2-offer-layout { grid-template-columns: 1fr; gap: 20px; }
     .gar-v2-offer-layout .gar-v2-tier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .gr-hub-sidecar {
