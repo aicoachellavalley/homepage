@@ -2580,15 +2580,17 @@ const schemaGraph = {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, .92fr);
     gap: clamp(20px, 2.4vw, 38px);
-    align-items: start;
+    align-items: stretch;
   }
   .gar-v2-offer-layout .gar-v2-tier-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     min-width: 0;
   }
   .gr-hub-sidecar {
-    align-self: start;
-    margin-top: 34px;
+    align-self: stretch;
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
     background: var(--pine-dark);
     color: var(--snow);
     border-left: 4px solid var(--volt);
@@ -2630,7 +2632,8 @@ const schemaGraph = {
     text-decoration: none;
     font-size: .84rem;
     font-weight: 700;
-    margin: 22px 0 16px;
+    margin: auto 0 16px;
+    min-height: 48px;
     border-radius: 4px;
   }
   .gr-hub-sidecard-link:hover { filter: brightness(.94); }
@@ -2643,14 +2646,26 @@ const schemaGraph = {
   @media (max-width: 1199px) {
     .gar-v2-offer-layout { grid-template-columns: 1fr; gap: 20px; }
     .gar-v2-offer-layout .gar-v2-tier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .gr-hub-sidecar { margin-top: 10px; width: min(100%, 440px); justify-self: end; }
+    .gr-hub-sidecar {
+      align-self: start;
+      width: min(100%, 440px);
+      justify-self: end;
+      padding: 26px 24px;
+      gap: 0;
+    }
+    .gr-hub-sidecard-link { margin: 22px 0 16px; }
   }
   @media (max-width: 900px) {
     .gar-v2-offer-layout .gar-v2-tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 560px) {
     .gar-v2-offer-layout .gar-v2-tier-grid { grid-template-columns: 1fr; }
-    .gr-hub-sidecar { width: 100%; margin-top: 6px; }
+    .gr-hub-sidecar {
+      width: 100%;
+      margin-top: 4px;
+      padding: 24px 22px;
+    }
+    .gr-hub-sidecard-link { min-height: 48px; }
   }
 
   /* Condensed persuasion */
