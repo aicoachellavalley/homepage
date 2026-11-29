@@ -1,0 +1,136 @@
+{
+  "checked_at": "2026-11-29",
+  "method": "Web-reader retrieval and official indexed directory record; reader may use cached pages. Reachability is not transaction success.",
+  "checks": [
+    {
+      "url": "https://www.cde.ca.gov/SchoolDirectory/details?cdscode=33671736976856",
+      "result": "official-index-only",
+      "scope": "Indexed CDE record: Closed June 30, 2026; directory update July 8. Detail redirected to sd.cde.ca.gov and was inaccessible. KESQ June 5 closure report corroborates; not substituted for state record."
+    },
+    {
+      "url": "https://www.pvs.org",
+      "result": "readable",
+      "scope": "Historical marketing remains; not operating-status evidence."
+    },
+    {
+      "url": "https://www.pvs.org/admissions",
+      "result": "404",
+      "scope": "Withdraw obsolete admissions handoff; do not replace with another admissions form."
+    },
+    {
+      "url": "https://collegeofthedesert.edu/students/edge/pledge-for-all.php",
+      "result": "readable",
+      "scope": "Phased eligibility; next application March 1, 2027."
+    },
+    {
+      "url": "https://flypsp.com/parking-transportation/",
+      "result": "readable",
+      "scope": "Nearby SunLine stops; Amtrak Thruway and Basin Transit listed."
+    },
+    {
+      "url": "https://flypsp.com/ground-transportation/",
+      "result": "unavailable",
+      "scope": "Exploratory URL inaccessible; not a confirmed broken repository link."
+    },
+    {
+      "url": "https://www.sunline.org/services/sunbus/routes-and-schedules",
+      "result": "redirect-readable",
+      "scope": "Resolves to /services/sun-bus/routes-and-schedules; schedules effective September 6, 2026."
+    },
+    {
+      "url": "https://www.indio.org/departments/economic-development/indio-business-connect",
+      "result": "403",
+      "scope": "Retrieval blocked; do not classify as dead or renew review date."
+    },
+    {
+      "url": "https://cvwbc.org/business-counseling/",
+      "result": "readable",
+      "scope": "Current list: Indio, Palm Desert, Cathedral City; intake confirms specific location."
+    },
+    {
+      "url": "https://calendly.com/cvwbc-info",
+      "result": "js-shell",
+      "scope": "Linked by official CVWBC page and resolves; no appointment availability or completed form verified."
+    },
+    {
+      "url": "https://ociesmallbusiness.org/schedule-an-appointment/",
+      "result": "readable",
+      "scope": "Intake pathway remains; no form submitted."
+    },
+    {
+      "url": "https://rlce.csusb.edu/pderc",
+      "result": "readable",
+      "scope": "Official resource hub links Book ERC Spaces; does not establish UCR relocation."
+    },
+    {
+      "url": "https://erc.proximity.app/resources",
+      "result": "readable",
+      "scope": "Official linked resources page; no availability search or booking performed."
+    },
+    {
+      "url": "https://www.thehivecoworking.com/memberships",
+      "result": "readable",
+      "scope": "Information and official booking link remain; placeholder text remains. No pricing refresh."
+    },
+    {
+      "url": "https://www.fusionworkplaces.com/locations/palm-desert-ca/",
+      "result": "readable",
+      "scope": "Operator page and Palm Desert member portal link remain; no booking submitted."
+    },
+    {
+      "url": "https://www.regus.com/en/us/6794",
+      "result": "readable",
+      "scope": "Named center page remains."
+    },
+    {
+      "url": "https://www.ritzcarlton.com/en/hotels/pspps-the-ritz-carlton-rancho-mirage/events/",
+      "result": "readable",
+      "scope": "Meeting/group inquiry landing page only; capacities, prices, availability and contracts not reverified."
+    },
+    {
+      "url": "https://www.hyattindianwells.com/gather/meetings",
+      "result": "readable",
+      "scope": "Meeting/group inquiry landing page only; capacities, prices, availability and contracts not reverified."
+    },
+    {
+      "url": "https://sensei.com/retreats/porcupine-creek/group-inquiries/",
+      "result": "readable",
+      "scope": "Meeting/group inquiry landing page only; capacities, prices, availability and contracts not reverified."
+    },
+    {
+      "url": "https://www.hotelpaseo.com/meetings-weddings/start-planning/",
+      "result": "readable",
+      "scope": "Meeting/group inquiry landing page only; capacities, prices, availability and contracts not reverified."
+    },
+    {
+      "url": "https://www.parkerpalmsprings.com/events",
+      "result": "readable",
+      "scope": "Meeting/group inquiry landing page only; capacities, prices, availability and contracts not reverified."
+    },
+    {
+      "url": "https://www.marriott.com/en-us/hotels/ctdca-jw-marriott-desert-springs-resort-and-spa/events/",
+      "result": "readable",
+      "scope": "Meeting/group inquiry landing page only; capacities, prices, availability and contracts not reverified."
+    },
+    {
+      "url": "https://aicoachellavalley.com/plan-team-retreat/",
+      "result": "readable",
+      "scope": "Public journey destination retrieved through web reader; interactive behavior not independently browser-tested."
+    },
+    {
+      "url": "https://aicoachellavalley.com/choose-workspace/",
+      "result": "readable",
+      "scope": "Public journey destination retrieved through web reader; interactive behavior not independently browser-tested."
+    },
+    {
+      "url": "https://aicoachellavalley.com/nodes/coachella-valley-intelligence-index/",
+      "result": "readable",
+      "scope": "Public journey destination retrieved through web reader; interactive behavior not independently browser-tested."
+    },
+    {
+      "url": "https://aicoachellavalley.com/nodes/palm-desert-economic-development/",
+      "result": "readable",
+      "scope": "Public journey destination retrieved through web reader; interactive behavior not independently browser-tested."
+    }
+  ]
+}

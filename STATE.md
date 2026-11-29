@@ -2,6 +2,16 @@
 
 > Operational state only. Strategic state lives in `aicv-playbook/STATE.md`.
 
+## 2026-11-29 — Regional factual corrections staged for review
+
+Draft branch `review/regional-nodes-2026-11-29`, based on `55f4475`.
+79 nodes, 178 briefs, 15 reports; no additions. PVS closure, COD phased
+tuition eligibility, PSP transit and CVWBC geography corrections. Original
+review/measurement dates and 90-day safeguard retained. Full proposal and
+source receipts: `research/regional-node-review-2026-11-29.md`.
+Build: 203 passed, one skipped; all postbuild gates pass. Not merged or
+published; Sat review required.
+
 ## 2026-11-06 — CV Giving Day node corrected and LIVE (Sat's go)
 
 Branch `cv-giving-day-2027` from origin/main `44e9d17`. `/nodes/cv-giving-day/`
