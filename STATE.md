@@ -2,15 +2,22 @@
 
 > Operational state only. Strategic state lives in `aicv-playbook/STATE.md`.
 
-## 2026-11-29 — Regional factual corrections staged for review
+## 2026-11-29 — Regional factual corrections approved for release
 
-Draft branch `review/regional-nodes-2026-11-29`, based on `55f4475`.
+Sat authorized the suggested corrections on November 29. PR #13,
+`review/regional-nodes-2026-11-29`, is based on `55f4475`; reviewed content
+commit `36bbc50`, validation receipt commit `06702a1`.
 79 nodes, 178 briefs, 15 reports; no additions. PVS closure, COD phased
 tuition eligibility, PSP transit and CVWBC geography corrections. Original
 review/measurement dates and 90-day safeguard retained. Full proposal and
 source receipts: `research/regional-node-review-2026-11-29.md`.
-Build: 203 passed, one skipped; all postbuild gates pass. Not merged or
-published; Sat review required.
+Build: 203 passed, one skipped; all postbuild gates pass. GitHub Actions and
+Cloudflare preview succeeded at `06702a1`. The unchanged SDK verifier's
+date-equality limitation and qualified supplemental result are recorded in
+the review receipt. Release proceeds through the Git-connected main branch;
+production verification follows deployment. Broader journey pages, expired
+node reverification and the separate historical business preview amendment
+remain outside this factual correction release.
 
 ## 2026-11-06 — CV Giving Day node corrected and LIVE (Sat's go)
 

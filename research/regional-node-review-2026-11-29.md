@@ -1,7 +1,7 @@
 # Regional node review — November 29, 2026
 
 Base: main `55f4475ccb8e9649d12a3844172dd96d5fc257fb`.
-Focused factual draft; no merge, production deployment, submissions or outreach authorized.
+Focused factual review. Sat authorized applying the suggested corrections on November 29 after the preview below. Release is limited to the four factual corrections in PR #13; broader journey work, submissions and outreach are not included.
 
 ## Proposal and staged corrections
 
@@ -12,7 +12,7 @@ Focused factual draft; no merge, production deployment, submissions or outreach 
 
 Full receipts: `regional-node-source-checks-2026-11-29.json`. These are targeted desk checks, not facility inspections, operator attestations or a census remeasurement. Web-reader results may be cached; an accessible landing page does not prove a form can be submitted or a booking completed. No hours, menu, inventory or promotional offer maintenance was performed. No assistant-citation outcomes are promised.
 
-## Journey assessment and decisions for Sat
+## Journey assessment and separate follow-up decisions
 
 | Stage | Observed destination | Recommendation / decision |
 | --- | --- | --- |
