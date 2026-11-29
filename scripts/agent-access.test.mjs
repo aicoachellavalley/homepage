@@ -95,7 +95,7 @@ test('network error still re-enables form', async () => {
 });
 test('merchant scope stays explicit and free tool no longer advertises a score', () => {
   assert.doesNotMatch(page, /owner-assisted SAT review/);
-  assert.match(page, /\$500 Agent Ready purchase does not include a Cloudflare account audit/);
+  assert.doesNotMatch(page, /\$500|Agent Ready purchase/);
   assert.doesNotMatch(page.match(/tooldescription="[^"]*"/)[0], /returns an agent-readiness score/);
   assert.match(page, /id="agent-access"/);
 });

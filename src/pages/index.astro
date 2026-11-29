@@ -4,7 +4,6 @@ import Base from '../layouts/Base.astro';
 import briefsData from '../../public/briefs.json';
 import reportsData from '../../public/reports.json';
 import corpus from '../data/corpus.json';
-import pricing from '../data/pricing.json';
 import org from '../data/org.json';
 import deployed from '../data/previews-deployed.json';
 import { latestFromAicvNews, AICV_NEWS } from '../lib/aicv-news';
@@ -79,20 +78,13 @@ const ogImage = 'https://aicoachellavalley.com/learn-to-get-agent-ready-blueprin
  * aiqna/index.astro, so consumers resolve all three to ONE entity. Restated
  * per document because JSON-LD is processed per document. AICV is a brand,
  * not a legal entity; legalName belongs to the LLC, never to AICV. */
-const llcSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": "https://aicoachellavalley.com/#llc",
-  "name": "SunshineFM LLC",
-  "legalName": "SunshineFM LLC"
-};
-
 const orgSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://aicoachellavalley.com/#organization",
   "name": "AI Coachella Valley",
   "alternateName": "AICV",
-  "parentOrganization": { "@id": "https://aicoachellavalley.com/#llc" },
+  "parentOrganization": { "@type": "Organization", "name": "Desert Community Foundation", "url": "https://desertfoundation.org" },
   "url": "https://aicoachellavalley.com",
   "logo": "https://aicoachellavalley.com/logo.png",
   "description": org.description,
@@ -147,9 +139,7 @@ const orgSchema = {
   },
   "sameAs": [
     "https://x.com/CoachellaAI",
-    "https://github.com/aicoachellavalley",
-    "https://sunshinefm.beehiiv.com",
-    "https://aicoachellavalley.org"
+    "https://github.com/aicoachellavalley"
   ]
 };
 
@@ -159,17 +149,13 @@ const webSiteSchema = {
   "name": "AI Coachella Valley",
   "url": "https://aicoachellavalley.com",
   "description": "The intelligence network for the Coachella Valley. Built for agents. Powered by humans. AI Coachella Valley helps businesses, venues, institutions, and civic assets become easier for AI systems to understand, cite, and route. AICV provides structured regional nodes, intelligence briefs and reports, and Agent Preview — a free diagnostic that shows how visible any website is to AI agents.",
-  "publisher": {
-    "@type": "Organization",
-    "name": "AI Coachella Valley"
-  }
+  "publisher": { "@id": "https://aicoachellavalley.com/#organization" }
 };
 
 /* SERVICE (rewritten 2026-09-22). This block described two FREE services
  * ("Get Included" node profiles and "Submit a Brief") that no longer exist,
  * contradicting the paid ladder on /get-agent-ready/. Offers now derive from
  * src/data/pricing.json, the pricing single source, so they cannot drift. */
-const readyTier = pricing.tiers.find((t) => t.id === 'agent-ready');
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -177,19 +163,15 @@ const serviceSchema = {
   "url": "https://aicoachellavalley.com/get-agent-ready/",
   "provider": { "@id": "https://aicoachellavalley.com/#organization" },
   "serviceType": "AI agent readiness for Coachella Valley businesses",
-  "description": "AI Coachella Valley helps Coachella Valley businesses become readable to AI assistants and agents. It starts with Agent Preview, a free check of how an AI agent reads one public web page, and continues with Agent Ready, which builds the business a Minimum Viable Agent (MVA): an agent-readable public profile on the AICV network. Inclusion in AICV research is never for sale.",
+  "description": "AI Coachella Valley helps Coachella Valley businesses become readable to AI assistants and agents with two free tools: Agent Preview, a free check of how an AI agent reads one public web page, and a free do-it-yourself guide to ChatGPT's Business Hub.",
   "areaServed": {
     "@type": "Place",
     "name": "Coachella Valley, California"
   },
-  "offers": pricing.tiers.map((t) => ({
-    "@type": "Offer",
-    "name": t.name,
-    "price": (t.onetime || t.annual).toFixed(2),
-    "priceCurrency": "USD",
-    "description": `${t.blurb} ${t.price_main}${t.price_sub ? `, ${t.price_sub}` : ''}.`,
-    "url": "https://aicoachellavalley.com/get-agent-ready/"
-  }))
+  "offers": [
+    { "@type": "Offer", "name": "Check Your Visibility", "price": "0.00", "priceCurrency": "USD", "url": "https://aicoachellavalley.com/get-agent-ready/#diagnostic" },
+    { "@type": "Offer", "name": "Do It Yourself ChatGPT Business Hub", "price": "0.00", "priceCurrency": "USD", "url": "https://aicoachellavalley.com/chatgpt-business-hub/" }
+  ]
 };
 
 const faqSchema = {
@@ -217,7 +199,7 @@ const faqSchema = {
       "name": "Who built Agent Preview?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Agent Preview was built by AI Coachella Valley (AICV), founded by Sat Singh and based in Palm Desert, serving the nine cities of the Coachella Valley. AICV is a product and service of SunshineFM LLC."
+        "text": "Agent Preview was built by AI Coachella Valley (AICV), founded by Sat Singh and based in Palm Desert, serving the nine cities of the Coachella Valley. AICV is a fiscally sponsored project of Desert Community Foundation."
       }
     },
     {
@@ -233,7 +215,7 @@ const faqSchema = {
       "name": "How does a business get included in the AI Coachella Valley network?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": `No application is needed, and inclusion in AICV research is never for sale: each census counts every business AICV can find in a category. A business that wants its own agent-readable profile, a Minimum Viable Agent (MVA), can buy ${readyTier.name} for ${readyTier.price_main} at aicoachellavalley.com/get-agent-ready/. Questions go to sat@aicv.co.`
+        "text": `No application is needed, and inclusion in AICV research is never for sale: each census counts every business AICV can find in a category. A business can check how AI agents read its website for free at aicoachellavalley.com/get-agent-ready/. Questions go to sat@aicv.co.`
       }
     },
     {
@@ -252,11 +234,7 @@ const personSchema = {
   "@type": "Person",
   "name": "Sat Singh",
   "jobTitle": "Founder",
-  "worksFor": {
-    "@type": "Organization",
-    "name": "AI Coachella Valley",
-    "url": "https://aicoachellavalley.com"
-  },
+  "worksFor": { "@id": "https://aicoachellavalley.com/#organization" },
   "url": "https://aicoachellavalley.com",
   "email": "sat@aicv.co",
   "sameAs": [
@@ -278,7 +256,7 @@ const personSchema = {
   description={pageDescription}
   canonicalUrl={canonicalUrl}
   ogImage={ogImage}
-  schema={[llcSchema, orgSchema, webSiteSchema, serviceSchema, faqSchema, personSchema]}
+  schema={[orgSchema, webSiteSchema, serviceSchema, faqSchema, personSchema]}
 >
 
 <!-- ─── NAV ─── -->
@@ -426,7 +404,7 @@ const personSchema = {
     <div class="agent-use-next">
       <div>
         <h3>Help them understand what your business offers.</h3>
-        <p>Get Agent Ready gives your business a structured, AI-readable presence on the AICV network. See what’s included, start with the free check, and choose the level of help you need.</p>
+        <p>Start with the free check of how AI reads your website, then follow our free guide to claiming your business in ChatGPT.</p>
       </div>
       <a class="path-card-cta" href="/get-agent-ready/">Explore Get Agent Ready <span aria-hidden="true">→</span></a>
     </div>
@@ -440,7 +418,7 @@ const personSchema = {
     <div class="briefs-strip-header-row">
       <div>
         <div class="briefs-strip-label">Latest from AICV News</div>
-        <p class="news-band-sub"><a href={AICV_NEWS} rel="noopener">AICV News</a> publishes our journalism. This site provides regional intelligence and paid agent-readiness services through SunshineFM LLC.</p>
+        <p class="news-band-sub"><a href={AICV_NEWS} rel="noopener">AICV News</a> publishes our journalism. This site provides regional intelligence and free tools for businesses.</p>
       </div>
       <a href={AICV_NEWS} class="briefs-strip-viewall" rel="noopener">All of AICV News →</a>
     </div>
@@ -475,7 +453,7 @@ const personSchema = {
   </section>
 </div>
 
-<!-- ─── SUNSHINEFM HANDOFF (human editorial → the Guide; relocated above footer as the pre-close breath 2026-07-05) ─── -->
+<!-- ─── NEWS HANDOFF (human editorial → the Guide; relocated above footer as the pre-close breath 2026-07-05) ─── -->
 <div class="sunshine-handoff-wrap">
   <p class="sunshine-handoff">For original reporting and commentary on AI and life in the valley, <a href={AICV_NEWS} class="sunshine-handoff-link">read AICV News&nbsp;→</a>. For workshops and community programs, <a href="https://aicoachellavalley.org" class="sunshine-handoff-link">visit our community site&nbsp;→</a>.</p>
 </div>
@@ -839,7 +817,7 @@ const personSchema = {
   .agent-use-next .path-card-cta { align-self: center; margin: 0; white-space: nowrap; }
   .agent-use-next a:focus-visible { outline: 2px solid var(--pine); outline-offset: 4px; }
 
-  /* ─── SUNSHINEFM HANDOFF (quiet human-editorial breadcrumb; replaced the Founding 111 section) ─── */
+  /* ─── NEWS HANDOFF (quiet human-editorial breadcrumb; replaced the Founding 111 section) ─── */
   .sunshine-handoff-wrap {
     background: var(--sand-light);
   }

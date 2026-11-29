@@ -23,7 +23,7 @@ const schema = {
     name: org.name,
     url: org.url,
     email: org.email,
-    parentOrganization: { '@type': 'Organization', name: org.owner },
+    parentOrganization: { '@type': 'Organization', name: org.sponsor.name, url: org.sponsor.url },
     address: {
       '@type': 'PostalAddress',
       streetAddress: hq.streetAddress,
@@ -62,7 +62,7 @@ const schema = {
     <section>
       <h2>Start with a free check</h2>
       <p>See what an AI assistant can read about your business using <a href="/get-agent-ready/#diagnostic">Agent Preview</a>. No account required.</p>
-      <p>AICV is a product and service of {org.owner}. <a href="/about/">Learn about AICV →</a></p>
+      <p>AICV is a fiscally sponsored project of {org.sponsor.name}. <a href="/about/">Learn about AICV →</a></p>
     </section>
   </main>
   <Footer variant="full" />

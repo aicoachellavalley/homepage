@@ -94,7 +94,7 @@ for (const file of files) {
 
 if (failures.length) {
   console.error(`ENTITY CHECK FAILED — ${failures.length} sentence(s) attach nonprofit or fiscal-sponsorship status to AICV/.com.\n`
-    + `  Canon: .com is a product and service of SunshineFM LLC; sponsorship describes aicoachellavalley.org only.\n`
+    + `  Canon: AICV is a fiscally sponsored project of Desert Community Foundation; name the sponsor, and never call AICV itself a nonprofit or 501(c)(3).\n`
     + `  Fix by deleting the claim (scripts/entity-rule.mjs). A quoted correction belongs in a correction notice.\n  `
     + [...new Set(failures)].slice(0, 40).join('\n  '));
   process.exit(1);

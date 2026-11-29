@@ -74,3 +74,7 @@
 # HTML page hands a parser something it cannot parse and reports success doing
 # it; 404 is the honest answer for a machine surface that no longer exists.
 /snapshots.json 404
+
+# Paid offers left AICV (founder ruling 2026-11-28). The paid-profile examples are gone;
+# their URLs go to the free tools page.
+/get-agent-ready/examples/* /get-agent-ready/ 301

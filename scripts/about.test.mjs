@@ -19,7 +19,8 @@ for (const file of ['index.astro', 'get-agent-ready.astro']) {
     assert.ok(src.includes(`"name": "${org.founder.name}"`), 'founder');
     assert.ok(src.includes(`"email": "${org.email}"`), 'email');
     assert.ok(src.includes(`"streetAddress": "${org.headquarters.streetAddress}"`), 'streetAddress');
-    assert.ok(src.includes(`"name": "${org.owner}"`), 'owner');
+    assert.ok(src.includes(`"name": "${org.sponsor.name}"`), 'sponsor');
+    assert.doesNotMatch(src, /SunshineFM|#llc/, 'no former owner');
   });
 }
 
@@ -59,7 +60,11 @@ test('prices come from pricing.json, never a literal', () => {
 });
 
 test('no unbacked or retired identity claims', () => {
-  assert.doesNotMatch(page, /non-?profit|fiscal(ly)? sponsor|501\(c\)/i);
+  assert.doesNotMatch(page, /non-?profit|501\(c\)|SunshineFM,? LLC/i);
+  assert.match(page, /fiscally sponsored project of \{org\.sponsor\.name\}/);
+  assert.equal(org.sponsor.name, 'Desert Community Foundation');
+  assert.ok(!('owner' in org));
+  assert.ok(!org.sameAs.some((u) => /aicv\.news|aicoachellavalley\.org|beehiiv/.test(u)), 'sameAs is only this organization');
   // Rendered template + FAQ only: the frontmatter comment names these rows to say why they are absent.
   const rendered = page.split('---').slice(2).join('---') + page.match(/const faq = \[[\s\S]*?\n\];/)[0];
   assert.doesNotMatch(rendered, /Notable Clients|Customers Served|Projects Delivered|founding member/i);

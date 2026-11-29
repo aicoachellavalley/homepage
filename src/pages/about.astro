@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import pageDates from '../data/page-dates.json';
 import org from '../data/org.json';
 import pricing from '../data/pricing.json';
+import cta from '../data/cta.json';
 import corpus from '../data/corpus.json';
 import briefsData from '../../public/briefs.json';
 import reportsData from '../../public/reports.json';
@@ -43,7 +44,6 @@ const founded = new Date(`${org.foundingDate}T00:00:00Z`)
   .toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });
 const hq = org.headquarters;
 const tier = Object.fromEntries(pricing.tiers.map((t) => [t.id, t]));
-const priceLine = (t) => `${t.price_main}${t.setup ? ` plus $${fmt(t.setup)} one-time setup` : ''}`;
 const cityList = `${org.cities.slice(0, -1).join(', ')} and ${org.cities.at(-1)}`;
 
 const faq = [
@@ -53,15 +53,15 @@ const faq = [
   },
   {
     q: 'Who owns AICV?',
-    a: `AICV is a product and service of ${org.owner}. It was founded by ${org.founder.name} in ${founded} and is based in ${hq.addressLocality}, California.`,
+    a: `AICV is a fiscally sponsored project of ${org.sponsor.name}. It was founded by ${org.founder.name} in ${founded} and is based in ${hq.addressLocality}, California.`,
   },
   {
     q: 'Can a business pay to be included in AICV research?',
-    a: 'No. Our censuses count every business we can find in a category, not whoever signed up, and no one\'s placement is for sale. Paid Agent Ready tiers build and maintain a business\'s own profile on the AICV network; they do not buy a place or a better result in our reports.',
+    a: 'No. Our censuses count every business we can find in a category, not whoever signed up, and no one\'s placement is for sale. AICV sells nothing: its tools for businesses are free.',
   },
   {
-    q: 'How much does AICV cost?',
-    a: `${tier['agent-visibility'].name} is free. ${tier['agent-ready'].name} is ${priceLine(tier['agent-ready'])}. ${tier['consulting'].name} starts with a conversation and has no public price. Full details are on the Get Agent Ready page.`,
+    q: 'Does AICV cost anything?',
+    a: `No. ${tier['check-your-visibility'].name} and ${tier['chatgpt-business-hub-diy'].name} are free, and so is the ${tier['agent-visibility'].name} for businesses with a place on a desk. Details are on the Get Agent Ready page.`,
   },
   {
     q: 'Which area does AICV cover?',
@@ -102,7 +102,7 @@ const schemaGraph = {
       "description": org.description,
       "url": org.url,
       "foundingDate": org.foundingDate,
-      "parentOrganization": { "@type": "Organization", "@id": "https://aicoachellavalley.com/#llc", "name": org.owner, "legalName": org.owner },
+      "parentOrganization": { "@type": "Organization", "name": org.sponsor.name, "url": org.sponsor.url },
       "founder": {
         "@type": "Person",
         "name": org.founder.name,
@@ -123,7 +123,7 @@ const schemaGraph = {
         "containsPlace": org.cities.map((name) => ({ "@type": "City", name }))
       },
       "contactPoint": { "@type": "ContactPoint", "email": org.email, "contactType": "general inquiries" },
-      "sameAs": org.social.map((s) => s.href)
+      "sameAs": org.sameAs
     },
     {
       "@type": "FAQPage",
@@ -199,14 +199,14 @@ const schemaGraph = {
         <a href="/nodes/" class="ab-link">Open the network →</a>
       </div>
       <div class="ab-item">
-        <h3 class="ab-h3">{tier['agent-visibility'].name}</h3>
+        <h3 class="ab-h3">{tier['check-your-visibility'].name}</h3>
         <p class="ab-body">A free check that shows what an AI agent can learn from one public web page, and what may get in its way. No account, and nothing is stored.</p>
         <a href="/get-agent-ready/#diagnostic" class="ab-link">Run the free check →</a>
       </div>
       <div class="ab-item">
-        <h3 class="ab-h3">Agent Ready</h3>
-        <p class="ab-body">We build a business's Minimum Viable Agent (MVA): a public, agent-readable profile on the AICV network that points people and AI assistants to the business's existing website, phone, booking or ordering. Nothing on the business's own website has to change.</p>
-        <a href="/get-agent-ready/" class="ab-link">See Get Agent Ready →</a>
+        <h3 class="ab-h3">{tier['chatgpt-business-hub-diy'].name}</h3>
+        <p class="ab-body">{tier['chatgpt-business-hub-diy'].blurb}</p>
+        <a href="/chatgpt-business-hub/" class="ab-link">Open the free guide →</a>
       </div>
     </div>
   </div>
@@ -223,7 +223,7 @@ const schemaGraph = {
       </div>
       <div class="ab-item">
         <h3 class="ab-h3">Inclusion is never for sale</h3>
-        <p class="ab-body">No business can pay to appear in our research or to get a better result in it. Paid tiers build a business's own profile; they do not touch the findings.</p>
+        <p class="ab-body">No business can pay to appear in our research or to get a better result in it.</p>
       </div>
       <div class="ab-item">
         <h3 class="ab-h3">We measure again</h3>
@@ -270,7 +270,7 @@ const schemaGraph = {
         ))}
       </p>
     </div>
-    <p class="ab-body">AICV is a product and service of {org.owner}. It works from the {hq.place} in {hq.addressLocality}.</p>
+    <p class="ab-body">AICV is a fiscally sponsored project of {org.sponsor.name}. It works from the {hq.place} in {hq.addressLocality}.</p>
   </div>
 </section>
 
@@ -284,12 +284,12 @@ const schemaGraph = {
         <p class="ab-body">The free check is self-serve: enter one public web page and see what an AI agent reads. Businesses with a place on a desk also get a free {tier['agent-visibility'].name}.</p>
       </div>
       <div class="ab-item">
-        <h3 class="ab-h3">{tier['agent-ready'].name}: {tier['agent-ready'].price_main}</h3>
-        <p class="ab-body">Buy online. Review, correct and approve your record. An automatic DNS check that confirms control of your domain then labels it Verified by the business. You remain responsible for the facts you supply. A private review of what to improve is included where AICV has measured your website. No annual fee.</p>
+        <h3 class="ab-h3">{tier['chatgpt-business-hub-diy'].name}</h3>
+        <p class="ab-body">Follow the free guide to claim and update your business in ChatGPT yourself.</p>
       </div>
       <div class="ab-item">
-        <h3 class="ab-h3">{tier['consulting'].name}</h3>
-        <p class="ab-body">Everything beyond your record starts with <a href={tier['consulting'].url} class="ab-inline-link">a conversation with Sat</a>. There is no public price.</p>
+        <h3 class="ab-h3">Want to know more?</h3>
+        <p class="ab-body"><a href={cta.know_more_url} class="ab-inline-link">I want to know more →</a></p>
       </div>
       <div class="ab-item">
         <h3 class="ab-h3">Questions</h3>
@@ -305,20 +305,19 @@ const schemaGraph = {
     <h2 class="ab-h2">Key facts</h2>
     <dl class="ab-facts">
       <dt>Name</dt><dd>{org.name} ({org.alternateName})</dd>
-      <dt>Type</dt><dd>Regional decision engine: published research and an agent-readiness service for Coachella Valley businesses</dd>
-      <dt>Owned by</dt><dd>{org.owner}. AICV is a product and service of {org.owner}.</dd>
+      <dt>Type</dt><dd>Regional decision engine: published research and free tools for Coachella Valley businesses</dd>
+      <dt>Fiscal sponsor</dt><dd><a href={org.sponsor.url} class="ab-inline-link">{org.sponsor.name}</a>. AICV is a fiscally sponsored project of {org.sponsor.name}.</dd>
       <dt>Founded</dt><dd>{founded}</dd>
       <dt>Founder</dt><dd>{org.founder.name}</dd>
       <dt>Headquarters</dt><dd>{hq.place}, {hq.streetAddress}, {hq.addressLocality}, {hq.addressRegion} {hq.postalCode}</dd>
       <dt>Area served</dt><dd>The Coachella Valley, California: {cityList}</dd>
       <dt>Website</dt><dd><a href={org.url} class="ab-inline-link">aicoachellavalley.com</a></dd>
-      <dt>Core offering</dt><dd>Published research on how AI agents read local businesses, and agent-readable business profiles (Minimum Viable Agents)</dd>
-      <dt>Pricing</dt><dd>{pricing.tiers.map((t, i) => <>{t.name}: {priceLine(t)}{i < pricing.tiers.length - 1 && <br />}</>)}</dd>
-      <dt>Contract terms</dt><dd>{tier['agent-ready'].name} is a one-time purchase with no annual fee.</dd>
+      <dt>Core offering</dt><dd>Published research on how AI agents read local businesses, and free tools for businesses</dd>
+      <dt>Cost</dt><dd>Free. AICV sells nothing; its tools for businesses are free.</dd>
       <dt>Research published</dt><dd>{fmt(reportCount)} reports and {fmt(briefCount)} intelligence briefs</dd>
       <dt>Businesses mapped</dt><dd>{fmt(businessesMapped)} Coachella Valley businesses</dd>
       <dt>Contact</dt><dd><a href={`mailto:${org.email}`} class="ab-inline-link">{org.email}</a></dd>
-      <dt>Elsewhere</dt><dd>{org.social.map((s, i) => <><a href={s.href} class="ab-inline-link">{s.label}</a>{i < org.social.length - 1 && <span class="ab-sep"> · </span>}</>)}</dd>
+      <dt>Elsewhere</dt><dd>{org.links.map((s, i) => <><a href={s.href} class="ab-inline-link">{s.label}</a>{i < org.links.length - 1 && <span class="ab-sep"> · </span>}</>)}</dd>
     </dl>
   </div>
 </section>

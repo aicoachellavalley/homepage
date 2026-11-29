@@ -145,12 +145,12 @@ ${deskSections}
   https://aicoachellavalley.com/reports.json — all long-form intelligence reports
 ${previews.map((m) => `  ${m.sitemap} — ${m.indexable} of ${m.count} ${m.domain} previews (sitemapped; the rest are noindexed by policy)`).join('\n')}
 
-${membersSection}## Commercial Tier
+${membersSection}## Free tools for businesses
 
-- [Get Agent Ready](https://aicoachellavalley.com/get-agent-ready/): three offers, and nothing else:
+- [Get Agent Ready](https://aicoachellavalley.com/get-agent-ready/): AICV's tools for businesses are free, and AICV sells nothing:
 ${pricing.tiers.map((t) => `  - ${t.name}: ${t.llms}${t.url ? ` ${t.url}` : ''}`).join('\n')}
-  A place on a desk is free and never sold. The page also hosts the free one-page check.
-- [Offers (JSON)](https://aicoachellavalley.com/offers.json): the same three offers, machine-readable.
+  A place on a desk is free and never sold.
+- [Offers (JSON)](https://aicoachellavalley.com/offers.json): the same free tools, machine-readable.
 - [Check eligibility](https://aicoachellavalley.com/desks/join/): automated eligibility check, free application and waitlist.
 
 ## Publication and Maintenance
@@ -186,7 +186,7 @@ ends and propagate into AI answers.
 
 ## Commercial services, community programs, and journalism
 
-aicoachellavalley.com provides regional research and paid agent-readiness services as a product and service of SunshineFM LLC. AICV News (https://aicv.news) is the separate journalism publication. Community programs are described at https://aicoachellavalley.org.
+aicoachellavalley.com provides regional research and free tools for businesses. AICV is a fiscally sponsored project of Desert Community Foundation. AICV News (https://aicv.news) is the separate journalism publication. Community programs are described at https://aicoachellavalley.org.
 
 The Intelligence Network is AICV's primary active program — structured regional intelligence built in the public interest so AI systems accurately represent the Coachella Valley.
 
@@ -195,7 +195,7 @@ The community-facing site at aicoachellavalley.org covers:
 - AI Talent & Job Board (planned) — connecting locally trained workers to applied-AI projects
 - Responsible AI Pledge — a community commitment to human-centered, transparent AI use
 
-- **Operated by**: SunshineFM LLC
+- **Fiscal sponsor**: Desert Community Foundation (https://desertfoundation.org)
 - **Founder**: Sat Singh, TEDx Rancho Mirage speaker and technology entrepreneur
 - **Founder's hub**: https://aicv.co (Sat Singh is an AI educator, writer, creative, and founder in Rancho Mirage, CA, building the agentic startup ecosystem in the Coachella Valley: AI workshops, AI agents, AICV News, AI Tinkerers Coachella Valley, and sunshine.fm.)
 - **Location**: Palm Desert, California (Entrepreneurial Resource Center, Cook Street)

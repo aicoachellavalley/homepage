@@ -7,23 +7,23 @@
  */
 import { readFileSync, readdirSync } from 'node:fs';
 const pricing = JSON.parse(readFileSync(new URL('../src/data/pricing.json', import.meta.url)));
-const gar = readFileSync(new URL('../src/pages/get-agent-ready.astro', import.meta.url), 'utf8');
 const errs = [];
 
-// Retired offers must not return on any surface that describes what AICV sells.
-for (const f of ['get-agent-ready.astro', 'about.astro', 'minimum-viable-agent.astro', 'llms.txt.ts', 'terms.astro']) {
+// PAID OFFERS LEFT AICV (founder ruling 2026-11-28). AICV sells nothing: every
+// offer in pricing.json is free, no surface carries a payment link, a consulting
+// booking link or an AICV price, and JSON-LD offers are free.
+for (const t of pricing.tiers) if (t.price_main !== 'Free') errs.push(`pricing.json tier ${t.id} is not free`);
+const SELLING = ['get-agent-ready.astro', 'about.astro', 'minimum-viable-agent.astro', 'llms.txt.ts', 'terms.astro', 'index.astro',
+  'how-we-do-this.astro', 'chatgpt-business-hub.astro', 'contact.astro', 'connect.astro', 'desks/join.astro', 'desks/[desk]/[record].astro'];
+for (const f of SELLING) {
   const text = readFileSync(new URL(`../src/pages/${f}`, import.meta.url), 'utf8');
-  if (/Agent Ready (?:Business|Premium)|Business and Premium|\$(?:2,500|10,000|1,000|5,000)\b/.test(text)) errs.push(`${f} still names a retired tier or its price`);
+  if (/buy\.stripe\.com|checkout\.stripe\.com|calendar\.app\.google/.test(text)) errs.push(`${f} carries a payment or consulting booking link`);
+  if (/\$\d/.test(text)) errs.push(`${f} names a dollar price`);
+  if (/Agent Ready (?:Business|Premium)|Business and Premium|Book a conversation with Sat|Get Agent Ready — \$/.test(text)) errs.push(`${f} still names a paid offer`);
+  const prices = [...text.matchAll(/"price":\s*"([\d.]+)"/g)].map((m) => m[1]).filter((v) => v !== '0.00');
+  if (prices.length) errs.push(`${f} JSON-LD offers a price (${prices.join(', ')})`);
 }
-
-// JSON-LD offer prices must match the source's numeric fields.
-const expected = new Set();
-for (const t of pricing.tiers) {
-  for (const v of [t.setup, t.annual, t.onetime]) if (v > 0) expected.add(`${v}.00`);
-}
-expected.add('0.00');
-const found = new Set([...gar.matchAll(/"price":\s*"([\d.]+)"/g)].map((m) => m[1]));
-for (const f of found) if (!expected.has(f)) errs.push(`JSON-LD price ${f} is not in pricing.json`);
+if (/buy\.stripe\.com|checkout\.stripe\.com/.test(JSON.stringify(pricing))) errs.push('pricing.json carries a payment link');
 
 // The retired diagnostic name must never come back on an agent-facing surface.
 const llms = readFileSync(new URL('../src/pages/llms.txt.ts', import.meta.url), 'utf8');
@@ -147,4 +147,4 @@ for (const url of identitySurfaces) {
 }
 
 if (errs.length) { console.error('PRICING CHECK FAILED:\n  ' + errs.join('\n  ')); process.exit(1); }
-console.log(`pricing check ok — ${pricing.tiers.length} tiers, JSON-LD prices consistent, ${identitySurfaces.length} identity surfaces clean`);
+console.log(`pricing check ok — ${pricing.tiers.length} free offers, no payment link or AICV price on ${SELLING.length} pages, ${identitySurfaces.length} identity surfaces clean`);

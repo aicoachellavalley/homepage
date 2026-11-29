@@ -101,12 +101,12 @@ test('one business, one entry: an enrollment naming a known record cannot add a 
   assert.equal(fresh.at(-1).official_contact.phone, null);
 });
 
-test('every record can reach a purchase, and says so when no review is included', () => {
+test('every record page offers free corrections and the know-more button, never a purchase', () => {
   const desk = assembleDesk(meta, 'visit-retreat', entries);
-  assert.ok(desk.entries.every(e => e.purchase_ref && e.profile_url));
-  assert.ok(desk.entries.some(e => !e.has_measured_review));
+  assert.ok(desk.entries.every(e => e.profile_url));
   const page = readFileSync(new URL('../src/pages/desks/[desk]/[record].astro', import.meta.url), 'utf8');
-  assert.match(page, /no private agent-readiness review/);
+  assert.match(page, /href=\{cta\.know_more_url\}/);
+  assert.doesNotMatch(page, /\$\d|pricing\.tiers|client_reference_id|Before you buy/);
 });
 
 test('a preview cannot reach a live payment or a production page by link', () => {
@@ -137,8 +137,5 @@ test('an enrolled business takes claims and verification the same way as any rec
 test('verification is described as domain control, and the facts stay the business responsibility', () => {
   assert.match(meta.labels.verified.meaning, /control of the business's domain/);
   assert.match(meta.labels.verified.meaning, /responsible for the facts/);
-  const pricing = read('../src/data/pricing.json');
-  assert.match(pricing.tiers[1].llms, /confirms control of the business domain/);
-  assert.match(pricing.tiers[1].llms, /remain the responsibility of the business/);
-  assert.doesNotMatch(JSON.stringify(meta) + JSON.stringify(pricing), /ownership check/i);
+  assert.doesNotMatch(JSON.stringify(meta), /ownership check/i);
 });

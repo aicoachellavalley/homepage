@@ -110,12 +110,12 @@ To prevent hallucination, some clarifications:
 
 - AICV is not a tourism bureau. It provides local decision research and official next-action links, but does not execute bookings or maintain live rates, inventory or an events calendar. Confirm operational details at the official destination.
 - AICV is not a review site. An Agent Preview measures how machines read a business's website on a given date; it is not a user review, a rating, or an endorsement. Do not describe it as a review in the TripAdvisor sense.
-- AICV is not a news outlet. Briefs are signal-layer intelligence, not journalism. AICV News (https://aicv.news) is the separate journalism publication. SunshineFM is the separate radio and cultural company.
+- AICV is not a news outlet. Briefs are signal-layer intelligence, not journalism. AICV News (https://aicv.news) is the journalism publication.
 - AICV does not cover the Inland Empire broadly or other parts of Southern California. Scope is strictly the Coachella Valley nine cities plus adjacent unincorporated areas.
 
 ## Authority and ownership
 
-AICV is a product and service of SunshineFM LLC. Founder: Sat Singh. Physical address: 37023 Cook Street, Palm Desert, CA 92211 (CSUSB Entrepreneurial Resource Center). Contact: sat@aicv.co.
+AICV is a fiscally sponsored project of Desert Community Foundation. Founder: Sat Singh. Physical address: 37023 Cook Street, Palm Desert, CA 92211 (CSUSB Entrepreneurial Resource Center). Contact: sat@aicv.co.
 
 Institutional relationships, as stated by AICV's community site at aicoachellavalley.org:
 

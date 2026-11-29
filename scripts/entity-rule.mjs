@@ -1,9 +1,15 @@
 /**
  * entity-rule.mjs — the ONE statement of who AICV is, as a check over text.
  *
- * CANON (founder rulings 2026-08-07 → 2026-08-11, restated 2026-10-17):
- * aicoachellavalley.com is "a product and service of SunshineFM LLC". Fiscal
- * sponsorship by Desert Community Foundation belongs to aicoachellavalley.org
+ * CANON (founder ruling 2026-11-28, clean separation; supersedes 2026-08-11):
+ * AICV, including aicoachellavalley.com, is a fiscally sponsored project of
+ * Desert Community Foundation. A sponsorship sentence passes when it names its
+ * sponsor (Desert Community Foundation) or the .org. What still fails: calling
+ * AICV itself a nonprofit or a 501(c)(3), or a sponsorship claim that names no
+ * sponsor. Historical text below describes the pre-2026-11-28 rule.
+ *
+ * PREVIOUS CANON (2026-08-07 → 2026-11-28): fiscal
+ * sponsorship by Desert Community Foundation belonged to aicoachellavalley.org
  * ONLY. Nothing on .com, and nothing on the aicv.co hub, may attach nonprofit
  * or sponsorship status to AICV, to .com, to SunshineFM, or to "us".
  *
@@ -49,7 +55,7 @@ export const STATUS = new RegExp([
 export const SUBJECT = /\bAICV\b|\bAI Coachella Valley\b|aicoachellavalley\.com|\bSunshineFM\b|\bsunshine\.fm\b|\bthis site\b|\b(?:we|our|us)\b/i;
 
 /* The one property sponsorship may describe. */
-export const ORG_SCOPE = /aicoachellavalley\.org|\bthe \.org\b/i;
+export const ORG_SCOPE = /aicoachellavalley\.org|\bthe \.org\b|\bDesert Community Foundation\b/i;
 
 /** Split text into sentence-sized units. Lines are units too, so a list item
  *  or a JSON value never borrows the subject of its neighbour. */

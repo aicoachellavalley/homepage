@@ -34,6 +34,6 @@ test('human reading path leads to the service explanation, not a payment action'
   assert.ok(serviceExplanation >= 0 && newsBand > serviceExplanation);
   assert.match(section, /href="\/get-agent-ready\/"/);
   assert.match(section, /Explore Get Agent Ready/);
-  assert.match(section, /start with the free check/);
+  assert.match(section, /[Ss]tart with the free check/);
   assert.doesNotMatch(section, /buy\.stripe\.com|<form|onclick=/);
 });

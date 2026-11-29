@@ -16,10 +16,10 @@
  *                        the nav must not otherwise vary per page.
  *
  * ── THE OWNERSHIP STATEMENT IS LOAD-BEARING ────────────────────────────────
- * "A product and service of SunshineFM LLC" is the ONLY visible ownership
- * statement on .com, and canon requires it present: on .com SunshineFM LLC is
- * the owning entity, and no fiscal-sponsorship or nonprofit language appears
- * (that framing belongs to .org). See com commits b6cb0a7, 0b00c90, e243b6e
+ * SUPERSEDED 2026-11-28 (founder ruling, clean separation): the bottom bar now
+ * reads "A fiscally sponsored project of Desert Community Foundation", and
+ * scripts/check-ownership.mjs fails the build if the old owner is named
+ * anywhere on .com. The history below is kept for context only. See com commits b6cb0a7, 0b00c90, e243b6e
  * and the deletion pass cd2ecaf.
  *
  * It lives in the BOTTOM BAR (founder ruling 2026-08-10), not the identity
@@ -117,7 +117,7 @@ const COMMUNITIES = [
     )}
     <div class="foot-bottom">
       <div class="foot-copy">
-        © 2026 AICV · A product and service of SunshineFM LLC · <a href="mailto:sat@aicv.co">sat@aicv.co</a><slot />
+        © 2026 AICV · A fiscally sponsored project of Desert Community Foundation · <a href="mailto:sat@aicv.co">sat@aicv.co</a><slot />
       </div>
       <div class="foot-links">
         {nav.map((l) => <a href={l.href}>{l.label}</a>)}
