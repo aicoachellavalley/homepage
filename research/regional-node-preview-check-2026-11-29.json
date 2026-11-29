@@ -1,0 +1,79 @@
+{
+  "endpoint": "https://2b37efe4.aicoachellavalley-homepage.pages.dev/mcp",
+  "checked_at": "2026-11-29T17:01:22.935Z",
+  "commit": "36bbc50cf81cef7e479c1639835c8b60612ab518",
+  "transport": "official MCP SDK Streamable HTTP",
+  "synthetic": true,
+  "original_verifier": {
+    "passed": false,
+    "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '2026-11-24'\n- '2026-10-07'\n         ^\n",
+    "completed_retreat_cases": 4
+  },
+  "supplemental_verifier": {
+    "change": "Temporary copy only: action checked_at must match ISO date format rather than equal source_checked_at. Application and committed verifier unchanged.",
+    "passed": true,
+    "retreat_cases": [
+      "executive",
+      "shared-budget",
+      "wellness",
+      "boutique",
+      "private",
+      "day-only",
+      "large",
+      "accessibility",
+      "strict-city",
+      "nearby",
+      "Bermuda-Dunes",
+      "unsupported-name",
+      "outside-coverage",
+      "not-sharing",
+      "overnight-with-meeting-day",
+      "explicit-nights-with-meeting-day",
+      "exclude-Parker",
+      "alternatives-to-Sensei"
+    ],
+    "workspace_cases": [
+      "day-pass",
+      "strict-Palm-Desert-day",
+      "comfortable-not-maximum",
+      "virtual-office",
+      "two-city-satellite",
+      "satellite-base",
+      "founder-support",
+      "exclude-Hive",
+      "exact-Regus",
+      "conflicting-structured",
+      "transaction-boundary",
+      "unknown-requested",
+      "mixed-negation",
+      "physical-office"
+    ],
+    "workspace_identity": {
+      "id": "local/entrepreneurship-resource-center",
+      "observation_date": "2026-09-01",
+      "source_checked_at": "2026-10-07"
+    },
+    "negative_controls": {
+      "unknown_record": "not_found",
+      "coffee_intent": "local-business",
+      "unknown_tool": {
+        "rejected": true,
+        "json_rpc_error_code": -32602,
+        "message": "MCP error -32602: Unknown tool."
+      },
+      "malformed_rooms": {
+        "rejected": true,
+        "json_rpc_error_code": -32602,
+        "message": "MCP error -32602: rooms must be a bounded nonnegative integer (rooms at least 1)."
+      },
+      "malformed_shared_lodging": {
+        "rejected": true,
+        "json_rpc_error_code": -32602,
+        "message": "MCP error -32602: shared_lodging must be a boolean."
+      }
+    }
+  },
+  "limitations": [
+    "Synthetic read-only retrieval, not an independent assistant account installation, organic discovery, live availability, operator attestation or booking."
+  ]
+}
