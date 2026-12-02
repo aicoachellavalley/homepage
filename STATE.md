@@ -2,6 +2,10 @@
 
 > Operational state only. Strategic state lives in `aicv-playbook/STATE.md`.
 
+## 2026-12-02 — About page clarity maintenance
+
+Following agent feedback after PR #14, the About service descriptions are presented in a single column with explicit offer names, and the About FAQ, key facts and homepage FAQ distinguish regional research/service area from active desk geography, derived from desk metadata. No pricing or desk eligibility changed. Publication dates and content inventory unchanged. Validation pending CI.
+
 ## 2026-12-02 — Three service lines ready for review
 
 Branch `services-three-lines`, based on `a7ffb4d`. Get Agent Ready retains

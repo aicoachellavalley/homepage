@@ -6,6 +6,7 @@ import reportsData from '../../public/reports.json';
 import corpus from '../data/corpus.json';
 import pricing from '../data/pricing.json';
 import org from '../data/org.json';
+import deskMeta from '../data/desks/desks.json';
 import deployed from '../data/previews-deployed.json';
 import { latestFromAicvNews, AICV_NEWS } from '../lib/aicv-news';
 const previewManifests = import.meta.glob('../data/previews/previews-index-*.json', { eager: true });
@@ -268,7 +269,7 @@ const faqSchema = {
       "name": "Which areas does AI Coachella Valley cover?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "AICV’s regional research covers the nine incorporated Coachella Valley cities: Palm Springs, Desert Hot Springs, Cathedral City, Rancho Mirage, Palm Desert, Indian Wells, La Quinta, Indio, and Coachella. Selected research also includes Bermuda Dunes, Thousand Palms, Mecca, Thermal, and Desert Center. Coverage varies by subject and by desk."
+        "text": `AICV’s regional research covers the nine incorporated Coachella Valley cities: Palm Springs, Desert Hot Springs, Cathedral City, Rancho Mirage, Palm Desert, Indian Wells, La Quinta, Indio, and Coachella. Selected research also includes Bermuda Dunes, Thousand Palms, Mecca, Thermal, and Desert Center. Research coverage varies by subject. Active business desks cover ${[...deskMeta.coverage.primary, ...deskMeta.coverage.secondary].join(', ')}. ${org.cities.filter((city) => deskMeta.coverage.not_covered.includes(city)).join(', ')} are not actively covered by desks; selected regional anchors outside the five cities may still be recorded.`
       }
     }
   ]
