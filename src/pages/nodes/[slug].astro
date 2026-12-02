@@ -199,6 +199,10 @@ const pageSchema = nodeEvent ? {
       padding: 48px 24px 80px;
     }
 
+    /* Keep long source URLs and code within the reading column. */
+    .node-body { overflow-wrap: anywhere; }
+    .node-body :global(pre) { overflow-x: auto; }
+
     /* Markdown body styles */
     .node-body :global(h2) {
       font-family: var(--font-sans);
