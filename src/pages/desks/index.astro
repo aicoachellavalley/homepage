@@ -59,16 +59,16 @@ const schema = {
 <style>
   .dx-nav { display: flex; justify-content: space-between; gap: 16px; padding: 16px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); background: var(--pine-dark); }
   .dx-nav a { color: var(--snow); text-decoration: none; font-size: 0.95rem; }
-  .dx-brand { font-family: 'Syne', sans-serif; font-weight: 800; }
-  .dx-brand span { font-family: 'DM Sans', sans-serif; font-weight: 400; opacity: 0.75; margin-left: 6px; }
+  .dx-brand { font-family: var(--font-sans); font-weight: 800; }
+  .dx-brand span { font-family: var(--font-sans); font-weight: 400; opacity: 0.75; margin-left: 6px; }
   .dx-wrap { width: min(1080px, 100%); margin: 0 auto; padding: 40px max(16px, env(safe-area-inset-right, 0px)) 72px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 20px; }
-  .dx-wrap h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.08; }
+  .dx-wrap h1 { font-family: var(--font-sans); font-weight: 800; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.08; }
   .dx-lede { max-width: 62ch; font-size: 1.1rem; }
   .dx-count { font-size: 0.92rem; font-variant-numeric: tabular-nums; color: var(--pine-light); }
   .dx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
   .dx-card { display: flex; flex-direction: column; gap: 8px; padding: 20px; background: var(--sand-light); border: 1px solid var(--sand-dark); border-radius: 4px; color: var(--pine-dark); text-decoration: none; }
   .dx-card:hover { border-color: var(--pine-light); }
-  .dx-card h2 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.25rem; }
+  .dx-card h2 { font-family: var(--font-sans); font-weight: 700; font-size: 1.25rem; }
   .dx-n { margin-top: auto; font-weight: 500; color: var(--pine-light); }
   .dx-wrap > p a { color: var(--pine-light); }
 </style>

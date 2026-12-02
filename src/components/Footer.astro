@@ -132,7 +132,7 @@ const COMMUNITIES = [
   /* Consolidated from the six distinct per-page blocks that preceded this file.
      Values follow index.astro, which was the most complete of the six. */
   footer {
-    background: var(--pine-dark, #122B22);
+    background: var(--charcoal);
     color: rgba(232, 226, 208, 0.75);
     padding: 3rem 1.5rem 2rem;
     margin-top: 4rem;
@@ -146,11 +146,11 @@ const COMMUNITIES = [
   }
   .foot-brand { flex: 0 0 auto; }
   .foot-mark {
-    font-family: 'Syne', sans-serif; font-weight: 800;
-    font-size: 1.5rem; letter-spacing: 0.02em; color: var(--volt, #D8FF00);
+    font-family: var(--font-sans); font-weight: 800;
+    font-size: 1.5rem; letter-spacing: 0.02em; color: var(--accent);
   }
   .foot-name {
-    font-family: 'Syne', sans-serif; font-weight: 600;
+    font-family: var(--font-sans); font-weight: 600;
     font-size: 1rem; margin-top: 0.15rem; color: rgba(232, 226, 208, 0.92);
   }
   .foot-full { font-size: 0.8rem; line-height: 1.7; margin-top: 0.6rem; }
@@ -181,7 +181,7 @@ const COMMUNITIES = [
   }
   .foot-copy { color: rgba(232, 226, 208, 0.6); }
   .foot-copy a { color: rgba(232, 226, 208, 0.6); text-decoration: none; }
-  .foot-copy a:hover { color: var(--volt, #D8FF00); }
+  .foot-copy a:hover { color: var(--accent); }
   .foot-links { display: flex; flex-wrap: wrap; gap: 1.1rem; }
   /* :global() IS LOAD-BEARING, not a shortcut. Astro scopes component styles
      by stamping a data attribute on elements in THIS template; slotted content
@@ -194,7 +194,7 @@ const COMMUNITIES = [
     color: rgba(232, 226, 208, 0.75); text-decoration: none;
     white-space: nowrap;
   }
-  .foot-links :global(a:hover) { color: var(--volt, #D8FF00); }
+  .foot-links :global(a:hover) { color: var(--accent); }
   @media (max-width: 640px) {
     footer { padding: 2.25rem 1.15rem 1.75rem; }
     .foot-top { gap: 1.75rem; }

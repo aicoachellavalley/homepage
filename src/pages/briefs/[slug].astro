@@ -1,4 +1,5 @@
 ---
+import '../../styles/palette.css';
 import Footer from '../../components/Footer.astro';
 import OmitBodyTitle from '../../components/OmitBodyTitle.astro';
 import { getCollection, render } from 'astro:content';
@@ -85,28 +86,17 @@ const briefSchema = {
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
 
   <style>
-    :root {
-      --volt:       #D8FF00;
-      --pine:       #1B4332;
-      --pine-light: #2D6A4F;
-      --pine-dark:  #122B22;
-      --gunmetal:   #1E1E1E;
-      --snow:       #F5F5F5;
-      --sand:       #FAFAF7;
-      --sand-light: #FFFFFF;
-      --sand-dark:  #E8E5DD;
-    }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { font-size: 16px; }
     body {
       background-color: var(--sand-light);
       color: var(--pine);
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--font-sans);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-    h1, h2, h3 { font-family: 'Syne', sans-serif; }
+    h1, h2, h3 { font-family: var(--font-sans); }
 
     .site-header {
       background-color: var(--pine-dark);
@@ -162,7 +152,7 @@ const briefSchema = {
     .brief-byline { font-size: 0.85rem; color: var(--sand-dark); margin-bottom: 16px; }
     .brief-byline a { color: inherit; text-underline-offset: 0.2em; }
     .brief-title {
-      font-family: 'Syne', sans-serif;
+      font-family: var(--font-sans);
       font-size: 1.75rem;
       font-weight: 700;
       color: var(--sand-light);
@@ -181,9 +171,9 @@ const briefSchema = {
       text-transform: uppercase;
       padding: 3px 9px;
       border-radius: 2px;
-      background: rgba(216,255,0,0.1);
-      color: var(--volt);
-      border: 1px solid rgba(216,255,0,0.2);
+      background: rgba(187,200,179,0.1);
+      color: var(--accent);
+      border: 1px solid rgba(187,200,179,0.2);
     }
 
     .page-wrap {
@@ -210,7 +200,7 @@ const briefSchema = {
      * briefs and is its own decision, queued separately. Do not "tidy" them in
      * passing. */
     .brief-body h2 {
-      font-family: 'Syne', sans-serif;
+      font-family: var(--font-sans);
       font-size: 1rem;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -219,7 +209,7 @@ const briefSchema = {
       margin: 36px 0 12px;
     }
     .brief-body h3 {
-      font-family: 'Syne', sans-serif;
+      font-family: var(--font-sans);
       font-size: 0.95rem;
       font-weight: 600;
       color: var(--pine);
@@ -254,7 +244,7 @@ const briefSchema = {
       margin: 32px 0;
     }
     .brief-body blockquote {
-      border-left: 3px solid var(--volt);
+      border-left: 3px solid var(--accent);
       padding: 8px 0 8px 18px;
       margin: 24px 0;
       background: var(--sand);
@@ -280,15 +270,15 @@ const briefSchema = {
 <body>
 
 <nav style="background:var(--color-gunmetal,#1a1a2e);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;">
-  <a href="/" style="color:var(--color-snow,#f5f5f5);font-weight:700;font-size:1rem;text-decoration:none;letter-spacing:0.02em;">AICV</a>
+  <a href="/" style="color:var(--color-snow,var(--ivory));font-weight:700;font-size:1rem;text-decoration:none;letter-spacing:0.02em;">AICV</a>
   <div style="display:flex;gap:1.5rem;align-items:center;">
-    <a href="/nodes/" style="color:var(--color-snow,#f5f5f5);font-size:0.875rem;text-decoration:none;opacity:0.8;">Nodes</a>
-    <a href="/briefs/" style="color:var(--color-snow,#f5f5f5);font-size:0.875rem;text-decoration:none;opacity:0.8;">Briefs</a>
-    <a href="/get-agent-ready/#diagnostic" style="color:var(--color-volt,#d4ff00);font-size:0.875rem;text-decoration:none;font-weight:600;">Agent Preview</a>
+    <a href="/nodes/" style="color:var(--color-snow,var(--ivory));font-size:0.875rem;text-decoration:none;opacity:0.8;">Nodes</a>
+    <a href="/briefs/" style="color:var(--color-snow,var(--ivory));font-size:0.875rem;text-decoration:none;opacity:0.8;">Briefs</a>
+    <a href="/get-agent-ready/#diagnostic" style="color:var(--color-volt,var(--accent));font-size:0.875rem;text-decoration:none;font-weight:600;">Agent Preview</a>
   </div>
 </nav>
 
-<a href="/briefs/" style="display:inline-block;margin:1.5rem 2rem 0;color:var(--color-volt,#d4ff00);font-size:0.875rem;text-decoration:none;opacity:0.8;">← All Briefs</a>
+<a href="/briefs/" style="display:inline-block;margin:1.5rem 2rem 0;color:var(--color-volt,var(--accent));font-size:0.875rem;text-decoration:none;opacity:0.8;">← All Briefs</a>
 
   <header class="site-header">
     <div class="inner">

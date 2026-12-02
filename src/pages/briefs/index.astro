@@ -145,11 +145,11 @@ const sortedMonths = Object.keys(byMonth).sort((a, b) => b.localeCompare(a));
   .nav-logo-mark {
     width: 36px;
     height: 36px;
-    background: var(--volt);
+    background: var(--accent);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 800;
     font-size: 11px;
     color: var(--pine);
@@ -164,7 +164,7 @@ const sortedMonths = Object.keys(byMonth).sort((a, b) => b.localeCompare(a));
   }
 
   .nav-logo-aicv {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 800;
     font-size: 0.9rem;
     color: var(--sand);
@@ -193,13 +193,13 @@ const sortedMonths = Object.keys(byMonth).sort((a, b) => b.localeCompare(a));
     transition: color 0.2s;
   }
 
-  .nav-link:hover { color: var(--volt); }
+  .nav-link:hover { color: var(--accent); }
 
   .nav-docs-btn {
-    background: var(--volt);
+    background: var(--accent);
     color: var(--pine);
     padding: 0.45rem 1.1rem;
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -207,7 +207,7 @@ const sortedMonths = Object.keys(byMonth).sort((a, b) => b.localeCompare(a));
     transition: background 0.2s;
   }
 
-  .nav-docs-btn:hover { background: #e8ff33; }
+  .nav-docs-btn:hover { background: var(--accent-hover); }
 
   /* ─── PAGE HEADER ─── */
   .page-header {
@@ -231,7 +231,7 @@ const sortedMonths = Object.keys(byMonth).sort((a, b) => b.localeCompare(a));
   }
 
   .page-title {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 700;
     font-size: clamp(2rem, 4vw, 3.25rem);
     color: var(--sand-light);
@@ -260,7 +260,7 @@ const sortedMonths = Object.keys(byMonth).sort((a, b) => b.localeCompare(a));
 
   /* ─── MONTH GROUP ─── */
   .month-label {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.18em;
@@ -275,7 +275,7 @@ const sortedMonths = Object.keys(byMonth).sort((a, b) => b.localeCompare(a));
   }
 
   .month-count {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.7rem;
     font-weight: 400;
     color: var(--sand-dark);
@@ -311,13 +311,13 @@ const sortedMonths = Object.keys(byMonth).sort((a, b) => b.localeCompare(a));
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(27,67,50,0.35);
+    color: rgba(65,77,60,0.35);
     flex-shrink: 0;
     min-width: 3.5rem;
   }
 
   .brief-title {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.95rem;
     font-weight: 600;
     color: var(--pine);

@@ -687,38 +687,38 @@ const schemaGraph = {
 
   .nav-logo-mark {
     width: 36px; height: 36px;
-    background: var(--volt);
+    background: var(--accent);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 11px;
+    font-family: var(--font-sans); font-weight: 800; font-size: 11px;
     color: var(--pine); letter-spacing: 0.02em; flex-shrink: 0;
   }
 
   .nav-logo-words { display: flex; flex-direction: column; line-height: 1; gap: 2px; }
-  .nav-logo-aicv { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.9rem; color: var(--sand); letter-spacing: 0.04em; }
-  .nav-logo-sub { font-size: 0.6rem; font-weight: 300; color: rgba(232,226,208,0.4); letter-spacing: 0.08em; text-transform: uppercase; }
+  .nav-logo-aicv { font-family: var(--font-sans); font-weight: 800; font-size: 0.9rem; color: var(--sand); letter-spacing: 0.04em; }
+  .nav-logo-sub { font-size: 0.6rem; font-weight: 300; color: var(--sage); letter-spacing: 0.08em; text-transform: uppercase; }
   .nav-right { display: flex; align-items: center; gap: 1.5rem; }
   .nav-links { display: flex; align-items: center; gap: 1.75rem; }
   .nav-links a { font-size: 0.78rem; color: var(--sand); text-decoration: none; letter-spacing: 0.03em; transition: color 0.2s; }
-  .nav-links a:hover { color: var(--volt); }
+  .nav-links a:hover { color: var(--accent); }
 
   .nav-aio-btn {
     font-size: 0.72rem; color: var(--sand); text-decoration: none;
     border: 1px solid rgba(232,226,208,0.25);
     padding: 0.4rem 0.9rem; letter-spacing: 0.04em; transition: all 0.2s; font-weight: 500;
   }
-  .nav-aio-btn:hover { background: var(--volt); color: var(--pine); border-color: var(--volt); }
+  .nav-aio-btn:hover { background: var(--accent); color: var(--pine); border-color: var(--accent); }
 
   .nav-docs-btn {
-    background: var(--volt); color: var(--pine); padding: 0.45rem 1.1rem;
-    font-family: 'Syne', sans-serif; font-size: 0.72rem; font-weight: 700;
+    background: var(--accent); color: var(--pine); padding: 0.45rem 1.1rem;
+    font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700;
     letter-spacing: 0.08em; text-decoration: none; transition: background 0.2s;
   }
-  .nav-docs-btn:hover { background: #e8ff33; }
+  .nav-docs-btn:hover { background: var(--accent-hover); }
 
   /* ─── SHARED LAYOUT TOKENS ─── */
   .eyebrow-pip {
     width: 6px; height: 6px;
-    background: var(--volt);
+    background: var(--accent);
     border-radius: 50%;
     flex-shrink: 0;
   }
@@ -755,7 +755,7 @@ const schemaGraph = {
   }
 
   .gar-h1 {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 600;
     font-size: clamp(2.4rem, 5.5vw, 4.75rem);
     line-height: 1.02;
@@ -767,7 +767,7 @@ const schemaGraph = {
   }
 
   .gar-sub-h1 {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: clamp(1.05rem, 2vw, 1.35rem);
     font-weight: 500;
     color: var(--pine);
@@ -812,24 +812,24 @@ const schemaGraph = {
   }
 
   .gar-cta-primary {
-    background: var(--volt);
+    background: var(--accent);
     color: var(--pine);
     padding: 0.95rem 1.6rem;
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 0.05em;
     text-decoration: none;
     transition: background 0.2s, gap 0.2s;
   }
-  .gar-cta-primary:hover { background: #e8ff33; }
+  .gar-cta-primary:hover { background: var(--accent-hover); }
 
   .gar-cta-secondary {
     background: transparent;
     color: var(--pine);
     border: 1.5px solid var(--pine);
     padding: 0.95rem 1.6rem;
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 0.05em;
@@ -841,8 +841,8 @@ const schemaGraph = {
   /* ─── PROOF STRIP ─── */
   .gar-proof-strip {
     background: var(--pine);
-    border-top: 2px solid rgba(216,255,0,0.12);
-    border-bottom: 1px solid rgba(216,255,0,0.06);
+    border-top: 2px solid rgba(187,200,179,0.12);
+    border-bottom: 1px solid rgba(187,200,179,0.06);
   }
   .gar-proof-strip-inner {
     max-width: 1060px;
@@ -851,24 +851,24 @@ const schemaGraph = {
     text-align: center;
   }
   .gar-proof-heading {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.65rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--volt);
+    color: var(--accent);
     font-weight: 600;
     margin-bottom: 0.75rem;
   }
   .gar-proof-stats {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: clamp(0.8rem, 1.4vw, 0.98rem);
     font-weight: 600;
     color: var(--sand);
     line-height: 1.8;
     letter-spacing: 0.01em;
   }
-  .gar-proof-num { color: var(--volt); }
-  .gar-proof-sep { color: rgba(216,255,0,0.4); margin: 0 0.5rem; }
+  .gar-proof-num { color: var(--accent); }
+  .gar-proof-sep { color: rgba(187,200,179,0.4); margin: 0 0.5rem; }
 
   /* ─── SECTION 2 — AIO TOOL (copied verbatim from homepage) ─── */
   .aio-section {
@@ -897,7 +897,7 @@ const schemaGraph = {
   }
 
   .aio-title {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 600;
     font-size: clamp(2rem, 4vw, 3rem);
     color: var(--pine);
@@ -926,16 +926,16 @@ const schemaGraph = {
   .aio-callout-item {
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--volt);
+    color: var(--accent);
     letter-spacing: 0.04em;
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
   }
 
-  .aio-callout-divider { color: rgba(216,255,0,0.4); font-size: 0.9rem; }
+  .aio-callout-divider { color: rgba(187,200,179,0.4); font-size: 0.9rem; }
 
   .aio-card {
     background: var(--gunmetal);
-    border: 2px solid var(--volt);
+    border: 2px solid var(--accent);
     padding: 2.5rem;
     position: relative;
   }
@@ -957,22 +957,22 @@ const schemaGraph = {
     border: 1px solid var(--sand);
     border-right: none;
     padding: 1rem 1.25rem;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 1rem;
     color: var(--sand);
     outline: none;
     transition: border-color 0.2s;
   }
   .aio-input::placeholder { color: rgba(232,226,208,0.35); }
-  .aio-input:focus { border-color: var(--volt); }
+  .aio-input:focus { border-color: var(--accent); }
 
   .aio-submit {
-    background: var(--volt);
+    background: var(--accent);
     color: var(--pine);
     border: none;
     border-radius: 0;
     padding: 1rem 2rem;
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 0.05em;
@@ -980,9 +980,9 @@ const schemaGraph = {
     transition: background 0.2s, transform 0.1s;
     white-space: nowrap;
   }
-  .aio-submit:hover { background: #e8ff33; }
+  .aio-submit:hover { background: var(--accent-hover); }
   .aio-submit:active { transform: scale(0.98); }
-  .aio-submit:disabled { background: rgba(216,255,0,0.3); color: rgba(27,67,50,0.4); cursor: not-allowed; }
+  .aio-submit:disabled { background: rgba(187,200,179,0.3); color: rgba(65,77,60,0.4); cursor: not-allowed; }
 
   .aio-note { font-size: 0.7rem; color: rgba(232,226,208,0.4); font-weight: 300; }
 
@@ -991,7 +991,7 @@ const schemaGraph = {
 
   .spin {
     width: 30px; height: 30px;
-    border: 2px solid rgba(27,67,50,0.1);
+    border: 2px solid rgba(65,77,60,0.1);
     border-top-color: var(--pine);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
@@ -999,7 +999,7 @@ const schemaGraph = {
   }
 
   .loading-txt { font-size: 0.82rem; color: rgba(232,226,208,0.55); font-weight: 300; }
-  .loading-step { font-size: 0.72rem; color: var(--volt); margin-top: 0.35rem; opacity: 0.7; }
+  .loading-step { font-size: 0.72rem; color: var(--accent); margin-top: 0.35rem; opacity: 0.7; }
 
   .aio-results { display: none; margin-top: 2.25rem; padding-top: 2.25rem; border-top: 1px solid rgba(232,226,208,0.08); }
   .aio-results.on { display: block; background: var(--sand-light); border-radius: 2px; padding: 2rem; margin-top: 1.5rem; }
@@ -1019,7 +1019,7 @@ const schemaGraph = {
     color: var(--pine);
   }
   .gr-access-guide { padding: 2.5rem 0; background: var(--sand); color: var(--pine-dark); scroll-margin-top: 96px; }
-  .gr-access-guide h2 { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 1.5rem; margin: .6rem 0 1rem; }
+  .gr-access-guide h2 { font-family: var(--font-sans); font-weight: 500; font-size: 1.5rem; margin: .6rem 0 1rem; }
   .gr-access-guide p, .gr-access-guide li { font-size: .9rem; line-height: 1.7; margin: .7rem 0; }
   .gr-access-guide ol { padding-left: 1.4rem; }
   .gr-access-guide a, .aicv-access a { color: var(--pine); text-decoration: underline; }
@@ -1030,8 +1030,8 @@ const schemaGraph = {
   .gar-visibility-promise, .gr-asof { font-size: 1rem; line-height: 1.7; margin: 1.5rem 0; }
   .gr-research-date { display: block; margin-top: .5rem; font-size: .875rem; }
   .gar-visibility-promise a { color: var(--pine); text-decoration: underline; }
-  .gar-example h2 { font-family: 'DM Sans', sans-serif; font-size: 1.5rem; font-weight: 600; line-height: 1.3; margin: 0 0 .75rem; color: var(--pine-dark); }
-  .gar-example h3 { font-family: 'DM Sans', sans-serif; font-size: 1.05rem; line-height: 1.4; margin: 0 0 .5rem; color: var(--pine-dark); }
+  .gar-example h2 { font-family: var(--font-sans); font-size: 1.5rem; font-weight: 600; line-height: 1.3; margin: 0 0 .75rem; color: var(--pine-dark); }
+  .gar-example h3 { font-family: var(--font-sans); font-size: 1.05rem; line-height: 1.4; margin: 0 0 .5rem; color: var(--pine-dark); }
   .gar-example p, .gar-example a { font-size: 1rem; line-height: 1.6; }
   .gar-example p { margin: .75rem 0; }
   .gar-example-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 1.25rem 0; }
@@ -1073,11 +1073,11 @@ const schemaGraph = {
   .aicv-rung { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
   .aicv-rung-dot { width: 13px; height: 13px; border-radius: 50%; background: var(--pine-light); }
   .aicv-rung.is-horizon .aicv-rung-dot { background: var(--sand); border: 1.5px dashed var(--pine-light); }
-  .aicv-rung.is-active .aicv-rung-dot { background: var(--pine); box-shadow: 0 0 0 3px var(--volt); }
+  .aicv-rung.is-active .aicv-rung-dot { background: var(--pine); box-shadow: 0 0 0 3px var(--accent); }
   .aicv-rung-label { font-size: 0.66rem; color: var(--pine); line-height: 1.25; padding: 0 4px; }
   .aicv-rung.is-horizon .aicv-rung-label { color: #8A9880; }
   .aicv-rung.is-active .aicv-rung-label { font-weight: 700; color: var(--pine-dark); }
-  .aicv-rung-here { font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pine); background: var(--volt); padding: 1px 6px; border-radius: 4px; }
+  .aicv-rung-here { font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pine); background: var(--accent); padding: 1px 6px; border-radius: 4px; }
   .aicv-ladder-net { font-size: 0.66rem; color: #8A9880; text-align: right; margin-top: 6px; }
 
   .aicv-dims { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 1.1rem; }
@@ -1102,8 +1102,8 @@ const schemaGraph = {
 
   .aicv-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 1.1rem; }
   .aicv-foot-meta { font-size: 0.66rem; color: #8A9880; }
-  .aicv-cta { background: var(--volt); color: var(--pine); font-size: 0.75rem; font-weight: 500; padding: 7px 14px; border-radius: 7px; text-decoration: none; }
-  .aicv-cta:hover { background: #e8ff33; }
+  .aicv-cta { background: var(--accent); color: var(--pine); font-size: 0.75rem; font-weight: 500; padding: 7px 14px; border-radius: 7px; text-decoration: none; }
+  .aicv-cta:hover { background: var(--accent-hover); }
 
   /* Footer furniture — same handlers, restyled to the review card's language. */
   .aicv-actions { margin-top: 1.5rem; max-width: 720px; }
@@ -1113,7 +1113,7 @@ const schemaGraph = {
     color: var(--pine);
     padding: 8px 14px;
     border-radius: 7px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.77rem;
     font-weight: 500;
     cursor: pointer;
@@ -1136,7 +1136,7 @@ const schemaGraph = {
   .aio-post-results {
     margin-top: 1.75rem;
     padding: 1.25rem 1.5rem;
-    background: rgba(27,67,50,0.05);
+    background: rgba(65,77,60,0.05);
     border-left: 3px solid var(--pine);
     font-size: 0.95rem;
     color: var(--pine-dark);
@@ -1154,7 +1154,7 @@ const schemaGraph = {
   }
 
   .gar-h2 {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 600;
     font-size: clamp(1.7rem, 3.5vw, 2.5rem);
     color: var(--pine);
@@ -1173,17 +1173,17 @@ const schemaGraph = {
   }
   .gar-body strong { color: var(--pine); font-weight: 600; }
   .gar-body em { font-style: italic; color: var(--pine); }
-  .gar-body a { color: var(--pine); text-decoration: underline; text-decoration-color: rgba(27,67,50,0.3); }
+  .gar-body a { color: var(--pine); text-decoration: underline; text-decoration-color: rgba(65,77,60,0.3); }
   .gar-body a:hover { text-decoration-color: var(--pine); }
 
   .gar-pullquote {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: clamp(1.15rem, 2.2vw, 1.5rem);
     color: var(--pine);
     font-weight: 500;
     line-height: 1.45;
     letter-spacing: -0.015em;
-    border-left: 3px solid var(--volt);
+    border-left: 3px solid var(--accent);
     padding: 0.5rem 0 0.5rem 1.75rem;
     margin: 2.5rem 0 0;
     max-width: 64ch;
@@ -1228,13 +1228,13 @@ const schemaGraph = {
     font-size: 0.62rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--volt);
+    color: var(--accent);
     font-weight: 500;
     margin-bottom: 1.25rem;
   }
 
   .gar-h2-dark {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 600;
     font-size: clamp(1.7rem, 3.5vw, 2.5rem);
     color: var(--sand);
@@ -1252,7 +1252,7 @@ const schemaGraph = {
     margin-bottom: 1.1rem;
   }
   .gar-body-dark strong { color: var(--sand); font-weight: 600; }
-  .gar-body-dark em { font-style: italic; color: var(--volt); }
+  .gar-body-dark em { font-style: italic; color: var(--accent); }
 
   /* Dark bullet list */
   .gar-dark-list {
@@ -1275,7 +1275,7 @@ const schemaGraph = {
     content: '·';
     position: absolute;
     left: 0;
-    color: var(--volt);
+    color: var(--accent);
     font-size: 1.1rem;
     line-height: 1.4;
     font-weight: 700;
@@ -1290,11 +1290,11 @@ const schemaGraph = {
   }
   .gar-network-stmt {
     padding: 1.5rem 1.75rem;
-    background: rgba(216,255,0,0.04);
-    border: 1px solid rgba(216,255,0,0.12);
+    background: rgba(187,200,179,0.04);
+    border: 1px solid rgba(187,200,179,0.12);
   }
   .gar-network-stmt-text {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: clamp(1rem, 1.8vw, 1.15rem);
     font-weight: 600;
     color: var(--sand);
@@ -1332,7 +1332,7 @@ const schemaGraph = {
 
   .gar-tier-card {
     background: var(--sand-light);
-    border: 1px solid rgba(27,67,50,0.15);
+    border: 1px solid rgba(65,77,60,0.15);
     padding: 2.5rem 2rem;
     display: flex;
     flex-direction: column;
@@ -1340,11 +1340,11 @@ const schemaGraph = {
 
   .gar-tier-card.tier-reviewed {
     background: var(--pine);
-    border: 2px solid var(--volt);
+    border: 2px solid var(--accent);
   }
 
   .gar-tier-label {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 700;
     font-size: 1.3rem;
     color: var(--pine);
@@ -1352,7 +1352,7 @@ const schemaGraph = {
     margin-bottom: 0.75rem;
     line-height: 1.2;
   }
-  .gar-tier-label.tier-flagship { color: var(--volt); }
+  .gar-tier-label.tier-flagship { color: var(--accent); }
 
   .gar-tier-hook {
     font-size: 0.92rem;
@@ -1364,9 +1364,9 @@ const schemaGraph = {
   .tier-reviewed .gar-tier-hook { color: rgba(232,226,208,0.75); }
 
   .gar-tier-includes {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.8rem;
-    color: var(--volt);
+    color: var(--accent);
     font-weight: 600;
     letter-spacing: 0.02em;
     margin-bottom: 0.75rem;
@@ -1400,31 +1400,31 @@ const schemaGraph = {
   }
   .gar-tier-list li em { font-style: italic; }
   .gar-tier-list li code {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.8rem;
-    background: rgba(27,67,50,0.08);
+    background: rgba(65,77,60,0.08);
     padding: 0.05rem 0.35rem;
     border-radius: 2px;
   }
 
   .tier-reviewed .gar-tier-list li { color: rgba(232,226,208,0.8); }
-  .tier-reviewed .gar-tier-list li::before { background: var(--volt); opacity: 0.8; }
+  .tier-reviewed .gar-tier-list li::before { background: var(--accent); opacity: 0.8; }
   .tier-reviewed .gar-tier-list li code {
-    background: rgba(216,255,0,0.1);
-    color: var(--volt);
+    background: rgba(187,200,179,0.1);
+    color: var(--accent);
   }
 
   .gar-tier-price {
     margin-top: auto;
     padding: 1.25rem 0;
-    border-top: 1px solid rgba(27,67,50,0.15);
+    border-top: 1px solid rgba(65,77,60,0.15);
   }
 
   .gar-price-block {
     padding: 1rem 0;
-    border-top: 1px solid rgba(216,255,0,0.15);
+    border-top: 1px solid rgba(187,200,179,0.15);
   }
-  .gar-price-block.founding { border-top: 1px solid rgba(216,255,0,0.3); }
+  .gar-price-block.founding { border-top: 1px solid rgba(187,200,179,0.3); }
 
   .gar-price-header {
     font-size: 0.7rem;
@@ -1443,18 +1443,18 @@ const schemaGraph = {
   }
   .gar-price-line strong { font-weight: 700; }
   .tier-reviewed .gar-price-line { color: var(--sand); }
-  .tier-reviewed .gar-price-line strong { color: var(--volt); }
+  .tier-reviewed .gar-price-line strong { color: var(--accent); }
 
   .gar-price-note {
     font-size: 0.8rem;
-    color: rgba(27,67,50,0.55);
+    color: rgba(65,77,60,0.55);
     font-weight: 400;
   }
   .tier-reviewed .gar-price-note { color: rgba(232,226,208,0.5); }
 
   .gar-price-summary {
     font-size: 0.8rem;
-    color: rgba(27,67,50,0.6);
+    color: rgba(65,77,60,0.6);
     font-weight: 400;
     line-height: 1.55;
   }
@@ -1463,10 +1463,10 @@ const schemaGraph = {
   .gar-tier-cta {
     margin-top: 1.5rem;
     display: inline-block;
-    background: var(--volt);
+    background: var(--accent);
     color: var(--pine);
     padding: 0.95rem 1.6rem;
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 0.05em;
@@ -1474,7 +1474,7 @@ const schemaGraph = {
     text-align: center;
     transition: background 0.2s;
   }
-  .gar-tier-cta:hover { background: #e8ff33; }
+  .gar-tier-cta:hover { background: var(--accent-hover); }
 
   /* ─── SECTION 6 — MEMBERS ONLY ─── */
   .gar-deployment-wrap { background: var(--sand-light); }
@@ -1485,7 +1485,7 @@ const schemaGraph = {
   }
 
   .gar-members-lede {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 1.35rem;
     font-weight: 600;
     color: var(--pine);
@@ -1495,7 +1495,7 @@ const schemaGraph = {
   }
 
   .gar-members-bespoke {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 1.05rem;
     font-weight: 600;
     color: var(--pine);
@@ -1520,10 +1520,10 @@ const schemaGraph = {
     padding: 5rem 3rem;
   }
   .gar-bet-closer {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 1.1rem;
     font-weight: 600;
-    color: var(--volt);
+    color: var(--accent);
     letter-spacing: -0.01em;
     margin-top: 1.25rem;
   }
@@ -1540,7 +1540,7 @@ const schemaGraph = {
     color: var(--sand);
     border: 1.5px solid rgba(232,226,208,0.4);
     padding: 0.95rem 1.6rem;
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 0.05em;
@@ -1558,13 +1558,13 @@ const schemaGraph = {
   }
 
   .gar-faq-item {
-    border-top: 1px solid rgba(27,67,50,0.12);
+    border-top: 1px solid rgba(65,77,60,0.12);
     padding: 1.75rem 0;
   }
   .gar-faq-item:first-of-type { border-top: none; }
 
   .gar-faq-q {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 700;
     font-size: 1.05rem;
     color: var(--pine);
@@ -1581,7 +1581,7 @@ const schemaGraph = {
     max-width: 68ch;
   }
   .gar-faq-a em { font-style: italic; color: var(--pine); }
-  .gar-faq-a a { color: var(--pine); text-decoration: underline; text-decoration-color: rgba(27,67,50,0.3); }
+  .gar-faq-a a { color: var(--pine); text-decoration: underline; text-decoration-color: rgba(65,77,60,0.3); }
   .gar-faq-a a:hover { text-decoration-color: var(--pine); }
 
   /* ─── FOOTER (shared with homepage) ─── */
@@ -1591,7 +1591,7 @@ const schemaGraph = {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(18, 43, 34, 0.85);
+    background: rgba(35,39,32, 0.85);
     backdrop-filter: blur(4px);
     z-index: 9999;
     align-items: center;
@@ -1600,32 +1600,12 @@ const schemaGraph = {
   }
   .tos-overlay.on { display: flex; }
 
-  /* Modal surface — ruled 2026-07-26, renamed 2026-08-04.
-     These four values are PAGE-SCOPED, declared on .tos-panel below. They are
-     NOT brand tokens and must not enter tokens.css: a value confined to this
-     one modal component does not earn token status, and promoting it would put
-     a second near-pine-mist green into the shared set. Previously referred to
-     in this comment as "sage" and "forest" — informal words that read like
-     tokens.css entries and were once misread as such. That is why they now
-     carry their scope in the name.
-
-     MEASURED CONTRAST — both figures belong to --tos-close-hover #DFFF40,
-     NOT to --volt #D8FF00:
-       --tos-close-hover #DFFF40 on --tos-panel-bg #E2EDD4  = 1.07:1
-       --tos-text        #234233 on --tos-close-hover #DFFF40 = 9.75:1
-     So #DFFF40 is unusable for text here, and is valid ONLY as a BACKGROUND
-     behind --tos-text — e.g. the close button on hover. Never text, links,
-     or accents.
-
-     TRAP — check the pairs exactly as named above. --volt on --tos-panel-bg
-     measures 1.05:1, and --tos-text on --tos-panel-bg measures 9.11:1;
-     neither reproduces the figures above. A reader who checks those pairs
-     instead will wrongly conclude this ruling is broken. */
+  /* Keep modal text and focus controls readable on the shared palette. */
   .tos-panel {
-    --tos-panel-bg: #E2EDD4;
-    --tos-panel-bd: #C6D6B4;
-    --tos-text: #234233;
-    --tos-close-hover: #DFFF40;
+    --tos-panel-bg: var(--pine-mist);
+    --tos-panel-bd: var(--border-subtle);
+    --tos-text: var(--charcoal);
+    --tos-close-hover: var(--sage);
 
     background: var(--tos-panel-bg);
     border: 1px solid var(--tos-panel-bd);
@@ -1667,7 +1647,7 @@ const schemaGraph = {
   }
 
   .tos-title {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 700;
     font-size: 1.5rem;
     color: var(--tos-text);
@@ -1691,7 +1671,7 @@ const schemaGraph = {
   }
 
   .tos-body h3 {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.75rem;
     font-weight: 600;
     color: var(--tos-text);
@@ -1773,11 +1753,11 @@ const schemaGraph = {
   }
 
   .gar-v2-hero { background: var(--pine-tint); padding: 96px 0 72px; }
-  .gar-v2-diagnostic { background: var(--pine-mist); border-top: 1px dashed rgba(18,43,34,0.15); }
+  .gar-v2-diagnostic { background: var(--pine-mist); border-top: 1px dashed rgba(35,39,32,0.15); }
   .gar-v2-networks { background: var(--pine-tint); padding-bottom: 48px; }
   .gar-v2-tiers { background: var(--pine-mist); }
   .gar-v2-howitworks { background: var(--pine-tint); padding: 48px 0 80px; position: relative; overflow: hidden; }
-  .gar-v2-proof { background: var(--pine-mist); padding: 80px 0; position: relative; overflow: hidden; border-top: 1px dashed rgba(18,43,34,0.12); }
+  .gar-v2-proof { background: var(--pine-mist); padding: 80px 0; position: relative; overflow: hidden; border-top: 1px dashed rgba(35,39,32,0.12); }
   .gar-v2-proof .gar-v2-about-h { max-width: 780px; }
   .gar-v2-proof .gar-v2-about-body { max-width: 780px; }
   .gar-v2-close { background: var(--pine-dark); padding: 96px 0 32px; text-align: left; }
@@ -1791,7 +1771,7 @@ const schemaGraph = {
 
   /* Eyebrows */
   .gar-v2-eyebrow {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 13px;
     color: var(--pine);
     margin-bottom: 18px;
@@ -1802,7 +1782,7 @@ const schemaGraph = {
 
   /* Unified header tier system — desktop-first */
   .gar-v2-h-tier-1 {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 84px;
     font-weight: 800;
     line-height: 0.95;
@@ -1810,14 +1790,14 @@ const schemaGraph = {
     color: var(--pine-dark);
   }
   .gar-v2-h-tier-2 {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 56px;
     font-weight: 800;
     line-height: 1.05;
     letter-spacing: -1.5px;
   }
   .gar-v2-h-tier-3 {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 44px;
     font-weight: 700;
     line-height: 1.15;
@@ -1825,7 +1805,7 @@ const schemaGraph = {
     color: var(--pine-dark);
   }
   .gar-v2-h-tier-4 {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 28px;
     font-weight: 700;
     line-height: 1.3;
@@ -1835,7 +1815,7 @@ const schemaGraph = {
 
   /* Hero */
   .gar-v2-h1 {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 84px;
     font-weight: 800;
     line-height: 0.95;
@@ -1845,7 +1825,7 @@ const schemaGraph = {
     max-width: 520px;
   }
   .gar-v2-hero-sub {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 24px;
     line-height: 1.5;
     color: var(--pine);
@@ -1860,7 +1840,7 @@ const schemaGraph = {
     padding: 18px 38px;
     border-radius: 6px;
     text-decoration: none;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 500;
     font-size: 18px;
   }
@@ -1870,7 +1850,7 @@ const schemaGraph = {
   .gar-v2-proof-strip {
     margin-top: 44px;
     padding-top: 22px;
-    border-top: 1px dashed rgba(18,43,34,0.25);
+    border-top: 1px dashed rgba(35,39,32,0.25);
   }
   .gar-v2-proof-line {
     display: flex;
@@ -1880,7 +1860,7 @@ const schemaGraph = {
     margin-bottom: 8px;
   }
   .gar-v2-proof-stats {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 12px;
     color: var(--pine);
     letter-spacing: 1.8px;
@@ -1892,10 +1872,10 @@ const schemaGraph = {
     align-items: center;
     gap: 4px;
     background: var(--pine-dark);
-    color: var(--volt);
+    color: var(--accent);
     padding: 5px 10px;
     border-radius: 4px;
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 10px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -1905,7 +1885,7 @@ const schemaGraph = {
   .gar-v2-proof-btn:hover { background: var(--pine); }
   .gar-v2-proof-visibility {
     display: block;
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: clamp(1.8rem, 4vw, 3.4rem);
     font-weight: 700;
     color: var(--pine);
@@ -1916,7 +1896,7 @@ const schemaGraph = {
 
   /* Diagnostic */
   .gar-v2-diagnostic-h {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 56px;
     font-weight: 800;
     margin: 0 0 20px;
@@ -1925,14 +1905,14 @@ const schemaGraph = {
     max-width: 560px;
   }
   .gar-v2-diagnostic-h .diag-pine { color: var(--pine); }
-  .gar-v2-diagnostic-h .diag-volt { color: var(--volt); text-shadow: 0 1px 0 rgba(18,43,34,0.18); white-space: nowrap; }
+  .gar-v2-diagnostic-h .diag-volt { color: var(--accent); text-shadow: 0 1px 0 rgba(35,39,32,0.18); white-space: nowrap; }
 
   /* Body text */
   .gar-v2-networks .gar-v2-body { margin: 0; }
 
   /* Networks */
   .gar-v2-networks-h {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 44px;
     font-weight: 700;
     line-height: 1.15;
@@ -1944,7 +1924,7 @@ const schemaGraph = {
 
   /* Tiers */
   .gar-v2-tiers-h {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 44px;
     font-weight: 700;
     margin: 0 0 28px;
@@ -1964,24 +1944,24 @@ const schemaGraph = {
   }
   .gar-v2-booking-text { flex: 1; min-width: 240px; }
   .gar-v2-booking-title {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 17px;
     font-weight: 500;
     margin-bottom: 4px;
   }
   .gar-v2-booking-sub {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 15px;
     color: rgba(245,245,245,0.78);
     font-weight: 400;
   }
   .gar-v2-booking-btn {
-    background: var(--volt);
+    background: var(--accent);
     color: var(--pine-dark);
     padding: 11px 18px;
     border-radius: 4px;
     text-decoration: none;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 15px;
     font-weight: 500;
   }
@@ -2001,11 +1981,11 @@ const schemaGraph = {
     padding: 36px;
     position: relative;
   }
-  .gar-v2-tier-ready { border: 1px solid rgba(18,43,34,0.15); }
+  .gar-v2-tier-ready { border: 1px solid rgba(35,39,32,0.15); }
   .gar-v2-tier-reviewed { border: 2px solid var(--pine-dark); }
   .gar-v2-tier-body { display: flex; flex-direction: column; }
   .gar-v2-tier-eyebrow {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 11px;
     color: var(--pine);
     margin-bottom: 10px;
@@ -2014,7 +1994,7 @@ const schemaGraph = {
     font-weight: 700;
   }
   .gar-v2-tier-name {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 28px;
     font-weight: 700;
     color: var(--pine-dark);
@@ -2023,7 +2003,7 @@ const schemaGraph = {
     white-space: nowrap;
   }
   .gar-v2-tier-desc {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 17px;
     color: var(--pine);
     line-height: 1.5;
@@ -2031,7 +2011,7 @@ const schemaGraph = {
     font-weight: 400;
   }
   .gar-v2-tier-includes {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 14px;
     color: var(--pine-light);
     line-height: 1.5;
@@ -2040,14 +2020,14 @@ const schemaGraph = {
     font-style: italic;
   }
   .gar-v2-tier-divider {
-    border-top: 1px dashed rgba(18,43,34,0.18);
+    border-top: 1px dashed rgba(35,39,32,0.18);
     padding-top: 22px;
   }
   .gar-v2-tier-price-block {
     margin-bottom: 4px;
   }
   .gar-v2-tier-price-main {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 700;
     font-size: 32px;
     color: var(--pine-dark);
@@ -2055,7 +2035,7 @@ const schemaGraph = {
     letter-spacing: -0.5px;
   }
   .gar-v2-tier-price-cadence {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 400;
     font-size: 16px;
     color: var(--pine-light);
@@ -2063,14 +2043,14 @@ const schemaGraph = {
   }
   .gar-v2-tier-price-setup {
     margin-top: 6px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-style: italic;
     font-size: 13px;
     color: var(--pine-light);
     font-weight: 400;
   }
   .gar-v2-tier-inc { display: block; width: 100%; margin: 0.55rem 0 0; padding: 0; background: none; border: 0;
-    font-family: 'DM Sans', sans-serif; font-size: 0.75rem; color: #5C6B52; text-decoration: underline;
+    font-family: var(--font-sans); font-size: 0.75rem; color: #5C6B52; text-decoration: underline;
     text-underline-offset: 2px; cursor: pointer; text-align: center; }
   .gar-v2-tier-inc:hover { color: var(--pine-dark); }
   .gar-v2-tier-cta {
@@ -2080,7 +2060,7 @@ const schemaGraph = {
     padding: 15px 22px;
     border-radius: 4px;
     text-decoration: none;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 16px;
     font-weight: 500;
     text-align: center;
@@ -2090,7 +2070,7 @@ const schemaGraph = {
 
   /* About */
   .gar-v2-about-h {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 28px;
     font-weight: 700;
     line-height: 1.3;
@@ -2100,7 +2080,7 @@ const schemaGraph = {
     letter-spacing: -0.4px;
   }
   .gar-v2-about-body {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 17px;
     line-height: 1.65;
     color: var(--pine);
@@ -2108,7 +2088,7 @@ const schemaGraph = {
     max-width: 540px;
   }
   .gar-v2-about-italic {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 17px;
     line-height: 1.65;
     color: var(--pine);
@@ -2119,7 +2099,7 @@ const schemaGraph = {
 
   /* Final close */
   .gar-v2-close-h {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 44px;
     font-weight: 800;
     line-height: 1.1;
@@ -2129,17 +2109,17 @@ const schemaGraph = {
     max-width: 640px;
   }
   .gar-v2-close-volt {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 32px;
     font-weight: 600;
-    color: var(--volt);
+    color: var(--accent);
     margin: 0 0 36px;
     letter-spacing: -0.4px;
     line-height: 1.15;
     max-width: 540px;
   }
   .gar-v2-close-inventory {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 17px;
     line-height: 1.7;
     color: rgba(245,245,245,0.78);
@@ -2150,12 +2130,12 @@ const schemaGraph = {
   }
   .gar-v2-cta-volt {
     display: inline-block;
-    background: var(--volt);
+    background: var(--accent);
     color: var(--pine-dark);
     padding: 18px 38px;
     border-radius: 6px;
     text-decoration: none;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 500;
     font-size: 18px;
   }
@@ -2164,10 +2144,10 @@ const schemaGraph = {
   .gar-v2-footer-fields {
     margin-top: 64px;
     padding-top: 32px;
-    border-top: 1px dashed rgba(216,255,0,0.2);
+    border-top: 1px dashed rgba(187,200,179,0.2);
   }
   .gar-v2-footer-fiscal {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 14px;
     line-height: 1.7;
     color: rgba(245,245,245,0.65);
@@ -2177,7 +2157,7 @@ const schemaGraph = {
     font-style: italic;
   }
   .gar-v2-footer-email {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 14px;
     line-height: 1.7;
     color: var(--snow);
@@ -2185,7 +2165,7 @@ const schemaGraph = {
     max-width: 540px;
     font-weight: 500;
   }
-  .gar-v2-footer-email a { color: var(--volt); font-weight: 500; }
+  .gar-v2-footer-email a { color: var(--accent); font-weight: 500; }
   /* Non-breaking term wrapper */
   .no-break { white-space: nowrap; }
 
@@ -2201,7 +2181,7 @@ const schemaGraph = {
     padding: 0 48px;
   }
   .gar-v2-tagline {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 13px;
     color: var(--pine);
     letter-spacing: 4px;
@@ -2220,7 +2200,7 @@ const schemaGraph = {
     padding: 0 3rem;
   }
   .gar-v2-callout-bridge-text {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: clamp(1.1rem, 2vw, 1.5rem);
     font-weight: 600;
     color: var(--snow);
@@ -2256,9 +2236,9 @@ const schemaGraph = {
     align-items: center;
     justify-content: space-between;
     padding: 12px 0;
-    border-top: 1px solid rgba(18,43,34,0.12);
-    border-bottom: 1px solid rgba(18,43,34,0.12);
-    font-family: 'Syne', sans-serif;
+    border-top: 1px solid rgba(35,39,32,0.12);
+    border-bottom: 1px solid rgba(35,39,32,0.12);
+    font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 2.2px;
@@ -2295,7 +2275,7 @@ const schemaGraph = {
     gap: 8px;
   }
   .gar-v2-tier-bullets li {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 15px;
     color: var(--pine-light);
     line-height: 1.5;
@@ -2317,7 +2297,7 @@ const schemaGraph = {
   /* ─── TIER NOTE ─── */
   .gar-v2-tier-note {
     margin-top: 18px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 14px;
     color: var(--pine-light);
     line-height: 1.6;
@@ -2326,7 +2306,7 @@ const schemaGraph = {
   .gar-v2-tier-note a {
     color: var(--pine);
     text-decoration: underline;
-    text-decoration-color: rgba(18,43,34,0.3);
+    text-decoration-color: rgba(35,39,32,0.3);
   }
   .gar-v2-tier-note a:hover { text-decoration-color: var(--pine); }
 
@@ -2348,7 +2328,7 @@ const schemaGraph = {
     box-sizing: border-box;
   }
   .gar-v2-why-top .gar-v2-eyebrow {
-    color: var(--volt);
+    color: var(--accent);
     margin-bottom: 14px;
     text-align: left;
   }
@@ -2377,17 +2357,17 @@ const schemaGraph = {
   .gar-v2-why-screenshot-placeholder {
     position: relative;
     z-index: 10;
-    background: rgba(18,43,34,0.08);
-    border: 1px solid rgba(18,43,34,0.15);
+    background: rgba(35,39,32,0.08);
+    border: 1px solid rgba(35,39,32,0.15);
     border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 11px;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: rgba(18,43,34,0.35);
+    color: rgba(35,39,32,0.35);
     align-self: stretch;
     margin-top: 0.5rem;
     box-shadow: none;
@@ -2410,11 +2390,11 @@ const schemaGraph = {
   }
   .gar-v2-agent-pill {
     background: transparent;
-    color: var(--volt);
-    border: 1px solid var(--volt);
+    color: var(--accent);
+    border: 1px solid var(--accent);
     padding: 8px 18px;
     border-radius: 100px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 14px;
     font-weight: 400;
     line-height: 1.4;
@@ -2436,8 +2416,8 @@ const schemaGraph = {
   .gar-v2-hw-step {
     display: inline-block;
     background: var(--pine-dark);
-    color: var(--volt);
-    font-family: 'Syne', sans-serif;
+    color: var(--accent);
+    font-family: var(--font-sans);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -2447,13 +2427,13 @@ const schemaGraph = {
   }
   .gar-v2-hw-arrow {
     font-size: 24px;
-    color: var(--volt);
+    color: var(--accent);
     padding: 0 16px;
     flex-shrink: 0;
     align-self: center;
   }
   .gar-v2-hw-title {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 13px;
     font-weight: 700;
     color: var(--pine);
@@ -2463,7 +2443,7 @@ const schemaGraph = {
     line-height: 1.4;
   }
   .gar-v2-hw-body {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 14px;
     line-height: 1.65;
     color: var(--pine);
@@ -2537,16 +2517,16 @@ const schemaGraph = {
   }
   /* ================================================================
      GET AGENT READY — sales-page refresh
-     DM Sans throughout · flat white hairline cards · volt = CTAs only
+     DM Sans throughout · flat white hairline cards · sage accents
      ================================================================ */
   .gr-wrap { max-width: 1140px; margin: 0 auto; padding: 0 1.5rem; }
-  .gr-fold, .gr-why { font-family: 'DM Sans', sans-serif; color: var(--pine); }
+  .gr-fold, .gr-why { font-family: var(--font-sans); color: var(--pine); }
 
   /* Above the fold */
   .gr-fold { background: var(--pine-tint); padding: 64px 0 72px; }
   .gr-fold-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
   .gr-eyebrow { font-size: .75rem; letter-spacing: .09em; text-transform: uppercase; color: var(--pine-light); font-weight: 500; margin-bottom: .9rem; }
-  .gr-h1 { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: clamp(2.4rem, 4.6vw, 3.4rem); line-height: 1.08; letter-spacing: -.01em; color: var(--pine-dark); margin: 0 0 1rem; }
+  .gr-h1 { font-family: var(--font-sans); font-weight: 500; font-size: clamp(2.4rem, 4.6vw, 3.4rem); line-height: 1.08; letter-spacing: -.01em; color: var(--pine-dark); margin: 0 0 1rem; }
   .gr-sub { font-size: 1.05rem; line-height: 1.6; color: var(--pine); margin: 0 0 .6rem; }
   .gr-lead { font-size: 1rem; line-height: 1.7; color: var(--pine); margin: 0 0 .9rem; max-width: none; }
   /* Still flex with a single child: the wrapper keeps its own vertical rhythm
@@ -2557,10 +2537,13 @@ const schemaGraph = {
   .gr-stats { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .9rem; color: var(--pine); }
 
   /* Tool card */
-  .gr-tool { background: #fff; border: .5px solid rgba(18,43,34,.2); border-radius: 12px; padding: 28px 28px 30px; }
+  .gr-tool { background: var(--ivory); border: .5px solid rgba(35,39,32,.2); border-radius: 12px; padding: 28px 28px 30px; }
   .gr-tool-label { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--pine-light); font-weight: 600; margin-bottom: .7rem; }
-  .gr-tool-h { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 1.55rem; line-height: 1.2; color: var(--pine-dark); margin: 0 0 .4rem; }
+  .gr-tool-h { font-family: var(--font-sans); font-weight: 500; font-size: 1.55rem; line-height: 1.2; color: var(--pine-dark); margin: 0 0 .4rem; }
   .gr-tool-sub { font-size: .95rem; line-height: 1.6; color: var(--pine); margin: 0 0 1.2rem; }
+  .gr-tool-sub a { color: var(--olive); text-underline-offset: .2em; }
+  .gr-tool .aio-input { background: var(--ivory); color: var(--charcoal); border-color: var(--olive); }
+  .gr-tool .aio-input::placeholder { color: var(--ink-muted); }
   .gr-tool .aio-card { background: transparent; border: none; border-radius: 0; padding: 0; margin: 0; }
   .gr-tool .aio-callout-item { color: var(--pine-light); }
   .gr-tool .aio-callout-divider { color: var(--pine-light); opacity: .5; }
@@ -2573,27 +2556,27 @@ const schemaGraph = {
 
   /* Get Agent Ready ladder (free card, Agent Ready, Consulting), with the
      separate ChatGPT Business Hub service line as a sidecard */
-  .gar-v2-tiers { background: var(--pine-mist); font-family: 'DM Sans', sans-serif; }
-  .gar-v2-tiers-h { font-family: 'DM Sans', sans-serif; font-weight: 500; letter-spacing: -.01em; text-transform: none; color: var(--pine-dark); }
+  .gar-v2-tiers { background: var(--pine-mist); font-family: var(--font-sans); }
+  .gar-v2-tiers-h { font-family: var(--font-sans); font-weight: 500; letter-spacing: -.01em; text-transform: none; color: var(--pine-dark); }
   .gar-v2-tier-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .gar-v2-tier-card { background: #fff; border: .5px solid rgba(18,43,34,.18); border-radius: 12px; padding: 22px; box-shadow: none; min-width: 0; }
+  .gar-v2-tier-card { background: #fff; border: .5px solid rgba(35,39,32,.18); border-radius: 12px; padding: 22px; box-shadow: none; min-width: 0; }
   /* Share actual row sizes, including wrapped prices/buttons at browser zoom.
      Each three-, two-, or one-card group aligns without fixed copy heights. */
   @supports (grid-template-rows: subgrid) {
     .gar-v2-tier-card { grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
   }
   .gar-v2-tier-eyebrow { font-size: .68rem; letter-spacing: .08em; color: var(--pine-light); font-weight: 600; text-transform: uppercase; }
-  .gar-v2-tier-name { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 1.15rem; color: var(--pine-dark); white-space: normal; }
+  .gar-v2-tier-name { font-family: var(--font-sans); font-weight: 500; font-size: 1.15rem; color: var(--pine-dark); white-space: normal; }
   .gar-v2-tier-desc { font-size: .88rem; line-height: 1.55; color: var(--pine); }
-  .gar-v2-tier-price-main { font-family: 'DM Sans', sans-serif; font-weight: 500; color: var(--pine-dark); }
+  .gar-v2-tier-price-main { font-family: var(--font-sans); font-weight: 500; color: var(--pine-dark); }
   .gar-v2-tier-price-cadence { display: inline-block; white-space: nowrap; }
   /* Equal button height so 1-line ("Join Premium") and 2-line CTAs share a grid row,
      keeping price + CTA baselines aligned across the three offers. */
   .gar-v2-tier-cta { background: var(--pine); color: #fff; border: none; min-height: 82px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; }
   .gar-v2-tier-cta:hover { background: var(--pine-dark); }
   .gar-v2-booking-btn { background: var(--pine); color: #fff; }
-  .gr-cta-volt { background: var(--volt); color: var(--pine-dark); font-weight: 600; }
-  .gr-cta-volt:hover { background: var(--volt); filter: brightness(.95); }
+  .gr-cta-volt { background: var(--accent); color: var(--pine-dark); font-weight: 600; }
+  .gr-cta-volt:hover { background: var(--accent); filter: brightness(.95); }
   .gr-starthere { display: inline-block; background: var(--pine-dark); color: #fff; font-size: .58rem; font-weight: 700; letter-spacing: .06em; padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
 
 
@@ -2614,47 +2597,47 @@ const schemaGraph = {
     margin-top: 0;
     display: flex;
     flex-direction: column;
-    background: var(--pine-dark);
-    color: var(--snow);
-    border-left: 4px solid var(--volt);
+    background: var(--lavender);
+    color: var(--charcoal);
+    border-left: 4px solid var(--olive);
     border-radius: 12px;
     padding: 26px 22px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     min-width: 0;
   }
   .gr-hub-sidecard-label {
-    color: var(--volt);
+    color: var(--olive);
     font-size: .69rem;
     font-weight: 700;
     letter-spacing: .12em;
     margin: 0 0 16px;
   }
   .gr-hub-sidecar h3 {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: clamp(1.2rem, 1.5vw, 1.5rem);
     font-weight: 600;
     line-height: 1.25;
     letter-spacing: -.02em;
-    color: #fff;
+    color: var(--charcoal);
     margin: 0 0 16px;
   }
   .gr-hub-sidecar p:not(.gr-hub-sidecard-label) {
     font-size: .87rem;
     line-height: 1.6;
-    color: rgba(255,255,255,.84);
+    color: var(--ink-muted);
     margin: 0 0 13px;
   }
-  .gr-hub-sidecar .gr-hub-sidecard-free strong { color: #fff; }
-  .gr-hub-sidecard-free a { color: var(--volt); text-underline-offset: 3px; }
-  .gr-hub-sidecard-free a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .gr-hub-sidecar .gr-hub-sidecard-free strong { color: var(--charcoal); }
+  .gr-hub-sidecard-free a { color: var(--olive); text-underline-offset: 3px; }
+  .gr-hub-sidecard-free a:focus-visible { outline: 2px solid var(--charcoal); outline-offset: 2px; }
   .gr-hub-sidecard-bottom { margin-top: auto; }
   .gr-hub-sidecard-divider {
-    border-top: 1px dashed rgba(255,255,255,.36);
+    border-top: 1px dashed var(--ink-muted);
     margin: 18px 0 18px;
   }
   .gr-hub-sidecar .gr-hub-sidecard-service {
     font-size: .65rem !important;
-    color: rgba(255,255,255,.73) !important;
+    color: var(--ink-muted) !important;
     font-weight: 700;
     letter-spacing: .08em;
     margin: 0 0 7px !important;
@@ -2666,7 +2649,7 @@ const schemaGraph = {
     flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 5px;
-    color: #fff;
+    color: var(--charcoal);
   }
   .gr-hub-sidecard-price strong {
     font-size: clamp(1.65rem, 2vw, 2.05rem);
@@ -2674,10 +2657,10 @@ const schemaGraph = {
     line-height: 1.12;
     letter-spacing: -.035em;
   }
-  .gr-hub-sidecard-price span { font-size: .82rem; color: rgba(255,255,255,.78); }
+  .gr-hub-sidecard-price span { font-size: .82rem; color: var(--ink-muted); }
   .gr-hub-sidecard-link {
     color: var(--pine-dark);
-    background: var(--volt);
+    background: var(--ivory);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -2691,11 +2674,11 @@ const schemaGraph = {
     border-radius: 4px;
   }
   .gr-hub-sidecard-link:hover { filter: brightness(.94); }
-  .gr-hub-sidecard-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .gr-hub-sidecard-link:focus-visible { outline: 2px solid var(--charcoal); outline-offset: 3px; }
   .gr-hub-sidecar .gr-hub-sidecard-note {
     font-size: .72rem !important;
     line-height: 1.45 !important;
-    color: rgba(255,255,255,.68) !important;
+    color: var(--ink-muted) !important;
     margin: 0 !important;
   }
   /* Keep the sidecard beside the three offers in ordinary desktop windows.
@@ -2731,26 +2714,26 @@ const schemaGraph = {
 
   /* Condensed persuasion */
   .gr-why { background: var(--pine-tint); padding: 48px 0; }
-  .gr-why-lead { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.4; color: var(--pine-dark); max-width: none; margin: 0 0 1.75rem; }
+  .gr-why-lead { font-family: var(--font-sans); font-weight: 500; font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.4; color: var(--pine-dark); max-width: none; margin: 0 0 1.75rem; }
   .gr-why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px; }
-  .gr-col-h { font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 1rem; color: var(--pine-dark); margin: 0 0 .75rem; }
+  .gr-col-h { font-family: var(--font-sans); font-weight: 600; font-size: 1rem; color: var(--pine-dark); margin: 0 0 .75rem; }
   .gr-col-body { font-size: .88rem; line-height: 1.6; color: var(--pine); margin: 0; }
   .gr-steps { margin: 0; padding-left: 1.1rem; font-size: .88rem; line-height: 1.6; color: var(--pine); }
   .gr-steps li { margin-bottom: .6rem; }
   .gr-agents { margin-top: 3rem; }
   .gr-agents-label { font-size: .72rem; letter-spacing: .09em; text-transform: uppercase; color: var(--pine-light); font-weight: 500; }
   .gr-pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
-  .gr-pill { font-size: .8rem; color: var(--pine); background: rgba(255,255,255,.55); border: .5px solid rgba(18,43,34,.15); border-radius: 999px; padding: .3rem .8rem; }
+  .gr-pill { font-size: .8rem; color: var(--pine); background: rgba(255,255,255,.55); border: .5px solid rgba(35,39,32,.15); border-radius: 999px; padding: .3rem .8rem; }
   .gr-fiscal { margin-top: 2.5rem; font-size: .8rem; line-height: 1.6; color: var(--pine-light); max-width: 72ch; }
   .gr-fiscal a { color: var(--pine-dark); }
 
   /* FAQ — visible twin of FAQPage JSON-LD. Use the full section width;
      answers are deliberately short instead of boxed into a narrow text column. */
-  .gar-v2-faq { background: var(--pine-mist); padding: 56px 0 64px; border-top: 1px dashed rgba(18,43,34,0.12); }
+  .gar-v2-faq { background: var(--pine-mist); padding: 56px 0 64px; border-top: 1px dashed rgba(35,39,32,0.12); }
   .gar-v2-faq-list { width: 100%; }
-  .gar-v2-faq-item { padding: 1.1rem 0; border-top: 1px dashed rgba(18,43,34,0.15); }
+  .gar-v2-faq-item { padding: 1.1rem 0; border-top: 1px dashed rgba(35,39,32,0.15); }
   .gar-v2-faq-item:first-child { border-top: 0; padding-top: 0; }
-  .gar-v2-faq-q { font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 1.05rem; line-height: 1.35; color: var(--pine-dark); margin: 0 0 .6rem; }
+  .gar-v2-faq-q { font-family: var(--font-sans); font-weight: 600; font-size: 1.05rem; line-height: 1.35; color: var(--pine-dark); margin: 0 0 .6rem; }
   .gar-v2-faq-a { font-size: .95rem; line-height: 1.65; color: var(--pine); margin: 0; }
   .gar-v2-faq .gr-fiscal, .gr-why .gr-fiscal { max-width: none; }
   @media (max-width: 640px) { .gar-v2-faq { padding: 40px 0 48px; } }

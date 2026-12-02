@@ -170,33 +170,33 @@ const schemaGraph = {
   /* ─── NAV ─── */
   nav { display:flex; align-items:center; justify-content:space-between; padding:1.25rem 3rem; background:var(--gunmetal); position:sticky; top:0; z-index:50; }
   .nav-logo { display:flex; align-items:center; gap:0.75rem; text-decoration:none; }
-  .nav-logo-mark { width:36px; height:36px; background:var(--volt); display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-weight:800; font-size:11px; color:var(--pine); letter-spacing:0.02em; flex-shrink:0; }
+  .nav-logo-mark { width:36px; height:36px; background:var(--accent); display:flex; align-items:center; justify-content:center; font-family:var(--font-sans); font-weight:800; font-size:11px; color:var(--pine); letter-spacing:0.02em; flex-shrink:0; }
   .nav-logo-words { display:flex; flex-direction:column; line-height:1; gap:2px; }
-  .nav-logo-aicv { font-family:'Syne',sans-serif; font-weight:800; font-size:0.9rem; color:var(--sand); letter-spacing:0.04em; }
+  .nav-logo-aicv { font-family:var(--font-sans); font-weight:800; font-size:0.9rem; color:var(--sand); letter-spacing:0.04em; }
   .nav-logo-sub { font-size:0.6rem; font-weight:300; color:rgba(232,226,208,0.4); letter-spacing:0.08em; text-transform:uppercase; }
   .nav-right { display:flex; align-items:center; gap:1.5rem; }
   .nav-links { display:flex; align-items:center; gap:1.75rem; }
   .nav-links a { font-size:0.78rem; color:var(--sand); text-decoration:none; letter-spacing:0.03em; transition:color 0.2s; }
-  .nav-links a:hover { color:var(--volt); }
+  .nav-links a:hover { color:var(--accent); }
   .nav-aio-btn { font-size:0.72rem; color:var(--sand); text-decoration:none; border:1px solid rgba(232,226,208,0.25); padding:0.4rem 0.9rem; letter-spacing:0.04em; transition:all 0.2s; font-weight:500; }
-  .nav-aio-btn:hover { background:var(--volt); color:var(--pine); border-color:var(--volt); }
-  .nav-docs-btn { background:var(--volt); color:var(--pine); padding:0.45rem 1.1rem; font-family:'Syne',sans-serif; font-size:0.72rem; font-weight:700; text-decoration:none; letter-spacing:0.04em; transition:background 0.2s; }
+  .nav-aio-btn:hover { background:var(--accent); color:var(--pine); border-color:var(--accent); }
+  .nav-docs-btn { background:var(--accent); color:var(--pine); padding:0.45rem 1.1rem; font-family:var(--font-sans); font-size:0.72rem; font-weight:700; text-decoration:none; letter-spacing:0.04em; transition:background 0.2s; }
   .nav-docs-btn:hover { background:var(--pine-tint); }
 
   /* ─── FOOTER ─── */
 
   /* ─── TOS MODAL ─── */
-  .tos-overlay { display:none; position:fixed; inset:0; background:rgba(18,43,34,0.85); backdrop-filter:blur(4px); z-index:9999; align-items:center; justify-content:center; padding:1.5rem; }
+  .tos-overlay { display:none; position:fixed; inset:0; background:rgba(35,39,32,0.85); backdrop-filter:blur(4px); z-index:9999; align-items:center; justify-content:center; padding:1.5rem; }
   .tos-overlay.on { display:flex; }
-  .tos-panel { background:var(--gunmetal); border:1px solid rgba(232,226,208,0.12); border-top:3px solid var(--volt); max-width:660px; width:100%; max-height:85vh; overflow-y:auto; padding:3rem 3rem 2.5rem; position:relative; }
+  .tos-panel { background:var(--gunmetal); border:1px solid rgba(232,226,208,0.12); border-top:3px solid var(--accent); max-width:660px; width:100%; max-height:85vh; overflow-y:auto; padding:3rem 3rem 2.5rem; position:relative; }
   .tos-close { position:absolute; top:1.25rem; right:1.25rem; background:none; border:1px solid rgba(232,226,208,0.2); color:rgba(232,226,208,0.6); width:2rem; height:2rem; cursor:pointer; font-size:0.8rem; display:flex; align-items:center; justify-content:center; transition:border-color 0.2s, color 0.2s; }
-  .tos-close:hover { border-color:var(--volt); color:var(--volt); }
-  .tos-label { font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--volt); margin-bottom:0.6rem; font-weight:500; }
-  .tos-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1.5rem; color:var(--sand); letter-spacing:-0.02em; margin-bottom:0.35rem; }
+  .tos-close:hover { border-color:var(--accent); color:var(--accent); }
+  .tos-label { font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin-bottom:0.6rem; font-weight:500; }
+  .tos-title { font-family:var(--font-sans); font-weight:700; font-size:1.5rem; color:var(--sand); letter-spacing:-0.02em; margin-bottom:0.35rem; }
   .tos-date { font-size:0.7rem; color:rgba(232,226,208,0.4); font-weight:300; margin-bottom:2rem; }
   .tos-body p { font-size:0.875rem; color:rgba(232,226,208,0.7); font-weight:300; line-height:1.75; margin-bottom:1rem; }
-  .tos-body h3 { font-family:'Syne',sans-serif; font-size:0.75rem; font-weight:600; color:var(--sand); letter-spacing:0.08em; text-transform:uppercase; margin:1.75rem 0 0.5rem; }
-  .tos-body a { color:var(--volt); text-decoration:none; }
+  .tos-body h3 { font-family:var(--font-sans); font-size:0.75rem; font-weight:600; color:var(--sand); letter-spacing:0.08em; text-transform:uppercase; margin:1.75rem 0 0.5rem; }
+  .tos-body a { color:var(--accent); text-decoration:none; }
   .tos-body a:hover { text-decoration:underline; }
 
   /* ─── MVA PAGE ─── */
@@ -207,7 +207,7 @@ const schemaGraph = {
     position: relative;
   }
   .mva-eyebrow {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 13px;
     color: var(--pine);
     margin-bottom: 18px;
@@ -216,7 +216,7 @@ const schemaGraph = {
     font-weight: 700;
   }
   .mva-tiers .mva-eyebrow,
-  .mva-for-agents .mva-eyebrow { color: var(--volt); }
+  .mva-for-agents .mva-eyebrow { color: var(--accent); }
 
   /* Hero */
   .mva-hero {
@@ -226,7 +226,7 @@ const schemaGraph = {
     overflow: hidden;
   }
   .mva-h1 {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: clamp(56px, 8vw, 96px);
     font-weight: 800;
     line-height: 0.95;
@@ -235,7 +235,7 @@ const schemaGraph = {
     margin: 0 0 32px;
   }
   .mva-def {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 20px;
     line-height: 1.65;
     color: var(--pine);
@@ -248,7 +248,7 @@ const schemaGraph = {
   .mva-context {
     background: var(--pine-mist);
     padding: 80px 0;
-    border-top: 1px dashed rgba(18,43,34,0.15);
+    border-top: 1px dashed rgba(35,39,32,0.15);
   }
   .mva-carries {
     background: var(--pine-tint);
@@ -257,10 +257,10 @@ const schemaGraph = {
   .mva-why {
     background: var(--pine-mist);
     padding: 80px 0;
-    border-top: 1px dashed rgba(18,43,34,0.12);
+    border-top: 1px dashed rgba(35,39,32,0.12);
   }
   .mva-h2 {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: clamp(28px, 4vw, 44px);
     font-weight: 700;
     line-height: 1.15;
@@ -271,7 +271,7 @@ const schemaGraph = {
   }
   .mva-tiers .mva-h2 { color: var(--sand); }
   .mva-body {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 18px;
     line-height: 1.7;
     color: var(--pine);
@@ -290,7 +290,7 @@ const schemaGraph = {
     gap: 1.25rem;
   }
   .mva-list li {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 17px;
     line-height: 1.65;
     color: var(--pine-dark);
@@ -322,24 +322,24 @@ const schemaGraph = {
     border: 1px solid rgba(232,226,208,0.12);
     padding: 2rem;
   }
-  .mva-tier-card--premium { border-color: var(--volt); }
+  .mva-tier-card--premium { border-color: var(--accent); }
   .mva-tier-name {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 18px;
     font-weight: 700;
-    color: var(--volt);
+    color: var(--accent);
     margin-bottom: 0.75rem;
     letter-spacing: -0.01em;
   }
   .mva-tier-desc {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 15px;
     line-height: 1.7;
     color: rgba(232,226,208,0.75);
     margin: 0 0 0.75rem;
   }
   .mva-tier-note {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 14px;
     line-height: 1.65;
     color: rgba(232,226,208,0.5);
@@ -348,11 +348,11 @@ const schemaGraph = {
   }
   .mva-cta {
     display: inline-block;
-    background: var(--volt);
+    background: var(--accent);
     color: var(--pine-dark);
     padding: 16px 32px;
     text-decoration: none;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 600;
     font-size: 16px;
     border-radius: 4px;
@@ -366,14 +366,14 @@ const schemaGraph = {
     padding: 64px 0;
   }
   .mva-agents-body {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 15px;
     line-height: 1.75;
     color: rgba(232,226,208,0.65);
     max-width: 720px;
     margin: 0;
   }
-  .mva-agents-link { color: var(--volt); text-decoration: none; }
+  .mva-agents-link { color: var(--accent); text-decoration: none; }
   .mva-agents-link:hover { text-decoration: underline; }
 
   /* Tagline band */
@@ -391,7 +391,7 @@ const schemaGraph = {
     justify-content: center;
   }
   .mva-tagline {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 11px;
     letter-spacing: 4px;
     text-transform: uppercase;

@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+:root {
+  --sage: #BBC8B3;
+  --lavender: #C0BDD7;
+  --ochre: #D5BF92;
+  --ivory: #FDFCF9;
+  --charcoal: #232720;
+  --olive: #414D3C;
+  --surface-muted: #F3F1EA;
+  --border-subtle: #DEDFD7;
+  --ink-muted: #464A40;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+
+  /* Semantic aliases shared by the existing templates. */
+  --accent: var(--sage);
+  --accent-hover: var(--lavender);
+  --pine: var(--olive);
+  --pine-light: var(--olive);
+  --pine-dark: var(--charcoal);
+  --pine-tint: var(--sage);
+  --pine-mist: #E8EDE4;
+  --gunmetal: var(--charcoal);
+  --gunmetal-2: #30362C;
+  --snow: var(--ivory);
+  --sand: var(--ivory);
+  --sand-light: var(--ivory);
+  --sand-dark: var(--border-subtle);
+  --sky: #7ED4E6;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+}
+
+/* Two-tone focus ring remains visible on both light and dark surfaces. */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--ivory);
+}
+
+/* Two-tone focus ring remains visible on both light and dark surfaces. */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--ivory);
+}

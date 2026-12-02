@@ -582,11 +582,11 @@ const personSchema = {
   .nav-logo-mark {
     width: 36px;
     height: 36px;
-    background: var(--volt);
+    background: var(--accent);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 800;
     font-size: 11px;
     color: var(--pine);
@@ -602,7 +602,7 @@ const personSchema = {
   }
 
   .nav-logo-aicv {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 800;
     font-size: 0.9rem;
     color: var(--sand);
@@ -638,7 +638,7 @@ const personSchema = {
     transition: color 0.2s;
   }
 
-  .nav-links a:hover { color: var(--volt); }
+  .nav-links a:hover { color: var(--accent); }
 
   .nav-aio-btn {
     font-size: 0.72rem;
@@ -652,16 +652,16 @@ const personSchema = {
   }
 
   .nav-aio-btn:hover {
-    background: var(--volt);
+    background: var(--accent);
     color: var(--pine);
-    border-color: var(--volt);
+    border-color: var(--accent);
   }
 
   .nav-docs-btn {
-    background: var(--volt);
+    background: var(--accent);
     color: var(--pine);
     padding: 0.45rem 1.1rem;
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -669,14 +669,14 @@ const personSchema = {
     transition: background 0.2s;
   }
 
-  .nav-docs-btn:hover { background: #e8ff33; }
+  .nav-docs-btn:hover { background: var(--accent-hover); }
 
   /* ─── HERO ─── */
   .hero {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: #081d17;
+    background: var(--charcoal);
   }
 
   /* Same landscape as .org, reused unmodified. The technical treatment is
@@ -685,12 +685,12 @@ const personSchema = {
   .hero-landscape img { width: 100%; height: 100%; object-fit: cover; object-position: center 68%; filter: saturate(.35) contrast(1.12); }
   .hero::before {
     content: ''; position: absolute; inset: 0; z-index: 1;
-    background: linear-gradient(90deg, rgba(6,26,20,.94), rgba(9,35,28,.72) 60%, rgba(9,35,28,.40)),
-                linear-gradient(0deg, rgba(6,26,20,.92), transparent 85%);
+    background: linear-gradient(90deg, rgba(35,39,32,.95), rgba(65,77,60,.79) 60%, rgba(65,77,60,.48)),
+                linear-gradient(0deg, rgba(35,39,32,.88), transparent 85%);
   }
   .hero::after {
     content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-    background-image: linear-gradient(rgba(190,224,197,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(190,224,197,.10) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(187,200,179,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(187,200,179,.07) 1px, transparent 1px);
     background-size: 72px 72px;
     mask-image: linear-gradient(90deg, transparent 20%, #000);
   }
@@ -716,13 +716,13 @@ const personSchema = {
   .eyebrow-pip {
     width: 6px;
     height: 6px;
-    background: var(--volt);
+    background: var(--accent);
     border-radius: 50%;
     flex-shrink: 0;
   }
 
   .hero-headline {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 600;
     font-size: clamp(2.4rem, 5.5vw, 4.75rem);
     line-height: 1.02;
@@ -734,7 +734,7 @@ const personSchema = {
   }
 
   .hero-tagline {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: clamp(1rem, 2vw, 1.3rem);
     font-weight: 400;
     color: var(--pine-mist);
@@ -745,7 +745,7 @@ const personSchema = {
   }
 
   .hero-tagline strong {
-    color: var(--volt);
+    color: var(--accent);
     font-weight: 600;
   }
 
@@ -783,12 +783,12 @@ const personSchema = {
     padding: clamp(2rem, 5vw, 4.5rem) 0 1.5rem;
   }
   .services-panel {
-    color: #232720;
-    background: #fdfcf9;
-    border: 1px solid #dedfd7;
+    color: var(--charcoal);
+    background: var(--ivory);
+    border: 1px solid var(--border-subtle);
     border-radius: 16px;
     padding: clamp(.9rem, 3vw, 2rem);
-    font-family: 'DM Sans', system-ui, sans-serif;
+    font-family: var(--font-sans);
   }
   .services-panel h2 {
     margin: 0 0 1.25rem;
@@ -801,9 +801,9 @@ const personSchema = {
     border-radius: 8px;
     padding: clamp(.9rem, 2vw, 1.3rem);
   }
-  .service-band-sage { background: #bbc8b3; }
-  .service-band-lavender { background: #c0bdd7; }
-  .service-band-ochre { background: #d5bf92; }
+  .service-band-sage { background: var(--sage); }
+  .service-band-lavender { background: var(--lavender); }
+  .service-band-ochre { background: var(--ochre); }
   .service-band h3 {
     font-size: clamp(1.25rem, 2.5vw, 1.65rem);
     line-height: 1.18;
@@ -815,7 +815,7 @@ const personSchema = {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 1rem;
     padding: 1.1rem 0;
-    border-bottom: 1px solid #dedfd7;
+    border-bottom: 1px solid var(--border-subtle);
   }
   .service-offer h4 { font-size: 1.05rem; line-height: 1.3; }
   .service-offer p:not(.service-price) { margin: .3rem 0 .55rem; line-height: 1.5; }
@@ -827,27 +827,27 @@ const personSchema = {
   }
   .service-price { text-align: right; white-space: nowrap; }
   .service-price strong { display: block; font-size: 1.45rem; line-height: 1.1; }
-  .service-price span { color: #50564b; font-size: .8rem; }
+  .service-price span { color: var(--ink-muted); font-size: .8rem; }
   .service-consulting, .service-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
   .service-consulting { justify-content: space-between; align-items: baseline; }
   .service-links { margin-top: .75rem; }
-  .service-provider { margin-top: 1rem; color: #50564b; font-size: .8rem; }
+  .service-provider { margin-top: 1rem; color: var(--ink-muted); font-size: .8rem; }
 
   .path-card-cta {
     display: inline-block;
     margin-top: 0.4rem;
     font-size: 0.875rem;
     font-weight: 700;
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     letter-spacing: 0.06em;
-    background: var(--volt);
+    background: var(--accent);
     color: var(--pine);
     padding: 0.8rem 1.1rem;
     text-decoration: none;
     transition: background 0.2s, letter-spacing 0.2s;
     align-self: flex-start;
   }
-  .path-card-cta:hover { background: #e8ff33; letter-spacing: 0.1em; }
+  .path-card-cta:hover { background: var(--accent-hover); letter-spacing: 0.1em; }
 
   /* Demoted secondary doors — quiet text links, no card, no button */
   .path-secondary {
@@ -886,7 +886,7 @@ const personSchema = {
   }
 
   .intel-what-header {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 600;
     font-size: clamp(1.3rem, 2.5vw, 2rem);
     color: var(--pine);
@@ -911,23 +911,23 @@ const personSchema = {
 
   /* Human decisions give the agent examples a scannable, editorial structure.
      All examples stay visible in HTML: no carousel, tabs or extra JavaScript. */
-  .agent-use-wrap { background: var(--pine-mist); border-block: 1px solid rgba(27,67,50,.12); scroll-margin-top: 6rem; }
+  .agent-use-wrap { background: var(--pine-mist); border-block: 1px solid rgba(65,77,60,.12); scroll-margin-top: 6rem; }
   .agent-use-section { padding-block: 3rem; }
   .agent-use-header { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; align-items: end; margin-bottom: 2rem; }
   .agent-use-eyebrow { font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--pine-light); margin-bottom: .75rem; }
-  .agent-use-header h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.6rem, 2.7vw, 2.5rem); font-weight: 600; line-height: 1.15; letter-spacing: -.03em; color: var(--pine); }
+  .agent-use-header h2 { font-family: var(--font-sans); font-size: clamp(1.6rem, 2.7vw, 2.5rem); font-weight: 600; line-height: 1.15; letter-spacing: -.03em; color: var(--pine); }
   .agent-use-intro { font-size: 1rem; line-height: 1.7; }
   .agent-use-caption { font-size: .8rem; color: var(--pine-light); margin-bottom: .85rem; }
   .agent-use-scenarios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; gap: 2rem; }
   .agent-use-scenario { display: flex; flex-direction: column; border-top: 2px solid var(--pine-light); padding-top: 1.15rem; }
-  .agent-use-scenario h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 600; line-height: 1.35; color: var(--pine); margin-bottom: .9rem; }
+  .agent-use-scenario h3 { font-family: var(--font-sans); font-size: 1.1rem; font-weight: 600; line-height: 1.35; color: var(--pine); margin-bottom: .9rem; }
   .agent-use-question { font-size: 1.125rem; line-height: 1.6; margin-bottom: 1.25rem; }
   .agent-use-relevance { margin-top: auto; font-size: .9rem; line-height: 1.6; }
   .agent-use-label { font-size: .72rem; font-weight: 600; letter-spacing: .03em; color: var(--pine-light); margin-bottom: .25rem; }
   .agent-use-cta { display: inline-block; align-self: flex-start; margin-top: 1rem; color: var(--pine); font-size: .9rem; font-weight: 600; line-height: 1.5; text-underline-offset: .2em; }
   .agent-use-cta:focus-visible { outline: 2px solid var(--pine); outline-offset: 4px; }
-  .agent-use-next { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.25rem 2.5rem; margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid rgba(27,67,50,.25); }
-  .agent-use-next h3 { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 1.15rem; line-height: 1.35; color: var(--pine); margin-bottom: .5rem; }
+  .agent-use-next { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.25rem 2.5rem; margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid rgba(65,77,60,.25); }
+  .agent-use-next h3 { font-family: var(--font-sans); font-weight: 600; font-size: 1.15rem; line-height: 1.35; color: var(--pine); margin-bottom: .5rem; }
   .agent-use-next p { font-size: 1rem; line-height: 1.65; }
   .agent-use-next .path-card-cta { align-self: center; margin: 0; white-space: nowrap; }
   .agent-use-next a:focus-visible { outline: 2px solid var(--pine); outline-offset: 4px; }
@@ -952,12 +952,12 @@ const personSchema = {
     text-decoration: none;
     transition: color 0.15s;
   }
-  .sunshine-handoff-link:hover { color: var(--volt); }
+  .sunshine-handoff-link:hover { color: var(--accent); }
 
   /* Latest from AICV News — the subscriber band (2026-09-14). Reuses the
      briefs-strip card system so the two strips read as one family; the
      ground differs so a reader sees these are outbound, not ours. */
-  .news-band-wrap { background: var(--sand, #F3EFE4); }
+  .news-band-wrap { background: var(--sand, var(--surface-muted)); }
   .news-band-section { padding: 4rem 3rem; max-width: 1060px; margin: 0 auto; }
   .news-band-sub { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--pine); opacity: 0.75; max-width: 60ch; }
   .news-band-sub a { color: var(--pine); }
@@ -970,7 +970,7 @@ const personSchema = {
     margin-bottom: 2rem;
   }
   .briefs-strip-label {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 600;
     font-size: clamp(1.3rem, 2.5vw, 1.8rem);
     color: var(--pine);
@@ -986,7 +986,7 @@ const personSchema = {
     transition: color 0.15s, opacity 0.15s;
   }
   .briefs-strip-viewall:hover {
-    color: var(--volt);
+    color: var(--accent);
     opacity: 1;
   }
   .briefs-strip-grid {
@@ -1013,10 +1013,10 @@ const personSchema = {
     color: rgba(0,0,0,0.4);
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
   }
   .briefs-strip-title {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 600;
     font-size: clamp(0.88rem, 1.3vw, 1rem);
     color: var(--pine);
@@ -1056,16 +1056,16 @@ const personSchema = {
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 3px;
-    background: var(--volt);
+    background: var(--accent);
   }
 
   .intel-audience-tag {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    background: rgba(216,255,0,0.08);
-    border: 1px solid rgba(216,255,0,0.18);
-    color: var(--volt);
+    background: rgba(187,200,179,0.08);
+    border: 1px solid rgba(187,200,179,0.18);
+    color: var(--accent);
     font-size: 0.62rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
@@ -1075,7 +1075,7 @@ const personSchema = {
   }
 
   .intel-title {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 600;
     font-size: clamp(1.4rem, 3vw, 2.25rem);
     color: var(--snow);
@@ -1115,7 +1115,7 @@ const personSchema = {
     content: '';
     width: 4px;
     height: 4px;
-    background: var(--volt);
+    background: var(--accent);
     border-radius: 50%;
     opacity: 0.6;
     flex-shrink: 0;
@@ -1127,7 +1127,7 @@ const personSchema = {
     font-weight: 300;
     font-style: italic;
     line-height: 1.6;
-    border-left: 2px solid rgba(216,255,0,0.2);
+    border-left: 2px solid rgba(187,200,179,0.2);
     padding-left: 1.1rem;
     margin-bottom: 2rem;
   }
@@ -1157,7 +1157,7 @@ const personSchema = {
   .intel-feature-dot {
     width: 5px;
     height: 5px;
-    background: var(--volt);
+    background: var(--accent);
     border-radius: 50%;
     flex-shrink: 0;
     margin-top: 6px;
@@ -1179,9 +1179,9 @@ const personSchema = {
   }
 
   .schema-badge {
-    background: rgba(216,255,0,0.06);
-    border: 1px solid rgba(216,255,0,0.12);
-    color: rgba(216,255,0,0.5);
+    background: rgba(187,200,179,0.06);
+    border: 1px solid rgba(187,200,179,0.12);
+    color: rgba(187,200,179,0.5);
     font-size: 0.65rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -1199,10 +1199,10 @@ const personSchema = {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background: var(--volt);
+    background: var(--accent);
     color: var(--pine);
     padding: 0.875rem 2rem;
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 0.05em;
@@ -1210,7 +1210,7 @@ const personSchema = {
     transition: background 0.2s, gap 0.2s;
   }
 
-  .intel-cta:hover { background: #e8ff33; gap: 0.75rem; }
+  .intel-cta:hover { background: var(--accent-hover); gap: 0.75rem; }
 
   /* ─── FOCAL BLOCK: STATS + BLUEPRINT ─── */
   /* A compact continuation of the hero, rather than a second padded panel. */
@@ -1236,10 +1236,10 @@ const personSchema = {
   }
 
   .stat-n {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 2.75rem;
     font-weight: 800;
-    color: var(--volt);
+    color: var(--accent);
     letter-spacing: -0.04em;
     line-height: 1;
     margin-bottom: 0.4rem;
@@ -1270,7 +1270,7 @@ const personSchema = {
   }
 
   .aio-title {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 600;
     font-size: clamp(2rem, 4vw, 3rem);
     color: var(--pine);
@@ -1332,19 +1332,19 @@ const personSchema = {
   .aio-callout-item {
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--volt);
+    color: var(--accent);
     letter-spacing: 0.04em;
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
   }
 
   .aio-callout-divider {
-    color: rgba(216,255,0,0.4);
+    color: rgba(187,200,179,0.4);
     font-size: 0.9rem;
   }
 
   .aio-card {
     background: var(--gunmetal);
-    border: 2px solid var(--volt);
+    border: 2px solid var(--accent);
     padding: 2.5rem;
     position: relative;
   }
@@ -1375,7 +1375,7 @@ const personSchema = {
     border: 1px solid var(--sand);
     border-right: none;
     padding: 1rem 1.25rem;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 1rem;
     color: var(--sand);
     outline: none;
@@ -1383,15 +1383,15 @@ const personSchema = {
   }
 
   .aio-input::placeholder { color: rgba(232,226,208,0.35); }
-  .aio-input:focus { border-color: var(--volt); }
+  .aio-input:focus { border-color: var(--accent); }
 
   .aio-submit {
-    background: var(--volt);
+    background: var(--accent);
     color: var(--pine);
     border: none;
     border-radius: 0;
     padding: 1rem 2rem;
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 0.05em;
@@ -1400,9 +1400,9 @@ const personSchema = {
     white-space: nowrap;
   }
 
-  .aio-submit:hover { background: #e8ff33; }
+  .aio-submit:hover { background: var(--accent-hover); }
   .aio-submit:active { transform: scale(0.98); }
-  .aio-submit:disabled { background: rgba(216,255,0,0.3); color: rgba(27,67,50,0.4); cursor: not-allowed; }
+  .aio-submit:disabled { background: rgba(187,200,179,0.3); color: rgba(65,77,60,0.4); cursor: not-allowed; }
 
   .aio-note {
     font-size: 0.7rem;
@@ -1414,12 +1414,12 @@ const personSchema = {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
     gap: 1px;
-    background: rgba(27,67,50,0.08);
+    background: rgba(65,77,60,0.08);
     margin-top: 1.75rem;
   }
 
   .aio-check {
-    background: rgba(27,67,50,0.03);
+    background: rgba(65,77,60,0.03);
     padding: 1rem 0.75rem;
     text-align: center;
   }
@@ -1439,7 +1439,7 @@ const personSchema = {
 
   .spin {
     width: 30px; height: 30px;
-    border: 2px solid rgba(27,67,50,0.1);
+    border: 2px solid rgba(65,77,60,0.1);
     border-top-color: var(--pine);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
@@ -1447,7 +1447,7 @@ const personSchema = {
   }
 
   .loading-txt { font-size: 0.82rem; color: rgba(232,226,208,0.55); font-weight: 300; }
-  .loading-step { font-size: 0.72rem; color: var(--volt); margin-top: 0.35rem; opacity: 0.7; }
+  .loading-step { font-size: 0.72rem; color: var(--accent); margin-top: 0.35rem; opacity: 0.7; }
 
   /* results */
   .aio-results { display: none; margin-top: 2.25rem; padding-top: 2.25rem; border-top: 1px solid rgba(232,226,208,0.08); }
@@ -1470,7 +1470,7 @@ const personSchema = {
   }
 
   .score-num {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 5rem;
     font-weight: 600;
     line-height: 1;
@@ -1482,7 +1482,7 @@ const personSchema = {
   .score-num.lo { color: var(--danger); }
 
   .score-grade {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 5.5rem;
     font-weight: 700;
     line-height: 1;
@@ -1573,12 +1573,12 @@ const personSchema = {
   .r-dot.fail { background: var(--danger); }
 
   .r-name { font-size: 0.9rem; font-weight: 600; color: var(--pine); margin-bottom: 0.2rem; }
-  .r-detail { font-size: 0.82rem; color: rgba(27,67,50,0.65); font-weight: 400; line-height: 1.55; }
+  .r-detail { font-size: 0.82rem; color: rgba(65,77,60,0.65); font-weight: 400; line-height: 1.55; }
 
   .fixes-label {
     font-size: 0.62rem; letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: rgba(27,67,50,0.4);
+    color: rgba(65,77,60,0.4);
     margin-bottom: 0.875rem;
   }
 
@@ -1604,16 +1604,16 @@ const personSchema = {
   .fix-p.med  { background: rgba(251,191,36,0.08);  color: var(--warning); }
   .fix-p.low  { background: rgba(74,222,128,0.12);  color: #166534; }
 
-  .fix-t { font-size: 0.88rem; color: rgba(27,67,50,0.75); line-height: 1.6; font-weight: 400; }
+  .fix-t { font-size: 0.88rem; color: rgba(65,77,60,0.75); line-height: 1.6; font-weight: 400; }
   .fix-t strong { color: var(--pine); font-weight: 600; }
 
   .aio-reset {
     margin-top: 1.5rem;
     background: white;
-    border: 1px solid rgba(27,67,50,0.2);
-    color: rgba(27,67,50,0.5);
+    border: 1px solid rgba(65,77,60,0.2);
+    color: rgba(65,77,60,0.5);
     padding: 0.6rem 1.2rem;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.77rem;
     cursor: pointer;
     transition: all 0.2s;
@@ -1630,17 +1630,17 @@ const personSchema = {
 
   .aio-copy {
     background: white;
-    border: 1px solid rgba(27,67,50,0.2);
+    border: 1px solid rgba(65,77,60,0.2);
     color: var(--pine);
     padding: 0.6rem 1.1rem;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.77rem;
     cursor: pointer;
     transition: all 0.2s;
     font-weight: 500;
   }
 
-  .aio-copy:hover { background: var(--pine); color: var(--volt); border-color: var(--pine); }
+  .aio-copy:hover { background: var(--pine); color: var(--accent); border-color: var(--pine); }
 
   .aio-err {
     display: none; margin-top: 1rem;
@@ -1680,10 +1680,10 @@ const personSchema = {
   }
 
   .partners-label {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 600;
     font-size: clamp(1.6rem, 3vw, 2.5rem);
-    color: var(--volt);
+    color: var(--accent);
     letter-spacing: -0.03em;
     line-height: 1.1;
     margin-bottom: 1rem;
@@ -1727,7 +1727,7 @@ const personSchema = {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(18, 43, 34, 0.85);
+    background: rgba(35,39,32, 0.85);
     backdrop-filter: blur(4px);
     z-index: 9999;
     align-items: center;
@@ -1739,7 +1739,7 @@ const personSchema = {
   .tos-panel {
     background: var(--gunmetal);
     border: 1px solid rgba(232,226,208,0.12);
-    border-top: 3px solid var(--volt);
+    border-top: 3px solid var(--accent);
     max-width: 660px;
     width: 100%;
     max-height: 85vh;
@@ -1764,19 +1764,19 @@ const personSchema = {
     justify-content: center;
     transition: border-color 0.2s, color 0.2s;
   }
-  .tos-close:hover { border-color: var(--volt); color: var(--volt); }
+  .tos-close:hover { border-color: var(--accent); color: var(--accent); }
 
   .tos-label {
     font-size: 0.6rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--volt);
+    color: var(--accent);
     margin-bottom: 0.6rem;
     font-weight: 500;
   }
 
   .tos-title {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 700;
     font-size: 1.5rem;
     color: var(--sand);
@@ -1800,7 +1800,7 @@ const personSchema = {
   }
 
   .tos-body h3 {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.75rem;
     font-weight: 600;
     color: var(--sand);
@@ -1809,7 +1809,7 @@ const personSchema = {
     margin: 1.75rem 0 0.5rem;
   }
 
-  .tos-body a { color: var(--volt); text-decoration: none; }
+  .tos-body a { color: var(--accent); text-decoration: none; }
   .tos-body a:hover { text-decoration: underline; }
 
   /* ─── RESPONSIVE ─── */
@@ -1881,6 +1881,6 @@ const personSchema = {
 </Base>
 
 <style>
-  .hero-decision-link { display:inline-block; margin:8px 20px 0 0; color:var(--volt); font-weight:600; text-underline-offset:5px; }
+  .hero-decision-link { display:inline-block; margin:8px 20px 0 0; color:var(--accent); font-weight:600; text-underline-offset:5px; }
   .hero-connector-link { color:var(--sand); }
 </style>

@@ -12,26 +12,28 @@
 
 <style>
 :root{
-  --volt:#D8FF00;--pine:#1B4332;--pine-light:#2D6A4F;--pine-dark:#122B22;
-  --pine-tint:#C8DDB4;--pine-mist:#E0EDD2;--gunmetal:#1E1E1E;--gunmetal-2:#252525;
-  --snow:#F5F5F5;--sand:#FAFAF7;--sand-light:#FFFFFF;--sand-dark:#E8E5DD;
+  --sage:#BBC8B3;--lavender:#C0BDD7;--ivory:#FDFCF9;--charcoal:#232720;--olive:#414D3C;
+  --accent-hover:var(--lavender);--border-subtle:#DEDFD7;--font-sans:"DM Sans",system-ui,sans-serif;
+  --accent:var(--sage);--pine:var(--olive);--pine-light:var(--olive);--pine-dark:var(--charcoal);
+  --pine-tint:var(--sage);--pine-mist:#E8EDE4;--gunmetal:var(--charcoal);--gunmetal-2:#30362C;
+  --snow:var(--ivory);--sand:var(--ivory);--sand-light:#FFFFFF;--sand-dark:var(--border-subtle);
   --success:#4ade80;--warning:#fbbf24;--danger:#f87171;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 /* Page ground is the brand's pine-mist tint; the sand cards sit ON it. */
-body{font-family:'DM Sans',sans-serif;background:var(--pine-mist);color:var(--pine);-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-sans);background:var(--pine-mist);color:var(--pine);-webkit-font-smoothing:antialiased}
 a{color:var(--pine);text-decoration:underline;text-underline-offset:2px}
 .pv-top{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--sand-dark);background:var(--sand-light)}
-.pv-top-mark{width:26px;height:26px;background:var(--volt);display:flex;align-items:center;justify-content:center;
-  font-family:'Syne',sans-serif;font-weight:800;font-size:9px;color:var(--pine)}
-.pv-top-name{font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:var(--pine-dark);letter-spacing:.02em}
+.pv-top-mark{width:26px;height:26px;background:var(--accent);display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-sans);font-weight:800;font-size:9px;color:var(--pine)}
+.pv-top-name{font-family:var(--font-sans);font-weight:800;font-size:13px;color:var(--pine-dark);letter-spacing:.02em}
 .pv-top-sub{font-size:10px;color:var(--pine-light);letter-spacing:.08em;text-transform:uppercase}
 .pv-main{max-width:760px;margin:0 auto;padding:28px 20px 56px}
 
 .aicv-review{background:var(--sand);border:1px solid var(--pine-tint);border-radius:12px;padding:1.5rem 1.5rem 1.25rem;max-width:720px;color:var(--pine);margin:0 auto}
 .aicv-eyebrow{font-size:.66rem;letter-spacing:.09em;color:#5C6B52;font-weight:500;text-transform:uppercase}
 .aicv-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem;border-bottom:1px solid #DDE7CC;padding-bottom:.9rem}
-.aicv-biz{font-size:1.2rem;font-weight:500;color:var(--pine-dark);margin-top:3px;font-family:'DM Sans',sans-serif;line-height:1.25}
+.aicv-biz{font-size:1.2rem;font-weight:500;color:var(--pine-dark);margin-top:3px;font-family:var(--font-sans);line-height:1.25}
 /* The framed H1: "How AI agents read" sits above the name, so the accessible
    H1 text is the uncontested phrase while the name stays visually primary. */
 .aicv-biz-pre{display:block;font-size:.72rem;font-weight:500;letter-spacing:.04em;color:#6B7A61;text-transform:none;margin-bottom:1px}
@@ -52,7 +54,7 @@ a{color:var(--pine);text-decoration:underline;text-underline-offset:2px}
 .aicv-rung{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .aicv-rung-dot{width:13px;height:13px;border-radius:50%;background:var(--pine-light)}
 .aicv-rung.is-horizon .aicv-rung-dot{background:var(--sand);border:1.5px dashed var(--pine-light)}
-.aicv-rung.is-active .aicv-rung-dot{background:var(--pine);box-shadow:0 0 0 3px var(--volt)}
+.aicv-rung.is-active .aicv-rung-dot{background:var(--pine);box-shadow:0 0 0 3px var(--accent)}
 /* NEUTRAL ladder (no marker — the unclaimed public page, founder ruling
    2026-07-25). Filled dots read as rungs already CLEARED, so an unmarked
    ladder was rendering as "reached Visible" for every business, including
@@ -65,7 +67,7 @@ a{color:var(--pine);text-decoration:underline;text-underline-offset:2px}
 .aicv-rung-label{font-size:.66rem;color:var(--pine);line-height:1.25;padding:0 4px}
 .aicv-rung.is-horizon .aicv-rung-label{color:#8A9880}
 .aicv-rung.is-active .aicv-rung-label{font-weight:700;color:var(--pine-dark)}
-.aicv-rung-here{font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pine);background:var(--volt);padding:1px 6px;border-radius:4px}
+.aicv-rung-here{font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pine);background:var(--accent);padding:1px 6px;border-radius:4px}
 
 .pv-facts{margin-top:1.2rem}
 .pv-facts-cap{margin-bottom:6px}
@@ -110,19 +112,19 @@ a{color:var(--pine);text-decoration:underline;text-underline-offset:2px}
 .aicv-sev-low{color:#5C6B52;background:#EDF1E4}
 .aicv-fix-txt{font-size:.79rem;color:#3D4A38;line-height:1.5}
 
-.pv-summary{margin-top:1.2rem;padding:1rem 1.2rem;background:rgba(27,67,50,.05);border-left:3px solid var(--pine);font-size:.9rem;color:var(--pine-dark);line-height:1.6;font-style:italic}
+.pv-summary{margin-top:1.2rem;padding:1rem 1.2rem;background:rgba(65,77,60,.05);border-left:3px solid var(--pine);font-size:.9rem;color:var(--pine-dark);line-height:1.6;font-style:italic}
 
 .aicv-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:1.3rem}
 .aicv-foot-meta{font-size:.66rem;color:#8A9880}
 .aicv-foot-meta a{color:#8A9880}
 .pv-foot-sig{font-size:.6rem;color:#A3AF99;margin-top:3px}
 .pv-foot-sig a{color:#A3AF99}
-.aicv-cta{background:var(--volt);color:var(--pine);font-size:.8rem;font-weight:500;padding:9px 16px;border-radius:7px;text-decoration:none}
-.aicv-cta:hover{background:#e8ff33}
+.aicv-cta{background:var(--accent);color:var(--pine);font-size:.8rem;font-weight:500;padding:9px 16px;border-radius:7px;text-decoration:none}
+.aicv-cta:hover{background:var(--accent-hover)}
 </style>
 <meta name="robots" content="noindex,nofollow">
 <style>
-.demo-note{padding:16px 20px;background:#1B4332;color:#FAFAF7;line-height:1.6;font-size:1rem}
+.demo-note{padding:16px 20px;background:var(--olive);color:var(--ivory);line-height:1.6;font-size:1rem}
 .demo-note strong{display:block}
 .pv-main{max-width:900px;padding:20px 16px}.aicv-review{max-width:none}
 .pv-fact-v{min-width:0;overflow-wrap:anywhere}.aicv-dims{grid-template-columns:repeat(2,minmax(0,1fr))}

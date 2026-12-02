@@ -5,10 +5,10 @@
   "renderer": "mva/src/preview-page.js",
   "renderer_sha256": "9da36247f6ade69174f53025ae1890c5fe54cd87b87d315d6032017b33da7b8e",
   "generator_sha256": "bb6bb103e7f9e25f0128cc27197181f9f97b3de91016ac91a3d4bbc0a4b1a264",
-  "note": "Generated examples only. Never add to business indexes, host-map, sitemap or claims. Regenerate from mva with scripts/render-sales-examples.mjs --write; verify with --check.",
+  "note": "Generated examples only. Never add to business indexes, host-map, sitemap or claims. Regenerate from mva with scripts/render-sales-examples.mjs --write; verify with --check. The generated HTML receives the .com palette and typography as a CSS-only postprocessing step. The files map records the shipped HTML hashes.",
   "files": {
-    "published.html": "44cda1eb696c96a6093a7870c6a26e3ed56aef8bce3e57289be4d1e4337c473f",
-    "preview.html": "30ef84d95a7bff7371da7e01de802dac65f7a8ff81f5c73326ec4336c635917f",
-    "review.html": "4b4539da0d8bb0dbe07879f0688cf025ceafbe0021b38afb684e63b10faaf8d2"
+    "published.html": "662687bf394ece39e1ec99f4575e446cdacbcb8c8797d48474f59b05fb004013",
+    "preview.html": "57fafd66a67a9170ad724a906ea906ca35c67f9695f25521e96a80502a2c8bc9",
+    "review.html": "c1d85dd3726f84472a4198187f3b6d60673976790d79e0d724cf93203c64c04d"
   }
 }

@@ -187,17 +187,17 @@ const schemaGraph = {
   /* ─── NAV ─── */
   nav { display:flex; align-items:center; justify-content:space-between; padding:1.25rem 3rem; background:var(--gunmetal); position:sticky; top:0; z-index:50; }
   .nav-logo { display:flex; align-items:center; gap:0.75rem; text-decoration:none; }
-  .nav-logo-mark { width:36px; height:36px; background:var(--volt); display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-weight:800; font-size:11px; color:var(--pine); letter-spacing:0.02em; flex-shrink:0; }
+  .nav-logo-mark { width:36px; height:36px; background:var(--accent); display:flex; align-items:center; justify-content:center; font-family:var(--font-sans); font-weight:800; font-size:11px; color:var(--pine); letter-spacing:0.02em; flex-shrink:0; }
   .nav-logo-words { display:flex; flex-direction:column; line-height:1; gap:2px; }
-  .nav-logo-aicv { font-family:'Syne',sans-serif; font-weight:800; font-size:0.9rem; color:var(--sand); letter-spacing:0.04em; }
+  .nav-logo-aicv { font-family:var(--font-sans); font-weight:800; font-size:0.9rem; color:var(--sand); letter-spacing:0.04em; }
   .nav-logo-sub { font-size:0.6rem; font-weight:300; color:rgba(232,226,208,0.4); letter-spacing:0.08em; text-transform:uppercase; }
   .nav-right { display:flex; align-items:center; gap:1.5rem; }
   .nav-links { display:flex; align-items:center; gap:1.75rem; }
   .nav-links a { font-size:0.78rem; color:var(--sand); text-decoration:none; letter-spacing:0.03em; transition:color 0.2s; }
-  .nav-links a:hover { color:var(--volt); }
+  .nav-links a:hover { color:var(--accent); }
   .nav-aio-btn { font-size:0.72rem; color:var(--sand); text-decoration:none; border:1px solid rgba(232,226,208,0.25); padding:0.4rem 0.9rem; letter-spacing:0.04em; transition:all 0.2s; font-weight:500; }
-  .nav-aio-btn:hover { background:var(--volt); color:var(--pine); border-color:var(--volt); }
-  .nav-docs-btn { background:var(--volt); color:var(--pine); padding:0.45rem 1.1rem; font-family:'Syne',sans-serif; font-size:0.72rem; font-weight:700; text-decoration:none; letter-spacing:0.04em; transition:background 0.2s; }
+  .nav-aio-btn:hover { background:var(--accent); color:var(--pine); border-color:var(--accent); }
+  .nav-docs-btn { background:var(--accent); color:var(--pine); padding:0.45rem 1.1rem; font-family:var(--font-sans); font-size:0.72rem; font-weight:700; text-decoration:none; letter-spacing:0.04em; transition:background 0.2s; }
   .nav-docs-btn:hover { background:var(--pine-tint); }
 
   /* ─── FOOTER ─── */
@@ -217,7 +217,7 @@ const schemaGraph = {
      .hwd-h2 / .hwd-body). Where this page's narrower column needs a different
      LAYOUT value, the override follows the copied block and says so. */
   .cvep-eyebrow {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: 13px;
     color: var(--pine);
     margin-bottom: 18px;
@@ -237,7 +237,7 @@ const schemaGraph = {
      it. `color` is NOT reverted: pine-dark is the colour fix from e370ffd and
      stays. */
   .cvep-h1 {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: clamp(1.9rem, 4.4vw, 2.9rem);
     font-weight: 800;
     line-height: 1.14;
@@ -246,7 +246,7 @@ const schemaGraph = {
     margin: 0 0 1.1rem;
   }
   .cvep-standfirst {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 20px;
     line-height: 1.65;
     color: var(--pine);
@@ -265,7 +265,7 @@ const schemaGraph = {
      `color` is NOT reverted — pine-dark is e370ffd's colour fix and is correct;
      the pre-migration rule had no colour at all and inherited gunmetal. */
   .cvep-h2 {
-    font-family: 'Syne', sans-serif;
+    font-family: var(--font-sans);
     font-size: clamp(1.18rem, 2.3vw, 1.42rem);
     font-weight: 700;
     line-height: 1.3;
@@ -275,7 +275,7 @@ const schemaGraph = {
     max-width: 680px;
   }
   .cvep-a {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: 18px;
     line-height: 1.7;
     color: var(--pine);
@@ -287,7 +287,7 @@ const schemaGraph = {
   .cvep-a:last-child { margin-bottom: 0; }
 
   .cvep-sources {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-sans);
     font-size: .86rem;
     line-height: 1.7;
     margin: 0;
@@ -295,8 +295,8 @@ const schemaGraph = {
   }
   .cvep-sources a { color: var(--pine); }
 
-  /* --pine at 18% via color-mix rather than a hardcoded rgba(27,67,50,…):
-     27,67,50 IS #1B4332 IS var(--pine), and tokens.css carries no alpha or
+  /* --pine at 18% via color-mix rather than a hardcoded rgba(65,77,60,…):
+     27,67,50 IS var(--olive) IS var(--pine), and tokens.css carries no alpha or
      rule token that substitutes as a bare var(). Same pixels, one source. */
   .cvep-head {
     padding-bottom: 2.2rem;
