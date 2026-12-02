@@ -3,6 +3,7 @@ import Footer from '../components/Footer.astro';
 import Base from '../layouts/Base.astro';
 import pageDates from '../data/page-dates.json';
 import org from '../data/org.json';
+import deskMeta from '../data/desks/desks.json';
 import pricing from '../data/pricing.json';
 import corpus from '../data/corpus.json';
 import briefsData from '../../public/briefs.json';
@@ -53,6 +54,9 @@ const lineSummary = (l) => {
 };
 const priceLine = (t) => `${t.price_main}${t.setup ? ` plus $${fmt(t.setup)} one-time setup` : ''}`;
 const cityList = `${org.cities.slice(0, -1).join(', ')} and ${org.cities.at(-1)}`;
+const activeDeskCities = [...deskMeta.coverage.primary, ...deskMeta.coverage.secondary].join(', ');
+const otherCities = org.cities.filter((city) => deskMeta.coverage.not_covered.includes(city)).join(', ');
+const deskCoverage = `Active business desks cover ${activeDeskCities}. ${otherCities} are not actively covered by desks; selected regional anchors outside the five cities may still be recorded.`;
 
 const faq = [
   {
@@ -73,7 +77,7 @@ const faq = [
   },
   {
     q: 'Which area does AICV cover?',
-    a: `The Coachella Valley in Riverside County, California: the nine incorporated cities of ${cityList}, plus the valley's unincorporated communities.`,
+    a: `Our regional research and commercial service area is the Coachella Valley in Riverside County, California: the nine incorporated cities of ${cityList}, plus unincorporated communities. Coverage varies by subject. ${deskCoverage}`,
   },
   {
     q: 'How do I contact AICV?',
@@ -286,14 +290,14 @@ const schemaGraph = {
 <section class="ab-band ab-band-a">
   <div class="ab-inner">
     <h2 class="ab-h2">How working with AICV works</h2>
-    <div class="ab-grid">
+    <div class="ab-grid ab-service-grid">
       <div class="ab-item">
         <h3 class="ab-h3">Start with the free check</h3>
         <p class="ab-body">The free check is self-serve: enter one public web page and see what an AI agent reads. Businesses with a place on a desk also get a free {tier['agent-visibility'].name}.</p>
       </div>
       <div class="ab-item">
         <h3 class="ab-h3">{tier['agent-ready'].name}: {tier['agent-ready'].price_main}</h3>
-        <p class="ab-body">Buy online. Review, correct and approve your record. An automatic DNS check that confirms control of your domain then labels it Verified by the business. You remain responsible for the facts you supply. A private review of what to improve is included where AICV has measured your website. No annual fee.</p>
+        <p class="ab-body">Agent Ready is a one-time purchase. Buy online. Review, correct and approve your record. An automatic DNS check that confirms control of your domain then labels it Verified by the business. You remain responsible for the facts you supply. A private review of what to improve is included where AICV has measured your website. No annual fee.</p>
       </div>
       <div class="ab-item">
         <h3 class="ab-h3">ChatGPT {tier['business-hub-setup'].name}: {tier['business-hub-setup'].price_main}</h3>
@@ -301,7 +305,7 @@ const schemaGraph = {
       </div>
       <div class="ab-item">
         <h3 class="ab-h3">{tier['consulting'].name}</h3>
-        <p class="ab-body">Private workshops, AI implementation, agent development and other help, scoped to your business. <a href={tier['consulting'].url} class="ab-inline-link">Schedule a conversation</a>, or email <a href={`mailto:${org.email}`} class="ab-inline-link">{org.email}</a>. There is no public price.</p>
+        <p class="ab-body">Consulting is individually scoped: private workshops, AI implementation, agent development and other help for your business. <a href={tier['consulting'].url} class="ab-inline-link">Schedule a conversation</a>, or email <a href={`mailto:${org.email}`} class="ab-inline-link">{org.email}</a>. Consulting has no public price.</p>
       </div>
     </div>
   </div>
@@ -318,7 +322,8 @@ const schemaGraph = {
       <dt>Founded</dt><dd>{founded}</dd>
       <dt>Founder</dt><dd>{org.founder.name}</dd>
       <dt>Headquarters</dt><dd>{hq.place}, {hq.streetAddress}, {hq.addressLocality}, {hq.addressRegion} {hq.postalCode}</dd>
-      <dt>Area served</dt><dd>The Coachella Valley, California: {cityList}</dd>
+      <dt>Regional service area</dt><dd>The Coachella Valley, California: {cityList}. Research coverage varies by subject.</dd>
+      <dt>Active business desks</dt><dd>{deskCoverage} <a href="/desks/" class="ab-inline-link">See desks</a>.</dd>
       <dt>Website</dt><dd><a href={org.url} class="ab-inline-link">aicoachellavalley.com</a></dd>
       <dt>Core offering</dt><dd>Published research on how AI agents read local businesses, and agent-readable business profiles (Minimum Viable Agents)</dd>
       <dt>Pricing</dt><dd>{pricing.lines.map((l, i) => <>{l.name}: {lineSummary(l)}{i < pricing.lines.length - 1 && <br />}</>)}</dd>
@@ -381,6 +386,9 @@ const schemaGraph = {
   .ab-body { font-family:var(--font-sans); font-size:16px; line-height:1.7; color:var(--pine); max-width:640px; margin:0 0 1rem; }
   .ab-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:2rem 3rem; }
   .ab-item .ab-body { margin-bottom:0.75rem; }
+  .ab-grid.ab-service-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .ab-service-grid .ab-item { border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1rem 1.25rem; }
+  .ab-service-grid .ab-item .ab-body { margin-bottom: 0; }
   .ab-link, .ab-inline-link { color:var(--pine-dark); font-weight:600; text-decoration:none; border-bottom:2px solid var(--accent); }
   .ab-link { font-family:var(--font-sans); font-size:15px; }
   .ab-link:hover, .ab-inline-link:hover { opacity:0.75; }
