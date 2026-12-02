@@ -373,21 +373,68 @@ const personSchema = {
   </div>
 </section>
 
-<!-- ─── PATH CARDS: promoted primary door + two quiet secondary links ─── -->
-<div class="path-cards-wrap">
+<section class="path-cards-wrap" id="services" aria-labelledby="services-title">
   <div class="path-hierarchy">
-    <div class="path-primary">
-      <h2 class="path-primary-title">Help AI Understand Your Business</h2>
-      <p class="path-primary-desc">Get your Minimum Viable Agent — a public business profile that AI agents can read, with your offerings, local context, and official contact or booking links.</p>
-      <a href="/get-agent-ready/#diagnostic" class="path-card-cta">Get Agent Ready →</a>
+    <div class="services-panel" id="services-preview">
+      <h2 id="services-title">Business services</h2>
+      <div class="service-group">
+        <header class="service-band service-band-sage">
+          <h3>Get Agent Ready</h3>
+          <p>See and manage how your business is represented on the AICV network.</p>
+        </header>
+        {lineOffers('get-agent-ready').map((offer) => (
+          <div class="service-offer">
+            <div>
+              <h4>{offer.name}</h4>
+              <p>{offer.blurb}</p>
+              <a href={offer.kind === 'free' ? '/get-agent-ready/#tiers' : '/get-agent-ready/'}>{offer.kind === 'free' ? 'See the free card' : 'Explore Agent Ready'} <span aria-hidden="true">→</span></a>
+            </div>
+            <p class="service-price"><strong>{offer.price_amount}</strong>{offer.price_cadence && <span>{offer.price_cadence}</span>}</p>
+          </div>
+        ))}
+      </div>
+      <div class="service-group">
+        <header class="service-band service-band-lavender">
+          <h3>Your Business in ChatGPT</h3>
+          <p>Use OpenAI’s Business Hub to claim an eligible listing. OpenAI controls eligibility and approval. AICV is not affiliated with OpenAI.</p>
+        </header>
+        {lineOffers('business-hub').map((offer) => (
+          <div class="service-offer">
+            <div>
+              <h4>{offer.name}</h4>
+              <p>{offer.kind === 'paid'
+                ? 'You claim and verify your business, then add AICV as an admin. We handle profile setup and testing through launch, including business agent setup where eligible. Email us to check eligibility before payment. The fee pays for AICV’s time.'
+                : offer.blurb}</p>
+              <a href={offer.kind === 'paid' ? '/chatgpt-business-hub/#aicv-setup' : offer.url}>{offer.kind === 'paid' ? 'See setup and eligibility' : 'Read OpenAI’s guide'} <span aria-hidden="true">→</span></a>
+            </div>
+            <p class="service-price"><strong>{offer.price_amount}</strong>{offer.price_cadence && <span>{offer.price_cadence}</span>}</p>
+          </div>
+        ))}
+      </div>
+      {lineOffers('consulting').map((offer) => (
+        <div class="service-group">
+          <header class="service-band service-band-ochre">
+            <div class="service-consulting">
+              <h3>{offer.name}</h3>
+              <strong>Custom pricing</strong>
+            </div>
+            <p>{offer.blurb}</p>
+            <div class="service-links">
+              <a href={offer.url}>Schedule a conversation <span aria-hidden="true">→</span></a>
+              <a href={`mailto:${offer.email}`}>Email {offer.email}</a>
+              <a href="/contact/">Contact details</a>
+            </div>
+          </header>
+        </div>
+      ))}
+      <p class="service-provider">Commercial services provided by SunshineFM LLC.</p>
     </div>
     <div class="path-secondary">
       <a href="/briefs/" class="path-secondary-link">Read the Briefs →</a>
       <a href="/nodes/" class="path-secondary-link">Explore the regional map →</a>
-      <a href="/chatgpt-business-hub/" class="path-secondary-link">Claim your business in ChatGPT →</a>
     </div>
   </div>
-</div>
+</section>
 
 <!-- ─── WHAT IS AN MVA ─── -->
 <div class="intel-what-wrap">
@@ -725,48 +772,66 @@ const personSchema = {
 
   /* ─── PATH CARDS ─── */
   .path-cards-wrap {
+    scroll-margin-top: 5rem;
     background: var(--sand);
   }
 
-  /* Three-door hierarchy: one promoted primary + two quiet secondary links. */
   .path-hierarchy {
+    max-width: 920px;
+    width: calc(100% - 2rem);
     margin: 0 auto;
-    padding: 2rem 0 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    opacity: 0;
-    animation: fadeUp 0.7s ease forwards 0.5s;
+    padding: clamp(2rem, 5vw, 4.5rem) 0 1.5rem;
   }
-
-  /* Promoted primary door — the money door */
-  .path-primary {
-    background: var(--pine-light);
-    border-top: 3px solid var(--volt);
-    padding: 1.75rem 2rem;
+  .services-panel {
+    color: #232720;
+    background: #fdfcf9;
+    border: 1px solid #dedfd7;
+    border-radius: 16px;
+    padding: clamp(.9rem, 3vw, 2rem);
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+  .services-panel h2 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    line-height: 1.12;
+    letter-spacing: -.035em;
+  }
+  .service-group + .service-group { margin-top: 1.25rem; }
+  .service-band {
+    border-radius: 8px;
+    padding: clamp(.9rem, 2vw, 1.3rem);
+  }
+  .service-band-sage { background: #bbc8b3; }
+  .service-band-lavender { background: #c0bdd7; }
+  .service-band-ochre { background: #d5bf92; }
+  .service-band h3 {
+    font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+    line-height: 1.18;
+    letter-spacing: -.025em;
+  }
+  .service-band p { margin-top: .5rem; line-height: 1.5; }
+  .service-offer {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.7rem 2.5rem;
-    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid #dedfd7;
   }
-  .path-primary-title, .path-primary-desc { grid-column: 1; }
-  .path-primary .path-card-cta { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; white-space: nowrap; }
-
-  .path-primary-title {
-    font-family: 'Syne', sans-serif;
+  .service-offer h4 { font-size: 1.05rem; line-height: 1.3; }
+  .service-offer p:not(.service-price) { margin: .3rem 0 .55rem; line-height: 1.5; }
+  .services-panel a {
+    color: inherit;
+    font-size: .875rem;
     font-weight: 700;
-    font-size: 1.35rem;
-    color: var(--sand);
-    letter-spacing: -0.01em;
-    line-height: 1.2;
+    text-underline-offset: .2em;
   }
-
-  .path-primary-desc {
-    font-size: 1rem;
-    color: rgba(232,226,208,0.9);
-    font-weight: 400;
-    line-height: 1.6;
-  }
+  .service-price { text-align: right; white-space: nowrap; }
+  .service-price strong { display: block; font-size: 1.45rem; line-height: 1.1; }
+  .service-price span { color: #50564b; font-size: .8rem; }
+  .service-consulting, .service-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+  .service-consulting { justify-content: space-between; align-items: baseline; }
+  .service-links { margin-top: .75rem; }
+  .service-provider { margin-top: 1rem; color: #50564b; font-size: .8rem; }
 
   .path-card-cta {
     display: inline-block;
@@ -789,7 +854,7 @@ const personSchema = {
     display: flex;
     flex-wrap: wrap;
     gap: 1.75rem;
-    padding-left: 0.25rem;
+    padding: 1rem 0 0 .25rem;
   }
 
   .path-secondary-link {
@@ -1750,7 +1815,7 @@ const personSchema = {
   /* ─── RESPONSIVE ─── */
   /* One shared alignment rail. The old nested padding made an 80%-wide
      section contain a half-width text column. Keep gutters at the outer edge. */
-  .hero-inner, .stats-inner, .path-hierarchy, .intel-what-section,
+  .hero-inner, .stats-inner, .intel-what-section,
   .news-band-section, .agent-use-section, .partners-section {
     width: min(80%, 90rem);
     max-width: none;
@@ -1766,7 +1831,7 @@ const personSchema = {
   @media (max-width: 860px) {
     nav { padding: 1rem 1.5rem; }
     .nav-right { gap: 1rem; }
-    .hero-inner, .stats-inner, .path-hierarchy, .intel-what-section,
+    .hero-inner, .stats-inner, .intel-what-section,
     .news-band-section, .agent-use-section, .partners-section { width: calc(100% - 3rem); padding-inline: 0; }
     .hero-inner { padding-block: 3rem 2.25rem; }
     .hero-headline { font-size: clamp(2rem, 6vw, 3.4rem); }
@@ -1785,10 +1850,7 @@ const personSchema = {
     .stat-cell { padding: 1.25rem 0.85rem; min-width: 0; }
     .stat-n { font-size: 1.9rem; letter-spacing: -0.03em; }
     .stat-l { overflow-wrap: anywhere; }
-    .path-hierarchy { padding-block: 1.5rem 1rem; gap: 1.1rem; }
-    .path-primary { padding: 1.5rem; grid-template-columns: 1fr; gap: .75rem; }
-    .path-primary .path-card-cta { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .25rem; }
-    .path-primary-title { font-size: 1.2rem; }
+    .path-hierarchy { padding-block: 1.5rem 1rem; }
     .path-cards-wrap { padding: 0; }
     .intel-what-section { padding-block: 1.75rem 2rem; }
     .intel-what-inner { padding: 0; }

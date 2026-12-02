@@ -11,7 +11,7 @@ const offers = [...tiers, ...businessHub].map(t => ({
   ...(t.id === 'consulting' ? { contact_url: t.url, contact_email: t.email, self_serve: false } : {}),
   ...(t.id === 'agent-visibility' ? { eligibility_url: 'https://aicoachellavalley.com/desks/join/' } : {}),
   ...(t.id === 'business-hub-guide' ? { guide_url: t.url, provider_note: 'Claiming happens in OpenAI\'s Business Hub, not on AICV. AICV is not affiliated with OpenAI.' } : {}),
-  ...(t.id === 'business-hub-setup' ? { contact_url: t.contact, self_serve: false, eligibility_check_first: true, checkout_note: 'No public checkout. AICV confirms the business can claim a listing before sending a payment request. The owner must complete OpenAI\'s verification personally.' } : {}),
+  ...(t.id === 'business-hub-setup' ? { contact_url: t.contact, self_serve: false, eligibility_check_first: true, refund_policy: t.refund, checkout_note: 'No public checkout. AICV confirms the business can claim a listing before sending a payment request. The owner must complete OpenAI\'s verification personally.' } : {}),
 }));
 const service_lines = lines.map(l => ({ id: l.id, name: l.name, page: l.page, offers: l.offers, ...(l.affiliation ? { affiliation: l.affiliation } : {}) }));
 writeFileSync(new URL('../public/offers.json', import.meta.url), JSON.stringify({

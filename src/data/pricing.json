@@ -1,6 +1,6 @@
 {
   "$comment": "SINGLE SOURCE OF TRUTH for AICV's services, provided by SunshineFM LLC: three service lines, five offers. `tiers` is the Get Agent Ready ladder plus Consulting (ids and order pinned by get-agent-ready.test.mjs). `business_hub` is a separate service line in its own array so it can never be folded into Agent Ready: the two $500 offers are separate purchases and are never bundled. Consumed by get-agent-ready.astro, chatgpt-business-hub.astro, index.astro, about.astro, llms.txt.ts and scripts/build-offers.mjs. Change a price HERE only, never in a page. scripts/check-pricing.mjs fails the build if any surface diverges.",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "lines": [
     {
       "id": "get-agent-ready",
@@ -101,6 +101,7 @@
       "annual": 0,
       "onetime": 500,
       "eligibility_check_first": true,
+      "refund": "If you’ve paid and OpenAI declines the claim or verification before paid profile work begins, SunshineFM LLC will issue a full refund.",
       "llms": "$500 one-time, separate from Agent Ready and never bundled with it. AICV confirms eligibility before payment. The owner claims the business and completes OpenAI's verification personally, then adds AICV as an admin on the profile. AICV prepares and configures the profile, sets up a business agent where OpenAI makes the business eligible (currently ecommerce and online-service businesses), and reviews and tests through launch. Claiming is free from OpenAI; the $500 pays for AICV's time. Ongoing management after launch is Consulting, scoped separately. OpenAI controls eligibility and approval. No promise of visibility, recommendations, rankings or approval. AICV is not affiliated with OpenAI.",
       "price_amount": "$500",
       "price_cadence": "one-time",

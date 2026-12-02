@@ -152,7 +152,7 @@ ${membersSection}## Services (SunshineFM LLC)
 
 Three service lines and ${allOffers.length} offers, and nothing else. Each offer's description opens with whether it is free, paid or individually scoped. The two paid setup and readiness offers are separate purchases; neither includes the other.
 
-${pricing.lines.map((l) => `- [${l.name}](${l.page}):${l.affiliation ? ` ${l.affiliation}` : ''}\n${l.offers.map(offerById).map((t) => `  - ${t.name}: ${t.llms}${t.url ? ` ${t.url}` : t.contact ? ` Eligibility inquiry: ${org.email}` : ''}`).join('\n')}`).join('\n')}
+${pricing.lines.map((l) => `- [${l.name}](${l.page}):${l.affiliation ? ` ${l.affiliation}` : ''}\n${l.offers.map(offerById).map((t) => `  - ${t.name}: ${t.llms}${"refund" in t ? ` ${t.refund}` : ""}${t.url ? ` ${t.url}` : t.contact ? ` Eligibility inquiry: ${org.email}` : ''}`).join('\n')}`).join('\n')}
   A place on a desk is free and never sold. The Get Agent Ready page also hosts the free one-page check.
 - [Offers (JSON)](https://aicoachellavalley.com/offers.json): the same ${allOffers.length} offers in ${pricing.lines.length} service lines, machine-readable.
 - [Check eligibility](https://aicoachellavalley.com/desks/join/): automated eligibility check for a place on a desk, free application and waitlist.
