@@ -322,7 +322,7 @@ const schemaGraph = {
       <dt>Website</dt><dd><a href={org.url} class="ab-inline-link">aicoachellavalley.com</a></dd>
       <dt>Core offering</dt><dd>Published research on how AI agents read local businesses, and agent-readable business profiles (Minimum Viable Agents)</dd>
       <dt>Pricing</dt><dd>{pricing.lines.map((l, i) => <>{l.name}: {lineSummary(l)}{i < pricing.lines.length - 1 && <br />}</>)}</dd>
-      <dt>Contract terms</dt><dd>{tier['agent-ready'].name} is a one-time purchase with no annual fee. {tier['business-hub-setup'].name} is a separate one-time purchase, taken only after AICV confirms eligibility.</dd>
+      <dt>Payment</dt><dd>{tier['agent-ready'].name} is a one-time purchase with no annual fee. {tier['business-hub-setup'].name} is a separate one-time purchase, taken only after AICV confirms eligibility.</dd>
       <dt>Research published</dt><dd>{fmt(reportCount)} reports and {fmt(briefCount)} intelligence briefs</dd>
       <dt>Businesses mapped</dt><dd>{fmt(businessesMapped)} Coachella Valley businesses</dd>
       <dt>Contact</dt><dd><a href={`mailto:${org.email}`} class="ab-inline-link">{org.email}</a></dd>

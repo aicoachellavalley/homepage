@@ -150,7 +150,7 @@ ${previews.map((m) => `  ${m.sitemap} — ${m.indexable} of ${m.count} ${m.domai
 
 ${membersSection}## Services (SunshineFM LLC)
 
-Three service lines and ${allOffers.length} offers, and nothing else. Each offer's description opens with whether it is free, paid or individually scoped. The two $500 services are separate purchases; neither includes the other.
+Three service lines and ${allOffers.length} offers, and nothing else. Each offer's description opens with whether it is free, paid or individually scoped. The two paid setup and readiness offers are separate purchases; neither includes the other.
 
 ${pricing.lines.map((l) => `- [${l.name}](${l.page}):${l.affiliation ? ` ${l.affiliation}` : ''}\n${l.offers.map(offerById).map((t) => `  - ${t.name}: ${t.llms}${t.url ? ` ${t.url}` : t.contact ? ` Eligibility inquiry: ${org.email}` : ''}`).join('\n')}`).join('\n')}
   A place on a desk is free and never sold. The Get Agent Ready page also hosts the free one-page check.
@@ -190,7 +190,7 @@ ends and propagate into AI answers.
 
 ## Who provides these services
 
-aicoachellavalley.com provides regional research and three paid service lines (${pricing.lines.map((l) => l.name).join(', ')}) as a product and service of SunshineFM LLC. AICV is not affiliated with OpenAI.
+aicoachellavalley.com provides regional research and three service lines (${pricing.lines.map((l) => l.name).join(', ')}) as a product and service of SunshineFM LLC. AICV is not affiliated with OpenAI.
 
 The Intelligence Network is AICV's primary active program — structured regional intelligence built in the public interest so AI systems accurately represent the Coachella Valley.
 

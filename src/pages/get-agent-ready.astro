@@ -186,7 +186,7 @@ const schemaGraph = {
         {
           "@type": "Offer",
           "name": "Agent Ready — One-Time",
-          "price": "500.00",
+          "price": pricing.tiers[1].onetime.toFixed(2),
           "priceCurrency": "USD",
           "description": readyDescription,
           "url": pricing.tiers[1].url,
@@ -274,7 +274,7 @@ const schemaGraph = {
         "name": "Coachella Valley, California"
       },
       "image": "https://aicoachellavalley.com/logo.png",
-      "priceRange": "$0 - $500",
+      "priceRange": `$0 - ${pricing.tiers[1].price_amount}`,
       "email": "sat@aicv.co",
       "url": "https://aicoachellavalley.com/"
     }

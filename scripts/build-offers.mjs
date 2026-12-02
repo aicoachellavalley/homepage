@@ -19,5 +19,5 @@ writeFileSync(new URL('../public/offers.json', import.meta.url), JSON.stringify(
   provider: 'SunshineFM LLC',
   service_lines,
   offers,
-  note: `These ${offers.length} offers in ${service_lines.length} service lines are the complete list. Agent Ready and Business Hub setup are separate $500 purchases; neither includes the other. A person or assistant still approves any purchase.`,
+  note: `These ${offers.length} offers in ${service_lines.length} service lines are the complete list. Agent Ready and Business Hub setup are separate purchases; neither includes the other. A person or assistant still approves any purchase.`,
 }, null, 2) + '\n');

@@ -2,35 +2,20 @@
 
 > Operational state only. Strategic state lives in `aicv-playbook/STATE.md`.
 
-## 2026-12-01 — Three service lines (committed on branch, NOT pushed)
+## 2026-12-02 — Three service lines ready for review
 
-Branch `services-three-lines` from origin/main `a7ffb4d`, on Sat's go. The
-offer structure is now Get Agent Ready (unchanged: free card, $500 Agent
-Ready), ChatGPT Business Hub (free = OpenAI's guide; $500 setup done with the
-owner, eligibility confirmed by email BEFORE payment, no public checkout), and
-Consulting & Custom Assistance (scoped, schedule or email). All services are
-by SunshineFM LLC. AICV is not affiliated with OpenAI. The `clean-separation`
-branch (81f8da5) is retired: never merge it.
+Branch `services-three-lines`, based on `a7ffb4d`. Get Agent Ready retains
+its existing free card, paid scope, and Stripe checkout. ChatGPT Business Hub
+offers a free OpenAI guide and a separate paid setup through launch, with an
+email eligibility check before payment. Consulting & Custom Assistance is
+individually scoped. SunshineFM LLC provides the commercial services.
+The retired .com `clean-separation` branch is excluded.
 
-- `pricing.json` adds `lines` and a sibling `business_hub` array. `tiers` ids,
-  order, prices and the Stripe link are unchanged (tests pin them).
-- `check-pricing.mjs`: additions only. Line/kind/price agreement, Business Hub
-  disclosures, eligibility-before-payment, no bundle or discount wording, no
-  promise wording, no literal `$` on the BH page, literal `$N` value set on
-  offer surfaces. Every rule was proven with a planted defect.
-- Homepage JSON-LD no longer emits Consulting at 0.00. GAR `priceRange` is
-  "$0 - $500" (was "$15,000+"). llms.txt and offers.json list all 5 offers.
-- New terms section `#business-hub-setup` (effective December 1, 2026; refund
-  terms need counsel review). Dated correction on the methodology report.
-- page-dates set to 2026-12-01 on 8 pages; bump them if the push is later.
-  BH page datePublished pinned at 2026-11-25.
-- Content counts unchanged (no MDX added or removed).
-
-Tests 203 of 204. The one failure is `content-dates.test` (17 files edited
-2026-11-28 with no dated correction), and it fails identically on `a7ffb4d`,
-so it is not from this branch. It blocks a full `npm run build`, so it must
-be fixed on main (branch `fix-content-dates`) before this ships. Every
-postbuild gate passes when run after the Astro build (651 pages).
+Original feature commit `de2236c`. The follow-up removes draft terms pending
+approval, scopes the revenue statement to SunshineFM LLC, and restores the
+original pricing check. The 17 November 28 edits now have node copy dates or
+dated notices. Publication and review dates remain unchanged. Content
+inventory remains 79 published nodes, 178 briefs, and 15 reports.
 
 ## 2026-11-29 — Regional factual corrections approved for release
 
