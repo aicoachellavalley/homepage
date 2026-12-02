@@ -2,6 +2,7 @@
 import Footer from '../components/Footer.astro';
 import Base from '../layouts/Base.astro';
 import pageDates from '../data/page-dates.json';
+import pricing from '../data/pricing.json';
 
 const pageTitle = 'Minimum Viable Agent (MVA) — AICV';
 const pageDescription = 'A Minimum Viable Agent (MVA) is a public, agent-readable representation of a Coachella Valley business, venue, institution or place. It brings together dated facts, local context and official action links so people and their assistants can evaluate fit and take the next step.';
@@ -138,8 +139,8 @@ const schemaGraph = {
         <p class="mva-tier-desc">You review, correct and approve your record. An automatic DNS check that confirms control of the domain labels it Verified by the business, and the desk answers from it. A private agent-readiness review is included where AICV has measured the website.</p>
       </div>
       <div class="mva-tier-card">
-        <div class="mva-tier-name">Consulting</div>
-        <p class="mva-tier-desc">Everything beyond your record, scoped in a conversation with Sat.</p>
+        <div class="mva-tier-name">{pricing.tiers[2].name}</div>
+        <p class="mva-tier-desc">{pricing.tiers[2].blurb} Scoped in a conversation, with no public price.</p>
       </div>
     </div>
     <a href="/get-agent-ready/" class="mva-cta">See current pricing and join the network →</a>

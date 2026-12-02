@@ -1,9 +1,32 @@
 {
-  "$comment": "SINGLE SOURCE OF TRUTH for AICV's three offers. Consumed by get-agent-ready.astro (visible cards + JSON-LD offers), llms.txt.ts and scripts/build-offers.mjs. Change a price HERE only, never in a page. scripts/check-pricing.mjs fails the build if any surface diverges.",
-  "updated": "2026-10-31",
+  "$comment": "SINGLE SOURCE OF TRUTH for AICV's services, provided by SunshineFM LLC: three service lines, five offers. `tiers` is the Get Agent Ready ladder plus Consulting (ids and order pinned by get-agent-ready.test.mjs). `business_hub` is a separate service line in its own array so it can never be folded into Agent Ready: the two $500 offers are separate purchases and are never bundled. Consumed by get-agent-ready.astro, chatgpt-business-hub.astro, index.astro, about.astro, llms.txt.ts and scripts/build-offers.mjs. Change a price HERE only, never in a page. scripts/check-pricing.mjs fails the build if any surface diverges.",
+  "updated": "2026-12-01",
+  "lines": [
+    {
+      "id": "get-agent-ready",
+      "name": "Get Agent Ready",
+      "page": "https://aicoachellavalley.com/get-agent-ready/",
+      "offers": ["agent-visibility", "agent-ready"]
+    },
+    {
+      "id": "business-hub",
+      "name": "ChatGPT Business Hub",
+      "page": "https://aicoachellavalley.com/chatgpt-business-hub/",
+      "offers": ["business-hub-guide", "business-hub-setup"],
+      "affiliation": "AICV is not affiliated with OpenAI."
+    },
+    {
+      "id": "consulting",
+      "name": "Consulting & Custom Assistance",
+      "page": "https://aicoachellavalley.com/contact/",
+      "offers": ["consulting"]
+    }
+  ],
   "tiers": [
     {
       "id": "agent-visibility",
+      "line": "get-agent-ready",
+      "kind": "free",
       "name": "Agent Visibility card",
       "blurb": "AICV's dated record of public facts about your business, if it has a place on a desk. Labeled Observed by AICV, with its website checked on a schedule.",
       "price_main": "Free",
@@ -17,6 +40,8 @@
     },
     {
       "id": "agent-ready",
+      "line": "get-agent-ready",
+      "kind": "paid",
       "name": "Agent Ready",
       "blurb": "Review and approve your record, then confirm you control your domain. It becomes Verified by the business, and the desk answers from it.",
       "price_main": "$500 one-time",
@@ -31,17 +56,56 @@
     },
     {
       "id": "consulting",
-      "name": "Consulting",
-      "blurb": "Everything beyond your record. Substantial AI work for your business, scoped together.",
+      "line": "consulting",
+      "kind": "scoped",
+      "name": "Consulting & Custom Assistance",
+      "blurb": "Private workshops, AI implementation, agent development and other help, scoped to your business.",
       "price_main": "Let's talk",
       "price_sub": "no public price",
       "setup": 0,
       "annual": 0,
       "onetime": 0,
-      "llms": "everything beyond that: book a conversation with Sat. No public price, not self-serve.",
+      "llms": "individually scoped: private workshops, AI implementation, agent development and other help, including ongoing Business Hub management after launch. Schedule a conversation or email sat@aicv.co. No public price, not self-serve.",
       "price_amount": "Let's talk",
       "price_cadence": "",
-      "url": "https://calendar.app.google/AHgC8z8rGoYZ1Eju5"
+      "url": "https://calendar.app.google/AHgC8z8rGoYZ1Eju5",
+      "email": "sat@aicv.co"
+    }
+  ],
+  "business_hub": [
+    {
+      "id": "business-hub-guide",
+      "line": "business-hub",
+      "kind": "free-self-serve",
+      "name": "Claim it yourself",
+      "blurb": "Claim your business in ChatGPT through OpenAI's Business Hub, following OpenAI's guide. Claiming is free.",
+      "price_main": "Free",
+      "price_sub": "claiming is free from OpenAI",
+      "setup": 0,
+      "annual": 0,
+      "onetime": 0,
+      "llms": "free, self-serve: an eligible business claims its listing in ChatGPT through OpenAI's Business Hub, using OpenAI's setup guide. Claiming is free: OpenAI lists no fee and requires no Ads account. OpenAI decides eligibility and approval; local stores and restaurants can generally claim only an existing listing. AICV is not affiliated with OpenAI.",
+      "price_amount": "Free",
+      "price_cadence": "",
+      "url": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt"
+    },
+    {
+      "id": "business-hub-setup",
+      "line": "business-hub",
+      "kind": "paid",
+      "name": "Business Hub setup",
+      "blurb": "You claim and verify your business. AICV prepares, configures, reviews and tests your profile through launch. We confirm eligibility before you pay.",
+      "price_main": "$500 one-time",
+      "price_sub": "eligibility confirmed before payment",
+      "setup": 0,
+      "annual": 0,
+      "onetime": 500,
+      "eligibility_check_first": true,
+      "llms": "$500 one-time, separate from Agent Ready and never bundled with it. AICV confirms eligibility before payment. The owner claims the business and completes OpenAI's verification personally, then adds AICV as an admin on the profile. AICV prepares and configures the profile, sets up a business agent where OpenAI makes the business eligible (currently ecommerce and online-service businesses), and reviews and tests through launch. Claiming is free from OpenAI; the $500 pays for AICV's time. Ongoing management after launch is Consulting, scoped separately. OpenAI controls eligibility and approval. No promise of visibility, recommendations, rankings or approval. AICV is not affiliated with OpenAI.",
+      "price_amount": "$500",
+      "price_cadence": "one-time",
+      "url": null,
+      "contact": "mailto:sat@aicv.co?subject=Business%20Hub%20setup%20%E2%80%94%20eligibility%20check&body=Business%20name%3A%20%0AWebsite%3A%20%0AHave%20you%20found%20your%20listing%20in%20Business%20Hub%3F%20%0A"
     }
   ]
 }

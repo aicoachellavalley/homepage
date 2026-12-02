@@ -15,7 +15,9 @@ const schema = {
   url: canonicalUrl,
   name: title,
   description,
-  datePublished: pageDates['/contact/'],
+  // datePublished is pinned to the date this page carried before 2026-12-01 so
+  // a copy change (bumped in page-dates.json) never moves the publication date.
+  datePublished: '2026-09-30',
   dateModified: pageDates['/contact/'],
   mainEntity: {
     '@type': 'Organization',
@@ -53,7 +55,7 @@ const schema = {
       <h2>Talk with Sat</h2>
       <p><strong>{org.founder.name}</strong>, {org.founder.jobTitle}</p>
       <p><a class="contact-email" href={`mailto:${org.email}`}>{org.email}</a></p>
-      <p>For business services, include your business name and website. For a correction, include the page link and the source we should check.</p>
+      <p>For business services, include your business name and website. For ChatGPT Business Hub setup, also tell us whether you found your listing in Business Hub; we confirm eligibility before you pay. For a correction, include the page link and the source we should check.</p>
     </section>
     <section>
       <h2>Based in Palm Desert</h2>

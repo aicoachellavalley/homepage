@@ -10,20 +10,88 @@ const pricing = JSON.parse(readFileSync(new URL('../src/data/pricing.json', impo
 const gar = readFileSync(new URL('../src/pages/get-agent-ready.astro', import.meta.url), 'utf8');
 const errs = [];
 
+const page = (f) => readFileSync(new URL(`../src/pages/${f}`, import.meta.url), 'utf8');
+
+/* THREE SERVICE LINES, FIVE OFFERS (founder brief 2026-12-01).
+ * `tiers` is the Get Agent Ready ladder plus Consulting; `business_hub` is
+ * ChatGPT Business Hub, a separate line kept in its own array so its $500 can
+ * never be folded into Agent Ready. These rules keep a free self-serve option
+ * from reading as a paid service, keep the two $500 offers separate, and hold
+ * the Business Hub offer to what the brief requires: OpenAI's names, no
+ * affiliation, claiming is free, eligibility confirmed before payment, and no
+ * promise of visibility, recommendations, rankings or approval. */
+const KINDS = new Set(['free', 'free-self-serve', 'paid', 'scoped']);
+const hub = pricing.business_hub ?? [];
+const allOffers = [...pricing.tiers, ...hub];
+const lineOf = new Map();
+if (!hub.length) errs.push('pricing.json has no business_hub offers');
+for (const l of pricing.lines ?? []) for (const id of l.offers) {
+  if (lineOf.has(id)) errs.push(`${id} is listed in two service lines`);
+  if (!allOffers.some((t) => t.id === id)) errs.push(`service line ${l.id} lists ${id}, which pricing.json does not define`);
+  lineOf.set(id, l.id);
+}
+for (const t of allOffers) {
+  if (lineOf.get(t.id) !== t.line) errs.push(`${t.id}: line "${t.line}" does not match pricing.json lines`);
+  if (!KINDS.has(t.kind)) errs.push(`${t.id}: kind "${t.kind}" is not one of ${[...KINDS].join(', ')}`);
+  const priced = (t.onetime || 0) + (t.annual || 0) + (t.setup || 0) > 0;
+  if (t.kind === 'paid' && !priced) errs.push(`${t.id} is labeled paid but has no price`);
+  if (t.kind !== 'paid' && priced) errs.push(`${t.id} has a price but is not labeled paid`);
+  if (String(t.kind).startsWith('free') && t.price_amount !== 'Free') errs.push(`${t.id} is free but its price label says "${t.price_amount}"`);
+}
+for (const t of hub) {
+  if (t.line !== 'business-hub') errs.push(`${t.id} sits in business_hub but names line "${t.line}"`);
+  if (!/not affiliated with OpenAI/.test(t.llms)) errs.push(`${t.id}: must say AICV is not affiliated with OpenAI`);
+  if (!/[Cc]laiming is free/.test(t.llms)) errs.push(`${t.id}: must say claiming is free`);
+  if (t.kind === 'paid') {
+    if (t.eligibility_check_first !== true) errs.push(`${t.id}: paid Business Hub setup must confirm eligibility before payment`);
+    if (t.url) errs.push(`${t.id}: a public checkout link lets a buyer pay before eligibility is confirmed`);
+    if (!/eligibility before payment/.test(t.llms)) errs.push(`${t.id}: llms must say AICV confirms eligibility before payment`);
+  }
+}
+// Never a bundle or a discount. "never bundled" is the one legitimate carrier.
+const pricingText = allOffers.map((t) => `${t.name} ${t.blurb} ${t.llms} ${t.price_main} ${t.price_sub ?? ''}`).join('\n');
+if (/bundl|discount|package deal|save \$|both for/i.test(pricingText.replace(/never bundled/gi, ''))) errs.push('pricing.json describes a bundle or discount: the two $500 offers stay separate');
+// The homepage's Get Agent Ready Service carries only its own line's offers.
+if (!/lineOffers\('get-agent-ready'\)/.test(page('index.astro'))) errs.push('index.astro: the Get Agent Ready Service must map only the get-agent-ready line');
+
+// Business Hub page: prices only from pricing.json, required disclosures, no promised outcome.
+const bh = page('chatgpt-business-hub.astro');
+if (!/from '\.\.\/data\/pricing\.json'/.test(bh)) errs.push('chatgpt-business-hub.astro must read its prices from pricing.json');
+if (/\$\d/.test(bh)) errs.push('chatgpt-business-hub.astro hard-codes a dollar figure; use pricing.json');
+for (const [label, re] of [['not affiliated with OpenAI', /not affiliated with OpenAI/], ['claiming is free', /[Cc]laiming is free/], ['eligibility before payment', /eligibility (?:first|before you pay|confirmed before payment)/]]) {
+  if (!re.test(bh)) errs.push(`chatgpt-business-hub.astro must say: ${label}`);
+}
+if (/\b(?:we|AICV)\s+(?:can\s+|will\s+)?(?:guarantee|ensure|get you)\b/i.test(bh)) errs.push('chatgpt-business-hub.astro promises an outcome OpenAI controls');
+
 // Retired offers must not return on any surface that describes what AICV sells.
-for (const f of ['get-agent-ready.astro', 'about.astro', 'minimum-viable-agent.astro', 'llms.txt.ts', 'terms.astro']) {
-  const text = readFileSync(new URL(`../src/pages/${f}`, import.meta.url), 'utf8');
-  if (/Agent Ready (?:Business|Premium)|Business and Premium|\$(?:2,500|10,000|1,000|5,000)\b/.test(text)) errs.push(`${f} still names a retired tier or its price`);
+// The pre-2026-12-01 Business Hub "$500 audit & review" is retired with them.
+for (const f of ['get-agent-ready.astro', 'chatgpt-business-hub.astro', 'about.astro', 'minimum-viable-agent.astro', 'llms.txt.ts', 'terms.astro']) {
+  if (/Agent Ready (?:Business|Premium)|Business and Premium|\$(?:2,500|10,000|1,000|5,000)\b|Audit (?:&|&amp;|and) Review|\$500 audit/i.test(page(f))) errs.push(`${f} still names a retired tier or its price`);
 }
 
 // JSON-LD offer prices must match the source's numeric fields.
 const expected = new Set();
-for (const t of pricing.tiers) {
+for (const t of allOffers) {
   for (const v of [t.setup, t.annual, t.onetime]) if (v > 0) expected.add(`${v}.00`);
 }
 expected.add('0.00');
-const found = new Set([...gar.matchAll(/"price":\s*"([\d.]+)"/g)].map((m) => m[1]));
+const found = new Set([...(gar + bh).matchAll(/"price":\s*"([\d.]+)"/g)].map((m) => m[1]));
 for (const f of found) if (!expected.has(f)) errs.push(`JSON-LD price ${f} is not in pricing.json`);
+
+/* VALUE SET for literal dollar figures on the offer surfaces: any "$N" still
+ * written into one of these pages must be a price pricing.json defines (or $0).
+ * It allows the legitimate "$500" in terms and card copy and fails a typo or a
+ * stale figure. Measured at introduction against origin/main a7ffb4d: exactly
+ * one survivor, get-agent-ready.astro's "priceRange": "$0 - $15,000+", fixed in
+ * the same change. action-pilot.astro is deliberately OUT: its $3/$30/$33 are a
+ * mock booking demo's fictional quotes, not AICV offers. */
+const allowedDollars = new Set(['0', ...allOffers.flatMap((t) => [t.setup, t.annual, t.onetime]).filter((v) => v > 0).map(String)]);
+for (const f of ['get-agent-ready.astro', 'chatgpt-business-hub.astro', 'about.astro', 'how-we-do-this.astro', 'minimum-viable-agent.astro', 'desks/[desk]/[record].astro', 'desks/join.astro', 'contact.astro', 'index.astro', 'terms.astro', 'llms.txt.ts']) {
+  for (const m of page(f).matchAll(/\$(\d{1,3}(?:,\d{3})+|\d+)/g)) {
+    const v = m[1].replace(/,/g, '');
+    if (!allowedDollars.has(v)) errs.push(`${f}: "$${m[1]}" is not a price in pricing.json`);
+  }
+}
 
 // The retired diagnostic name must never come back on an agent-facing surface.
 const llms = readFileSync(new URL('../src/pages/llms.txt.ts', import.meta.url), 'utf8');
@@ -147,4 +215,4 @@ for (const url of identitySurfaces) {
 }
 
 if (errs.length) { console.error('PRICING CHECK FAILED:\n  ' + errs.join('\n  ')); process.exit(1); }
-console.log(`pricing check ok — ${pricing.tiers.length} tiers, JSON-LD prices consistent, ${identitySurfaces.length} identity surfaces clean`);
+console.log(`pricing check ok — ${allOffers.length} offers in ${(pricing.lines ?? []).length} service lines, JSON-LD and page prices consistent, ${identitySurfaces.length} identity surfaces clean`);

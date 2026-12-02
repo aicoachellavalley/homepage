@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Footer from '../../components/Footer.astro';
 import meta from '../../data/desks/desks.json';
+import pricing from '../../data/pricing.json';
 import { desksApiBase, turnstileSiteKey } from '../../../scripts/desks.mjs';
 
 const canonical = 'https://aicoachellavalley.com/desks/join/';
@@ -67,7 +68,7 @@ const schema = {
 
     <section class="join-more">
       <h2>Already have a place?</h2>
-      <p><a href="/get-agent-ready/">Agent Ready</a> lets you review, correct and approve your record. For anything larger, <a href="https://calendar.app.google/AHgC8z8rGoYZ1Eju5">book a conversation with Sat</a> about consulting.</p>
+      <p><a href="/get-agent-ready/">Agent Ready</a> lets you review, correct and approve your record. For anything larger, <a href={pricing.tiers[2].url}>schedule a conversation</a> or email <a href={`mailto:${pricing.tiers[2].email}`}>{pricing.tiers[2].email}</a> about {pricing.tiers[2].name}.</p>
     </section>
   </main>
   <Footer />

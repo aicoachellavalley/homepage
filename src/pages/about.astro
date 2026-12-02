@@ -42,7 +42,15 @@ const dateModified = latest([pageDates['/about/'], countedSetDate(briefsData, re
 const founded = new Date(`${org.foundingDate}T00:00:00Z`)
   .toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });
 const hq = org.headquarters;
-const tier = Object.fromEntries(pricing.tiers.map((t) => [t.id, t]));
+// Every offer across the three service lines, by id (pricing.json `tiers` + `business_hub`).
+const tier = Object.fromEntries([...pricing.tiers, ...pricing.business_hub].map((t) => [t.id, t]));
+// One line per service line; a line whose only offer shares its name shows just the price.
+const lineSummary = (l) => {
+  const offers = l.offers.map((id) => tier[id]);
+  return offers.length === 1 && offers[0].name === l.name
+    ? priceLine(offers[0])
+    : offers.map((o) => `${o.name}, ${priceLine(o)}`).join('; ');
+};
 const priceLine = (t) => `${t.price_main}${t.setup ? ` plus $${fmt(t.setup)} one-time setup` : ''}`;
 const cityList = `${org.cities.slice(0, -1).join(', ')} and ${org.cities.at(-1)}`;
 
@@ -57,11 +65,11 @@ const faq = [
   },
   {
     q: 'Can a business pay to be included in AICV research?',
-    a: 'No. Our censuses count every business we can find in a category, not whoever signed up, and no one\'s placement is for sale. Paid Agent Ready tiers build and maintain a business\'s own profile on the AICV network; they do not buy a place or a better result in our reports.',
+    a: `No. Our censuses count every business we can find in a category, not whoever signed up, and no one's placement is for sale. Our paid services (${tier['agent-ready'].name}, ${tier['business-hub-setup'].name} and consulting) work on a business's own profile and tools; none of them buys a place or a better result in our reports.`,
   },
   {
     q: 'How much does AICV cost?',
-    a: `${tier['agent-visibility'].name} is free. ${tier['agent-ready'].name} is ${priceLine(tier['agent-ready'])}. ${tier['consulting'].name} starts with a conversation and has no public price. Full details are on the Get Agent Ready page.`,
+    a: `${tier['agent-visibility'].name} is free. ${tier['agent-ready'].name} is ${priceLine(tier['agent-ready'])}. ChatGPT ${tier['business-hub-setup'].name} is a separate ${priceLine(tier['business-hub-setup'])} service, and claiming a business through OpenAI is free. ${tier['consulting'].name} starts with a conversation and has no public price. Full details are on the Get Agent Ready and ChatGPT Business Hub pages.`,
   },
   {
     q: 'Which area does AICV cover?',
@@ -199,7 +207,7 @@ const schemaGraph = {
         <a href="/nodes/" class="ab-link">Open the network →</a>
       </div>
       <div class="ab-item">
-        <h3 class="ab-h3">{tier['agent-visibility'].name}</h3>
+        <h3 class="ab-h3">Agent Preview, the free check</h3>
         <p class="ab-body">A free check that shows what an AI agent can learn from one public web page, and what may get in its way. No account, and nothing is stored.</p>
         <a href="/get-agent-ready/#diagnostic" class="ab-link">Run the free check →</a>
       </div>
@@ -288,12 +296,12 @@ const schemaGraph = {
         <p class="ab-body">Buy online. Review, correct and approve your record. An automatic DNS check that confirms control of your domain then labels it Verified by the business. You remain responsible for the facts you supply. A private review of what to improve is included where AICV has measured your website. No annual fee.</p>
       </div>
       <div class="ab-item">
-        <h3 class="ab-h3">{tier['consulting'].name}</h3>
-        <p class="ab-body">Everything beyond your record starts with <a href={tier['consulting'].url} class="ab-inline-link">a conversation with Sat</a>. There is no public price.</p>
+        <h3 class="ab-h3">ChatGPT {tier['business-hub-setup'].name}: {tier['business-hub-setup'].price_main}</h3>
+        <p class="ab-body">A separate service. Claiming your business in ChatGPT through OpenAI's Business Hub is free, and you can <a href={tier['business-hub-guide'].url} class="ab-inline-link">do it yourself</a>. If you'd like help, you claim and verify the business, add AICV as an admin, and we handle setup through launch. We confirm eligibility before you pay. AICV is not affiliated with OpenAI. <a href="/chatgpt-business-hub/" class="ab-inline-link">How it works</a>.</p>
       </div>
       <div class="ab-item">
-        <h3 class="ab-h3">Questions</h3>
-        <p class="ab-body">Email <a href={`mailto:${org.email}`} class="ab-inline-link">{org.email}</a>.</p>
+        <h3 class="ab-h3">{tier['consulting'].name}</h3>
+        <p class="ab-body">Private workshops, AI implementation, agent development and other help, scoped to your business. <a href={tier['consulting'].url} class="ab-inline-link">Schedule a conversation</a>, or email <a href={`mailto:${org.email}`} class="ab-inline-link">{org.email}</a>. There is no public price.</p>
       </div>
     </div>
   </div>
@@ -313,8 +321,8 @@ const schemaGraph = {
       <dt>Area served</dt><dd>The Coachella Valley, California: {cityList}</dd>
       <dt>Website</dt><dd><a href={org.url} class="ab-inline-link">aicoachellavalley.com</a></dd>
       <dt>Core offering</dt><dd>Published research on how AI agents read local businesses, and agent-readable business profiles (Minimum Viable Agents)</dd>
-      <dt>Pricing</dt><dd>{pricing.tiers.map((t, i) => <>{t.name}: {priceLine(t)}{i < pricing.tiers.length - 1 && <br />}</>)}</dd>
-      <dt>Contract terms</dt><dd>{tier['agent-ready'].name} is a one-time purchase with no annual fee.</dd>
+      <dt>Pricing</dt><dd>{pricing.lines.map((l, i) => <>{l.name}: {lineSummary(l)}{i < pricing.lines.length - 1 && <br />}</>)}</dd>
+      <dt>Contract terms</dt><dd>{tier['agent-ready'].name} is a one-time purchase with no annual fee. {tier['business-hub-setup'].name} is a separate one-time purchase, taken only after AICV confirms eligibility.</dd>
       <dt>Research published</dt><dd>{fmt(reportCount)} reports and {fmt(briefCount)} intelligence briefs</dd>
       <dt>Businesses mapped</dt><dd>{fmt(businessesMapped)} Coachella Valley businesses</dd>
       <dt>Contact</dt><dd><a href={`mailto:${org.email}`} class="ab-inline-link">{org.email}</a></dd>

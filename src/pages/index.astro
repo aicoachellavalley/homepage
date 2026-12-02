@@ -170,6 +170,40 @@ const webSiteSchema = {
  * contradicting the paid ladder on /get-agent-ready/. Offers now derive from
  * src/data/pricing.json, the pricing single source, so they cannot drift. */
 const readyTier = pricing.tiers.find((t) => t.id === 'agent-ready');
+/* THREE SERVICE LINES, THREE SERVICES (2026-12-01). Each Service carries only
+ * its own line's offers, so the two $500 services can never read as one
+ * purchase, and Consulting (no public price) is never emitted as "0.00",
+ * which an agent reads as free. */
+const lineOffers = (line) => [...pricing.tiers, ...pricing.business_hub].filter((t) => t.line === line);
+const toOffer = (t) => ({
+  "@type": "Offer",
+  "name": t.name,
+  "price": t.onetime.toFixed(2),
+  "priceCurrency": "USD",
+  "description": `${t.blurb} ${t.price_main}${t.price_sub ? `, ${t.price_sub}` : ''}.`,
+  "url": t.line === 'business-hub' ? "https://aicoachellavalley.com/chatgpt-business-hub/" : "https://aicoachellavalley.com/get-agent-ready/"
+});
+const consultingTier = pricing.tiers.find((t) => t.id === 'consulting');
+const hubSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": pricing.business_hub.find((t) => t.id === 'business-hub-setup').name,
+  "url": "https://aicoachellavalley.com/chatgpt-business-hub/",
+  "provider": { "@id": "https://aicoachellavalley.com/#organization" },
+  "serviceType": "ChatGPT Business Hub setup for Coachella Valley businesses",
+  "description": `A separate service from Get Agent Ready. OpenAI's Business Hub lets an eligible business claim its listing in ChatGPT, and claiming is free. AICV's setup is done with the owner, who claims and verifies the business personally; AICV confirms eligibility before payment. ${pricing.lines.find((l) => l.id === 'business-hub').affiliation}`,
+  "areaServed": { "@type": "Place", "name": "Coachella Valley, California" },
+  "offers": lineOffers('business-hub').filter((t) => t.kind === 'paid').map(toOffer)
+};
+const consultingSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": consultingTier.name,
+  "url": consultingTier.url,
+  "provider": { "@id": "https://aicoachellavalley.com/#organization" },
+  "description": consultingTier.llms,
+  "areaServed": { "@type": "Place", "name": "Coachella Valley, California" }
+};
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -182,14 +216,7 @@ const serviceSchema = {
     "@type": "Place",
     "name": "Coachella Valley, California"
   },
-  "offers": pricing.tiers.map((t) => ({
-    "@type": "Offer",
-    "name": t.name,
-    "price": (t.onetime || t.annual).toFixed(2),
-    "priceCurrency": "USD",
-    "description": `${t.blurb} ${t.price_main}${t.price_sub ? `, ${t.price_sub}` : ''}.`,
-    "url": "https://aicoachellavalley.com/get-agent-ready/"
-  }))
+  "offers": lineOffers('get-agent-ready').map(toOffer)
 };
 
 const faqSchema = {
@@ -278,7 +305,7 @@ const personSchema = {
   description={pageDescription}
   canonicalUrl={canonicalUrl}
   ogImage={ogImage}
-  schema={[llcSchema, orgSchema, webSiteSchema, serviceSchema, faqSchema, personSchema]}
+  schema={[llcSchema, orgSchema, webSiteSchema, serviceSchema, hubSchema, consultingSchema, faqSchema, personSchema]}
 >
 
 <!-- ─── NAV ─── -->
@@ -357,6 +384,7 @@ const personSchema = {
     <div class="path-secondary">
       <a href="/briefs/" class="path-secondary-link">Read the Briefs →</a>
       <a href="/nodes/" class="path-secondary-link">Explore the regional map →</a>
+      <a href="/chatgpt-business-hub/" class="path-secondary-link">Claim your business in ChatGPT →</a>
     </div>
   </div>
 </div>

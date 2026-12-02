@@ -15,6 +15,13 @@ const [briefs, nodes, reports, records] = await Promise.all([
 const researchDate = latestResearchDate({ briefs, nodes, reports, records });
 const pageModified = latestDate([pageDates['/get-agent-ready/'], researchDate]);
 
+// ChatGPT Business Hub is a SEPARATE service line (pricing.json `business_hub`).
+// It sits beside the Agent Ready ladder as a sidecard, never as a tier in it,
+// and its $500 is a separate purchase that neither includes nor discounts Agent
+// Ready. Its own page carries the full offer and its JSON-LD.
+const hubGuide = pricing.business_hub.find((o) => o.id === 'business-hub-guide');
+const hubSetup = pricing.business_hub.find((o) => o.id === 'business-hub-setup');
+
 /* HERO STRIP REDUCED 2026-08-19 to "Established 2025". It was
  * "{nodeCount} nodes · {briefCount} briefs · est. 2025 · Proof of work →".
  *
@@ -40,7 +47,7 @@ const canonicalUrl = 'https://aicoachellavalley.com/get-agent-ready/';
 // same text. Short card copy comes from pricing.json, alongside the prices.
 const previewDescription = "A record of public facts about your business, observed by AICV, for businesses with a place on a desk. It is labeled Observed by AICV with the date recorded, and AICV checks your official website on a schedule. Those checks do not update the facts. It is free and never depends on buying anything. Separately, the free check on this page reads one public web page, with no signup and nothing stored.";
 const readyDescription = 'You review, correct and approve your record. Once an automatic DNS check confirms you control your domain, it is labeled Verified by the business, and you remain responsible for the facts you supply. It gets the full profile, and the desk answers questions about your business from it. Includes a private review of what to improve where AICV has measured your website. Pay once, with no annual fee.';
-const consultingDescription = 'Everything beyond your record: substantial AI work for your business, scoped together in a conversation with Sat. There is no public price and it is not self-serve.';
+const consultingDescription = 'Consulting and custom assistance, scoped to your business: private workshops, AI implementation, agent development and other help, including ongoing Business Hub management after launch. Schedule a conversation or email sat@aicv.co. There is no public price and it is not self-serve.';
 
 /* FAQ — ONE ARRAY, TWO SURFACES (2026-09-14). Rendered as the visible
  * "Questions" section AND as the FAQPage mainEntity in the JSON-LD graph, from
@@ -86,7 +93,7 @@ const faq = [
   },
   {
     q: "Can Cloudflare or our website's security block AI agents?",
-    a: "Yes. A site can work for people but block agents. Our free check cannot verify private Cloudflare settings. Search, Agent and Training are separate owner choices, and training is not a visibility requirement. The $500 purchase does not include a Cloudflare account audit.",
+    a: "Yes. A site can work for people but block agents. Our free check cannot verify private Cloudflare settings. Search, Agent and Training are separate owner choices, and training is not a visibility requirement. The $500 Agent Ready purchase does not include a Cloudflare account audit.",
   },
   {
     q: "Can customers book and pay through AI?",
@@ -153,6 +160,15 @@ const schemaGraph = {
           "priceCurrency": "USD",
           "description": "Free website check. No signup, no cost, nothing stored.",
           "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": pricing.tiers[0].name,
+          "price": "0.00",
+          "priceCurrency": "USD",
+          "description": pricing.tiers[0].llms,
+          "url": "https://aicoachellavalley.com/desks/join/",
+          "availability": "https://schema.org/InStock"
         }
       ]
     },
@@ -181,11 +197,11 @@ const schemaGraph = {
     {
       "@type": "Service",
       "@id": "https://aicoachellavalley.com/get-agent-ready/#service-consulting",
-      "name": "Consulting",
+      "name": pricing.tiers[2].name,
       "description": consultingDescription,
       "provider": { "@id": "https://aicoachellavalley.com/#organization" },
       "areaServed": { "@type": "Place", "name": "Coachella Valley, California" },
-      "url": "https://calendar.app.google/AHgC8z8rGoYZ1Eju5"
+      "url": pricing.tiers[2].url
     },
     {
       "@type": "FAQPage",
@@ -258,7 +274,7 @@ const schemaGraph = {
         "name": "Coachella Valley, California"
       },
       "image": "https://aicoachellavalley.com/logo.png",
-      "priceRange": "$0 - $15,000+",
+      "priceRange": "$0 - $500",
       "email": "sat@aicv.co",
       "url": "https://aicoachellavalley.com/"
     }
@@ -410,7 +426,7 @@ const schemaGraph = {
     <div class="gar-v2-tier-card gar-v2-tier-ready">
       <div class="gar-v2-tier-body">
         <div class="gar-v2-tier-eyebrow">GO FURTHER</div>
-        <div class="gar-v2-tier-name">Consulting</div>
+        <div class="gar-v2-tier-name">Consulting & Custom Assistance</div>
         <p class="gar-v2-tier-desc">{pricing.tiers[2].blurb}</p>
       </div>
       <div class="gar-v2-tier-divider"></div>
@@ -418,20 +434,21 @@ const schemaGraph = {
         <div class="gar-v2-tier-price-main">{pricing.tiers[2].price_amount}</div>
         <div class="gar-v2-tier-price-setup"><em>{pricing.tiers[2].price_sub}</em></div>
       </div>
-      <a href={pricing.tiers[2].url} target="_blank" rel="noopener noreferrer" class="gar-v2-tier-cta">Book a conversation with Sat&nbsp;→</a>
+      <a href={pricing.tiers[2].url} target="_blank" rel="noopener noreferrer" class="gar-v2-tier-cta">Schedule a conversation&nbsp;→</a>
       <button type="button" class="gar-v2-tier-inc" onclick="document.getElementById('inc-consulting').classList.add('on');return false;">What's included</button>
     </div>
   </div>
   <aside class="gr-hub-sidecar" aria-labelledby="gr-hub-sidecard-title">
-    <p class="gr-hub-sidecard-label">NEW FROM OPENAI</p>
+    <p class="gr-hub-sidecard-label">SEPARATE SERVICE · NOT PART OF AGENT READY</p>
     <h3 id="gr-hub-sidecard-title">ChatGPT Business Hub</h3>
-    <p class="gr-hub-sidecard-summary">Eligible organizations can claim and update their information in ChatGPT. Explore it yourself, or have AICV help with the research and review.</p>
+    <p class="gr-hub-sidecard-summary">OpenAI's Business Hub lets an eligible business claim its listing in ChatGPT. Claiming is free.</p>
+    <p class="gr-hub-sidecard-free"><strong>{hubGuide.price_amount}:</strong> <a href={hubGuide.url} target="_blank" rel="noopener noreferrer">claim it yourself with OpenAI's guide<span aria-hidden="true">&nbsp;↗</span></a></p>
     <div class="gr-hub-sidecard-bottom">
       <div class="gr-hub-sidecard-divider" aria-hidden="true"></div>
-      <p class="gr-hub-sidecard-service">OPTIONAL AICV AUDIT &amp; REVIEW</p>
-      <div class="gr-hub-sidecard-price"><strong>$500</strong><span>one-time</span></div>
-      <a href="/chatgpt-business-hub/" class="gr-hub-sidecard-link">Explore Business Hub <span aria-hidden="true">↗</span></a>
-      <p class="gr-hub-sidecard-note">The $500 is for AICV assistance, not for using OpenAI's Business Hub.</p>
+      <p class="gr-hub-sidecard-service">PAID · {hubSetup.name.toUpperCase()}, DONE WITH YOU</p>
+      <div class="gr-hub-sidecard-price"><strong>{hubSetup.price_amount}</strong><span>{hubSetup.price_cadence}</span></div>
+      <a href="/chatgpt-business-hub/#aicv-setup" class="gr-hub-sidecard-link">How setup works <span aria-hidden="true">→</span></a>
+      <p class="gr-hub-sidecard-note">We confirm eligibility before you pay. The {hubSetup.price_amount} pays for AICV's time. AICV is not affiliated with OpenAI.</p>
     </div>
   </aside>
   </div>
@@ -601,10 +618,10 @@ const schemaGraph = {
   <div class="tos-panel">
     <button class="tos-close" onclick="document.getElementById('inc-consulting').classList.remove('on')" aria-label="Close">✕</button>
     <div class="tos-header"><div class="tos-label">AI Coachella Valley</div>
-      <h2 class="tos-title">Consulting — what's included</h2><div class="tos-date">No public price</div></div>
+      <h2 class="tos-title">{pricing.tiers[2].name} — what's included</h2><div class="tos-date">No public price</div></div>
     <div class="tos-body">
       <p>{consultingDescription}</p>
-      <p><a href={pricing.tiers[2].url} target="_blank" rel="noopener noreferrer">Book a conversation with Sat</a>.</p>
+      <p><a href={pricing.tiers[2].url} target="_blank" rel="noopener noreferrer">Schedule a conversation</a>, or email <a href={`mailto:${pricing.tiers[2].email}`}>{pricing.tiers[2].email}</a>.</p>
     </div>
   </div>
 </div>
@@ -2554,7 +2571,8 @@ const schemaGraph = {
   .gr-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
-  /* Three Agent Ready tiers, with a separate OpenAI Business Hub sidecard */
+  /* Get Agent Ready ladder (free card, Agent Ready, Consulting), with the
+     separate ChatGPT Business Hub service line as a sidecard */
   .gar-v2-tiers { background: var(--pine-mist); font-family: 'DM Sans', sans-serif; }
   .gar-v2-tiers-h { font-family: 'DM Sans', sans-serif; font-weight: 500; letter-spacing: -.01em; text-transform: none; color: var(--pine-dark); }
   .gar-v2-tier-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -2579,7 +2597,8 @@ const schemaGraph = {
   .gr-starthere { display: inline-block; background: var(--pine-dark); color: #fff; font-size: .58rem; font-weight: 700; letter-spacing: .06em; padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
 
 
-  /* Separate OpenAI informational sidecard — not a fourth AICV pricing tier. */
+  /* ChatGPT Business Hub: a separate AICV service line with its own price
+     (pricing.json `business_hub`), never a fourth Agent Ready tier. */
   .gar-v2-offer-layout {
     display: grid;
     grid-template-columns: minmax(0, 3.12fr) minmax(0, 1fr);
@@ -2625,6 +2644,9 @@ const schemaGraph = {
     color: rgba(255,255,255,.84);
     margin: 0 0 13px;
   }
+  .gr-hub-sidecar .gr-hub-sidecard-free strong { color: #fff; }
+  .gr-hub-sidecard-free a { color: var(--volt); text-underline-offset: 3px; }
+  .gr-hub-sidecard-free a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .gr-hub-sidecard-bottom { margin-top: auto; }
   .gr-hub-sidecard-divider {
     border-top: 1px dashed rgba(255,255,255,.36);
