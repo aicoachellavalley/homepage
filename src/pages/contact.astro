@@ -15,7 +15,9 @@ const schema = {
   url: canonicalUrl,
   name: title,
   description,
-  datePublished: pageDates['/contact/'],
+  // datePublished is pinned to the date this page carried before 2026-12-01 so
+  // a copy change (bumped in page-dates.json) never moves the publication date.
+  datePublished: '2026-09-30',
   dateModified: pageDates['/contact/'],
   mainEntity: {
     '@type': 'Organization',
@@ -53,7 +55,7 @@ const schema = {
       <h2>Talk with Sat</h2>
       <p><strong>{org.founder.name}</strong>, {org.founder.jobTitle}</p>
       <p><a class="contact-email" href={`mailto:${org.email}`}>{org.email}</a></p>
-      <p>For business services, include your business name and website. For a correction, include the page link and the source we should check.</p>
+      <p>For business services, include your business name and website. For ChatGPT Business Hub setup, also tell us whether you found your listing in Business Hub; we confirm eligibility before you pay. For a correction, include the page link and the source we should check.</p>
     </section>
     <section>
       <h2>Based in Palm Desert</h2>
@@ -70,24 +72,24 @@ const schema = {
 
 <style is:global>
   @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
-  body { margin: 0; background: #FAFAF7; color: #122B22; font-family: 'DM Sans', sans-serif; }
+  body { margin: 0; background: var(--ivory); color: var(--charcoal); font-family: var(--font-sans); }
   .contact-inner { max-width: 760px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
-  .contact-nav { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px; background: #1E1E1E; }
-  .contact-nav a { color: #F5F5F5; text-decoration: none; }
-  .contact-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; }
+  .contact-nav { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px; background: var(--charcoal); }
+  .contact-nav a { color: var(--ivory); text-decoration: none; }
+  .contact-logo { font-family: var(--font-sans); font-weight: 800; font-size: 1.2rem; }
   .contact-logo span { margin-left: 12px; font-size: 0.8rem; font-weight: 500; }
   .contact-nav div { display: flex; gap: 24px; font-size: 0.85rem; }
-  .contact-nav div a:last-child { color: #D8FF00; }
-  .contact-header { padding: 56px 0; background: #122B22; color: #F5F5F5; }
-  .contact-eyebrow { color: #D8FF00; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
-  .contact-header h1 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 5vw, 3rem); margin: 16px 0; }
+  .contact-nav div a:last-child { color: var(--accent); }
+  .contact-header { padding: 56px 0; background: var(--charcoal); color: var(--ivory); }
+  .contact-eyebrow { color: var(--accent); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .contact-header h1 { font-family: var(--font-sans); font-size: clamp(2rem, 5vw, 3rem); margin: 16px 0; }
   .contact-header p:last-child { max-width: 52ch; line-height: 1.7; }
   .contact-main { padding-top: 40px; padding-bottom: 24px; }
   .contact-main section { margin-bottom: 36px; }
-  .contact-main h2 { font-family: 'Syne', sans-serif; font-size: 1.2rem; }
+  .contact-main h2 { font-family: var(--font-sans); font-size: 1.2rem; }
   .contact-main p, .contact-main address { max-width: 62ch; line-height: 1.7; }
   .contact-main address { font-style: normal; }
-  .contact-main a { color: #1B4332; text-underline-offset: 3px; }
+  .contact-main a { color: var(--olive); text-underline-offset: 3px; }
   .contact-email { font-weight: 700; font-size: 1.2rem; overflow-wrap: anywhere; }
   @media (max-width: 540px) {
     .contact-nav { flex-wrap: wrap; gap: 16px; }

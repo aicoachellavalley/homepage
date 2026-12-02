@@ -150,24 +150,24 @@ const schema = {
   .desk-wrap { width: min(1080px, 100%); margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
   .desk-nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); background: var(--pine-dark); }
   .desk-nav a { color: var(--snow); text-decoration: none; font-size: 0.95rem; }
-  .desk-brand { font-family: 'Syne', sans-serif; font-weight: 800; }
-  .desk-brand span { font-family: 'DM Sans', sans-serif; font-weight: 400; opacity: 0.75; margin-left: 6px; }
+  .desk-brand { font-family: var(--font-sans); font-weight: 800; }
+  .desk-brand span { font-family: var(--font-sans); font-weight: 400; opacity: 0.75; margin-left: 6px; }
   .desk-hero { background: var(--pine-dark); color: var(--snow); padding-block: 40px 56px; }
-  .desk-eyebrow { color: var(--volt); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
-  .desk-hero h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2rem, 5.5vw, 3.4rem); line-height: 1.08; margin-block: 12px 16px; max-width: 18ch; text-wrap: balance; }
+  .desk-eyebrow { color: var(--accent); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+  .desk-hero h1 { font-family: var(--font-sans); font-weight: 800; font-size: clamp(2rem, 5.5vw, 3.4rem); line-height: 1.08; margin-block: 12px 16px; max-width: 18ch; text-wrap: balance; }
   .desk-lede { max-width: 62ch; font-size: 1.1rem; opacity: 0.9; }
   .desk-count { margin-top: 20px; font-size: 0.9rem; font-variant-numeric: tabular-nums; color: var(--pine-tint); }
   .desk-main { display: grid; gap: 40px; padding-block: 40px 72px; }
   .desk-terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 32px; }
   .desk-terms > div { display: grid; gap: 10px; align-content: start; min-width: 0; }
-  .desk-terms h2, .desk-section h2, .desk-more h2 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.35rem; line-height: 1.2; }
+  .desk-terms h2, .desk-section h2, .desk-more h2 { font-family: var(--font-sans); font-weight: 700; font-size: 1.35rem; line-height: 1.2; }
   .desk-terms a, .desk-more a, .desk-source a, .desk-contact a { color: var(--pine-light); }
   .desk-filter { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-block: 12px; border-block: 1px solid var(--sand-dark); }
   .desk-filter label { font-weight: 500; }
   .desk-filter select { font: inherit; padding: 6px 10px; border: 1px solid var(--sand-dark); border-radius: 4px; background: var(--sand-light); color: var(--pine-dark); }
   #desk-shown { font-size: 0.9rem; color: var(--pine-light); }
   .desk-section { display: grid; gap: 16px; }
-  .desk-section h2 span { font-family: 'DM Sans', sans-serif; font-weight: 400; font-size: 0.95rem; color: var(--pine-light); margin-left: 4px; }
+  .desk-section h2 span { font-family: var(--font-sans); font-weight: 400; font-size: 0.95rem; color: var(--pine-light); margin-left: 4px; }
   .desk-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 16px; }
   .desk-entry { display: flex; flex-direction: column; gap: 8px; padding: 16px; background: var(--sand-light); border: 1px solid var(--sand-dark); border-radius: 4px; min-width: 0; overflow-wrap: anywhere; }
   .desk-entry[hidden], .desk-section[hidden] { display: none; }

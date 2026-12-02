@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Footer from '../../components/Footer.astro';
 import meta from '../../data/desks/desks.json';
+import pricing from '../../data/pricing.json';
 import { desksApiBase, turnstileSiteKey } from '../../../scripts/desks.mjs';
 
 const canonical = 'https://aicoachellavalley.com/desks/join/';
@@ -67,7 +68,7 @@ const schema = {
 
     <section class="join-more">
       <h2>Already have a place?</h2>
-      <p><a href="/get-agent-ready/">Agent Ready</a> lets you review, correct and approve your record. For anything larger, <a href="https://calendar.app.google/AHgC8z8rGoYZ1Eju5">book a conversation with Sat</a> about consulting.</p>
+      <p><a href="/get-agent-ready/">Agent Ready</a> lets you review, correct and approve your record. For anything larger, <a href={pricing.tiers[2].url}>schedule a conversation</a> or email <a href={`mailto:${pricing.tiers[2].email}`}>{pricing.tiers[2].email}</a> about {pricing.tiers[2].name}.</p>
     </section>
   </main>
   <Footer />
@@ -136,12 +137,12 @@ const schema = {
 <style>
   .join-nav { display: flex; justify-content: space-between; gap: 16px; padding: 16px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); background: var(--pine-dark); }
   .join-nav a { color: var(--snow); text-decoration: none; font-size: 0.95rem; }
-  .join-brand { font-family: 'Syne', sans-serif; font-weight: 800; }
-  .join-brand span { font-family: 'DM Sans', sans-serif; font-weight: 400; opacity: 0.75; margin-left: 6px; }
+  .join-brand { font-family: var(--font-sans); font-weight: 800; }
+  .join-brand span { font-family: var(--font-sans); font-weight: 400; opacity: 0.75; margin-left: 6px; }
   .join-wrap { width: min(620px, 100%); margin: 0 auto; padding: 40px max(16px, env(safe-area-inset-right, 0px)) 72px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 20px; }
   .join-eyebrow { color: var(--pine-light); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
-  .join-wrap h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; }
-  .join-wrap h2 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.3rem; }
+  .join-wrap h1 { font-family: var(--font-sans); font-weight: 800; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; }
+  .join-wrap h2 { font-family: var(--font-sans); font-weight: 700; font-size: 1.3rem; }
   .join-form { display: grid; gap: 14px; }
   .join-form label { display: grid; gap: 4px; font-weight: 500; }
   .join-form input:not([type='checkbox']), .join-form select { font: inherit; font-weight: 400; padding: 10px; border: 1px solid var(--sand-dark); border-radius: 4px; background: var(--sand-light); color: var(--pine-dark); width: 100%; }

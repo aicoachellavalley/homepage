@@ -89,53 +89,53 @@ const schemaGraph = {
 <style is:global>
   nav { display:flex; align-items:center; justify-content:space-between; padding:1.25rem 3rem; background:var(--gunmetal); position:sticky; top:0; z-index:50; }
   .nav-logo { display:flex; align-items:center; gap:0.75rem; text-decoration:none; }
-  .nav-logo-mark { width:36px; height:36px; background:var(--volt); display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-weight:800; font-size:11px; color:var(--pine); letter-spacing:0.02em; flex-shrink:0; }
+  .nav-logo-mark { width:36px; height:36px; background:var(--accent); display:flex; align-items:center; justify-content:center; font-family:var(--font-sans); font-weight:800; font-size:11px; color:var(--pine); letter-spacing:0.02em; flex-shrink:0; }
   .nav-logo-words { display:flex; flex-direction:column; line-height:1; gap:2px; }
-  .nav-logo-aicv { font-family:'Syne',sans-serif; font-weight:800; font-size:0.9rem; color:var(--sand); letter-spacing:0.04em; }
+  .nav-logo-aicv { font-family:var(--font-sans); font-weight:800; font-size:0.9rem; color:var(--sand); letter-spacing:0.04em; }
   .nav-logo-sub { font-size:0.6rem; font-weight:300; color:rgba(232,226,208,0.4); letter-spacing:0.08em; text-transform:uppercase; }
   .nav-right { display:flex; align-items:center; gap:1.5rem; }
   .nav-links { display:flex; align-items:center; gap:1.75rem; }
   .nav-links a { font-size:0.78rem; color:var(--sand); text-decoration:none; letter-spacing:0.03em; transition:color 0.2s; }
-  .nav-links a:hover { color:var(--volt); }
+  .nav-links a:hover { color:var(--accent); }
   .nav-aio-btn { font-size:0.72rem; color:var(--sand); text-decoration:none; border:1px solid rgba(232,226,208,0.25); padding:0.4rem 0.9rem; letter-spacing:0.04em; transition:all 0.2s; font-weight:500; }
-  .nav-aio-btn:hover { background:var(--volt); color:var(--pine); border-color:var(--volt); }
-  .nav-docs-btn { background:var(--volt); color:var(--pine); padding:0.45rem 1.1rem; font-family:'Syne',sans-serif; font-size:0.72rem; font-weight:700; text-decoration:none; letter-spacing:0.04em; transition:background 0.2s; }
+  .nav-aio-btn:hover { background:var(--accent); color:var(--pine); border-color:var(--accent); }
+  .nav-docs-btn { background:var(--accent); color:var(--pine); padding:0.45rem 1.1rem; font-family:var(--font-sans); font-size:0.72rem; font-weight:700; text-decoration:none; letter-spacing:0.04em; transition:background 0.2s; }
   .nav-docs-btn:hover { background:var(--pine-tint); }
 
 
   .mva-inner { max-width:1060px; margin:0 auto; padding:0 48px; position:relative; }
-  .mva-eyebrow { font-family:'Syne',sans-serif; font-size:13px; color:var(--pine); margin-bottom:18px; letter-spacing:3px; text-transform:uppercase; font-weight:700; }
-  .mva-tiers .mva-eyebrow, .mva-for-agents .mva-eyebrow { color:var(--volt); }
+  .mva-eyebrow { font-family:var(--font-sans); font-size:13px; color:var(--pine); margin-bottom:18px; letter-spacing:3px; text-transform:uppercase; font-weight:700; }
+  .mva-tiers .mva-eyebrow, .mva-for-agents .mva-eyebrow { color:var(--accent); }
   .mva-hero { background:var(--pine-tint); padding:96px 0 72px; position:relative; overflow:hidden; }
-  .mva-h1 { font-family:'Syne',sans-serif; font-size:clamp(56px,8vw,96px); font-weight:800; line-height:0.95; letter-spacing:-3px; color:var(--pine-dark); margin:0 0 32px; }
-  .mva-def { font-family:'DM Sans',sans-serif; font-size:20px; line-height:1.65; color:var(--pine); max-width:680px; margin:0; }
+  .mva-h1 { font-family:var(--font-sans); font-size:clamp(56px,8vw,96px); font-weight:800; line-height:0.95; letter-spacing:-3px; color:var(--pine-dark); margin:0 0 32px; }
+  .mva-def { font-family:var(--font-sans); font-size:20px; line-height:1.65; color:var(--pine); max-width:680px; margin:0; }
   .mva-def strong { color:var(--pine-dark); font-weight:600; }
-  .mva-context { background:var(--pine-mist); padding:80px 0; border-top:1px dashed rgba(18,43,34,0.15); }
+  .mva-context { background:var(--pine-mist); padding:80px 0; border-top:1px dashed rgba(35,39,32,0.15); }
   .mva-carries { background:var(--pine-tint); padding:80px 0; }
   .mva-carries .mva-body + .mva-body { margin-top:1.25rem; }
-  .mva-why { background:var(--pine-mist); padding:80px 0; border-top:1px dashed rgba(18,43,34,0.12); }
-  .mva-h2 { font-family:'Syne',sans-serif; font-size:clamp(28px,4vw,44px); font-weight:700; line-height:1.15; letter-spacing:-1px; color:var(--pine-dark); margin:0 0 28px; max-width:760px; }
+  .mva-why { background:var(--pine-mist); padding:80px 0; border-top:1px dashed rgba(35,39,32,0.12); }
+  .mva-h2 { font-family:var(--font-sans); font-size:clamp(28px,4vw,44px); font-weight:700; line-height:1.15; letter-spacing:-1px; color:var(--pine-dark); margin:0 0 28px; max-width:760px; }
   .mva-tiers .mva-h2 { color:var(--sand); }
-  .mva-body { font-family:'DM Sans',sans-serif; font-size:18px; line-height:1.7; color:var(--pine); max-width:720px; margin:0; }
+  .mva-body { font-family:var(--font-sans); font-size:18px; line-height:1.7; color:var(--pine); max-width:720px; margin:0; }
   .mva-list { list-style:none; padding:0; margin:0 0 2.5rem; max-width:760px; display:flex; flex-direction:column; gap:1.25rem; }
-  .mva-list li { font-family:'DM Sans',sans-serif; font-size:17px; line-height:1.65; color:rgba(232,226,208,0.78); padding-left:1.5rem; position:relative; }
-  .mva-list li::before { content:'—'; position:absolute; left:0; color:var(--volt); font-weight:400; }
+  .mva-list li { font-family:var(--font-sans); font-size:17px; line-height:1.65; color:rgba(232,226,208,0.78); padding-left:1.5rem; position:relative; }
+  .mva-list li::before { content:'—'; position:absolute; left:0; color:var(--accent); font-weight:400; }
   .mva-list li strong { color:var(--sand); font-weight:600; }
   .mva-tiers { background:var(--pine-dark); padding:96px 0; }
   .mva-tier-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-top:1rem; }
-  .mva-tier-card { background:rgba(255,255,255,0.42); border:1px solid rgba(18,43,34,0.12); padding:2rem; }
+  .mva-tier-card { background:rgba(255,255,255,0.42); border:1px solid rgba(35,39,32,0.12); padding:2rem; }
   .mva-tier-card--premium { border-color:var(--pine); }
-  .mva-tier-name { font-family:'Syne',sans-serif; font-size:18px; font-weight:700; color:var(--pine-dark); margin-bottom:0.75rem; letter-spacing:-0.01em; }
-  .mva-tier-desc { font-family:'DM Sans',sans-serif; font-size:15px; line-height:1.7; color:var(--pine); margin:0; }
-  .mva-cta { display:inline-block; background:var(--volt); color:var(--pine-dark); padding:16px 32px; text-decoration:none; font-family:'DM Sans',sans-serif; font-weight:600; font-size:16px; border-radius:4px; transition:opacity 0.15s; }
+  .mva-tier-name { font-family:var(--font-sans); font-size:18px; font-weight:700; color:var(--pine-dark); margin-bottom:0.75rem; letter-spacing:-0.01em; }
+  .mva-tier-desc { font-family:var(--font-sans); font-size:15px; line-height:1.7; color:var(--pine); margin:0; }
+  .mva-cta { display:inline-block; background:var(--accent); color:var(--pine-dark); padding:16px 32px; text-decoration:none; font-family:var(--font-sans); font-weight:600; font-size:16px; border-radius:4px; transition:opacity 0.15s; }
   .mva-cta:hover { opacity:0.88; }
   .mva-for-agents { background:var(--gunmetal); padding:64px 0; }
-  .mva-agents-body { font-family:'DM Sans',sans-serif; font-size:15px; line-height:1.75; color:rgba(232,226,208,0.65); max-width:760px; margin:0; }
-  .mva-agents-link { color:var(--volt); text-decoration:none; }
+  .mva-agents-body { font-family:var(--font-sans); font-size:15px; line-height:1.75; color:rgba(232,226,208,0.65); max-width:760px; margin:0; }
+  .mva-agents-link { color:var(--accent); text-decoration:none; }
   .mva-agents-link:hover { text-decoration:underline; }
   .mva-tagline-band { background:var(--pine-dark); border-top:1px solid rgba(232,226,208,0.08); padding:20px 0; }
   .mva-tagline-band-inner { max-width:1060px; margin:0 auto; padding:0 48px; display:flex; align-items:center; justify-content:center; }
-  .mva-tagline { font-family:'Syne',sans-serif; font-size:11px; letter-spacing:4px; text-transform:uppercase; color:rgba(232,226,208,0.35); font-weight:600; }
+  .mva-tagline { font-family:var(--font-sans); font-size:11px; letter-spacing:4px; text-transform:uppercase; color:rgba(232,226,208,0.35); font-weight:600; }
 
   @media (max-width: 860px) {
     nav { padding:1rem 1.5rem; }

@@ -132,23 +132,23 @@ const canonicalUrl = `https://aicoachellavalley.com/nodes/city/${citySlug}/`;
   }
   .nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
   .nav-logo-mark {
-    width: 36px; height: 36px; background: var(--volt);
+    width: 36px; height: 36px; background: var(--accent);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 11px;
+    font-family: var(--font-sans); font-weight: 800; font-size: 11px;
     color: var(--pine); flex-shrink: 0;
   }
   .nav-logo-words { display: flex; flex-direction: column; line-height: 1; gap: 2px; }
-  .nav-logo-aicv { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.9rem; color: var(--sand); letter-spacing: 0.04em; }
+  .nav-logo-aicv { font-family: var(--font-sans); font-weight: 800; font-size: 0.9rem; color: var(--sand); letter-spacing: 0.04em; }
   .nav-logo-sub { font-size: 0.6rem; font-weight: 300; color: rgba(232,226,208,0.4); letter-spacing: 0.08em; text-transform: uppercase; }
   .nav-right { display: flex; align-items: center; gap: 1.5rem; }
   .nav-link { font-size: 0.78rem; color: var(--sand); text-decoration: none; letter-spacing: 0.03em; transition: color 0.2s; }
-  .nav-link:hover { color: var(--volt); }
+  .nav-link:hover { color: var(--accent); }
   .nav-docs-btn {
-    background: var(--volt); color: var(--pine); padding: 0.45rem 1.1rem;
-    font-family: 'Syne', sans-serif; font-size: 0.72rem; font-weight: 700;
+    background: var(--accent); color: var(--pine); padding: 0.45rem 1.1rem;
+    font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700;
     letter-spacing: 0.08em; text-decoration: none; transition: background 0.2s;
   }
-  .nav-docs-btn:hover { background: #e8ff33; }
+  .nav-docs-btn:hover { background: var(--accent-hover); }
 
   /* ─── PAGE HEADER ─── */
   .page-header {
@@ -161,10 +161,10 @@ const canonicalUrl = `https://aicoachellavalley.com/nodes/city/${citySlug}/`;
     font-size: 0.67rem; letter-spacing: 0.2em; text-transform: uppercase;
     color: var(--pine-light); font-weight: 500; margin-bottom: 1rem;
   }
-  .breadcrumb-link { color: var(--volt); text-decoration: none; }
+  .breadcrumb-link { color: var(--accent); text-decoration: none; }
   .breadcrumb-link:hover { text-decoration: underline; }
   .page-title {
-    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-family: var(--font-sans); font-weight: 700;
     font-size: clamp(2rem, 4vw, 3.25rem); color: var(--sand-light);
     letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 1rem;
   }
@@ -183,21 +183,21 @@ const canonicalUrl = `https://aicoachellavalley.com/nodes/city/${citySlug}/`;
     display: block;
     transition: border-color 0.15s, background 0.15s;
   }
-  .node-card:hover { border-color: rgba(232,226,208,0.18); background: rgba(27,67,50,0.15); }
+  .node-card:hover { border-color: rgba(232,226,208,0.18); background: rgba(65,77,60,0.15); }
   .node-card-top { display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 0.35rem; }
   .node-card-title {
-    font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 600;
+    font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600;
     color: var(--sand); letter-spacing: -0.01em;
   }
   .node-card-sub {
     font-size: 0.65rem; font-weight: 500; letter-spacing: 0.1em;
-    text-transform: uppercase; color: var(--volt); opacity: 0.7;
+    text-transform: uppercase; color: var(--accent); opacity: 0.7;
   }
   .node-card-summary { font-size: 0.82rem; color: rgba(232,226,208,0.5); font-weight: 300; line-height: 1.55; }
 
   /* ─── BACK ─── */
   .back-row { padding-top: 1rem; }
-  .back-link { font-size: 0.85rem; color: var(--volt); text-decoration: none; opacity: 0.8; }
+  .back-link { font-size: 0.85rem; color: var(--accent); text-decoration: none; opacity: 0.8; }
   .back-link:hover { opacity: 1; }
 
   /* ─── FOOTER ─── */

@@ -2,6 +2,21 @@
 
 > Operational state only. Strategic state lives in `aicv-playbook/STATE.md`.
 
+## 2026-12-02 — Three service lines ready for review
+
+Branch `services-three-lines`, based on `a7ffb4d`. Get Agent Ready retains
+its existing free card, paid scope, and Stripe checkout. ChatGPT Business Hub
+offers a free OpenAI guide and a separate paid setup through launch, with an
+email eligibility check before payment. Consulting & Custom Assistance is
+individually scoped. SunshineFM LLC provides the commercial services.
+The retired .com `clean-separation` branch is excluded.
+
+Original feature commit `de2236c`. The follow-up removes draft terms pending
+approval, scopes the revenue statement to SunshineFM LLC, and restores the
+original pricing check. The 17 November 28 edits now have node copy dates or
+dated notices. Publication and review dates remain unchanged. Content
+inventory remains 79 published nodes, 178 briefs, and 15 reports.
+
 ## 2026-11-29 — Regional factual corrections approved for release
 
 Sat authorized the suggested corrections on November 29. PR #13,

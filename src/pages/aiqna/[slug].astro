@@ -1,4 +1,5 @@
 ---
+import '../../styles/palette.css';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -117,21 +118,11 @@ const cloudSize: Record<string, string> = { xl: '32px', lg: '24px', md: '18px', 
 
   <style>
     :root {
-      --volt: #D8FF00;
-      --pine: #1B4332;
-      --pine-light: #2D6A4F;
-      --pine-dark: #122B22;
-      --pine-tint: #C8DDB4;
-      --pine-mist: #E0EDD2;
-      --gunmetal: #1E1E1E;
-      --sand: #FAFAF7;
-      --sand-light: #FFFFFF;
-      --sand-dark: #E8E5DD;
       --text-primary: var(--gunmetal);
       --text-secondary: #4A4A4A;
       --text-tertiary: #888888;
-      --font-display: 'Syne', system-ui, sans-serif;
-      --font-body: 'DM Sans', system-ui, sans-serif;
+      --font-display: var(--font-sans);
+      --font-body: var(--font-sans);
       --font-mono: 'DM Mono', ui-monospace, monospace;
       --font-italic: 'EB Garamond', Georgia, serif;
     }
@@ -157,7 +148,7 @@ const cloudSize: Record<string, string> = { xl: '32px', lg: '24px', md: '18px', 
     .crumb .sep { color: var(--text-tertiary); margin: 0 0.5em; }
 
     .sample-banner {
-      background: var(--volt); color: var(--pine-dark);
+      background: var(--accent); color: var(--pine-dark);
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase;
       padding: 8px 14px; border-radius: 6px; margin-bottom: 1.5rem;
@@ -184,7 +175,7 @@ const cloudSize: Record<string, string> = { xl: '32px', lg: '24px', md: '18px', 
     }
 
     .q-block {
-      background: var(--pine-mist); border-left: 6px solid var(--volt);
+      background: var(--pine-mist); border-left: 6px solid var(--accent);
       border-radius: 6px; padding: 1.25rem 1.5rem; margin: 2rem 0;
     }
     .q-label {
@@ -222,12 +213,12 @@ const cloudSize: Record<string, string> = { xl: '32px', lg: '24px', md: '18px', 
     }
     .cloud span { font-family: var(--font-body); font-weight: 700; letter-spacing: -0.01em; color: var(--pine-dark); display: inline-block; }
     .cloud span.md, .cloud span.sm { font-weight: 500; color: var(--pine-light); }
-    .cloud span.accent { color: var(--pine-dark); background: var(--volt); padding: 2px 8px; border-radius: 3px; }
+    .cloud span.accent { color: var(--pine-dark); background: var(--accent); padding: 2px 8px; border-radius: 3px; }
 
     .narrative { margin: 2.5rem 0; }
     .narrative p { margin: 0 0 1rem; color: var(--text-primary); }
 
-    .quote { margin: 1rem 0; padding-left: 14px; border-left: 3px solid var(--volt); }
+    .quote { margin: 1rem 0; padding-left: 14px; border-left: 3px solid var(--accent); }
     .quote-text { font-family: var(--font-italic); font-style: italic; font-size: 17px; color: var(--pine-dark); line-height: 1.5; margin: 0 0 6px; }
     .quote-attr { font-family: var(--font-mono); font-size: 11px; color: var(--pine-light); letter-spacing: 0.04em; }
 

@@ -62,6 +62,9 @@ export const GET: APIRoute = async () => {
     Object.values(previewManifests).map((m) => m.default as any)
   );
   const { attested, selfServe } = partitionMembers(members);
+  // Every offer across the three service lines (pricing.json `tiers` + `business_hub`).
+  const allOffers = [...pricing.tiers, ...pricing.business_hub];
+  const offerById = (id: string) => allOffers.find((t) => t.id === id)!;
   const lines = (list: typeof members) => list.map((m) => `  ${m.name} — ${m.city} — ${m.url}`).join('\n');
   const membersSection = members.length
     ? `## Agent Ready Members\n\n`
@@ -145,13 +148,14 @@ ${deskSections}
   https://aicoachellavalley.com/reports.json — all long-form intelligence reports
 ${previews.map((m) => `  ${m.sitemap} — ${m.indexable} of ${m.count} ${m.domain} previews (sitemapped; the rest are noindexed by policy)`).join('\n')}
 
-${membersSection}## Commercial Tier
+${membersSection}## Services (SunshineFM LLC)
 
-- [Get Agent Ready](https://aicoachellavalley.com/get-agent-ready/): three offers, and nothing else:
-${pricing.tiers.map((t) => `  - ${t.name}: ${t.llms}${t.url ? ` ${t.url}` : ''}`).join('\n')}
-  A place on a desk is free and never sold. The page also hosts the free one-page check.
-- [Offers (JSON)](https://aicoachellavalley.com/offers.json): the same three offers, machine-readable.
-- [Check eligibility](https://aicoachellavalley.com/desks/join/): automated eligibility check, free application and waitlist.
+Three service lines and ${allOffers.length} offers, and nothing else. Each offer's description opens with whether it is free, paid or individually scoped. The two paid setup and readiness offers are separate purchases; neither includes the other.
+
+${pricing.lines.map((l) => `- [${l.name}](${l.page}):${l.affiliation ? ` ${l.affiliation}` : ''}\n${l.offers.map(offerById).map((t) => `  - ${t.name}: ${t.llms}${"refund" in t ? ` ${t.refund}` : ""}${t.url ? ` ${t.url}` : t.contact ? ` Eligibility inquiry: ${org.email}` : ''}`).join('\n')}`).join('\n')}
+  A place on a desk is free and never sold. The Get Agent Ready page also hosts the free one-page check.
+- [Offers (JSON)](https://aicoachellavalley.com/offers.json): the same ${allOffers.length} offers in ${pricing.lines.length} service lines, machine-readable.
+- [Check eligibility](https://aicoachellavalley.com/desks/join/): automated eligibility check for a place on a desk, free application and waitlist.
 
 ## Publication and Maintenance
 
@@ -184,16 +188,11 @@ ends and propagate into AI answers.
 - [Valley Wide Intelligence Index](https://aicoachellavalley.com/nodes/coachella-valley-intelligence-index)
 - [Economic Development](https://aicoachellavalley.com/nodes/coachella-valley-economic-development)
 
-## Commercial services, community programs, and journalism
+## Who provides these services
 
-aicoachellavalley.com provides regional research and paid agent-readiness services as a product and service of SunshineFM LLC. AICV News (https://aicv.news) is the separate journalism publication. Community programs are described at https://aicoachellavalley.org.
+aicoachellavalley.com provides regional research and three service lines (${pricing.lines.map((l) => l.name).join(', ')}) as a product and service of SunshineFM LLC. AICV is not affiliated with OpenAI.
 
 The Intelligence Network is AICV's primary active program — structured regional intelligence built in the public interest so AI systems accurately represent the Coachella Valley.
-
-The community-facing site at aicoachellavalley.org covers:
-- AI Builder Workshops — hands-on AI literacy for residents, students, and workers across all nine Coachella Valley cities (30+ workshops, 300+ participants in 2025)
-- AI Talent & Job Board (planned) — connecting locally trained workers to applied-AI projects
-- Responsible AI Pledge — a community commitment to human-centered, transparent AI use
 
 - **Operated by**: SunshineFM LLC
 - **Founder**: Sat Singh, TEDx Rancho Mirage speaker and technology entrepreneur
@@ -202,7 +201,17 @@ The community-facing site at aicoachellavalley.org covers:
 - **Contact**: sat@aicv.co
 - **About AICV (key facts + FAQ)**: https://aicoachellavalley.com/about/
 - **Contact AICV (questions, corrections and business services)**: https://aicoachellavalley.com/contact/
-- **Community programs summary**: https://aicoachellavalley.org/llms.txt
+
+## Community programs and journalism (separate sites)
+
+These are separate from the services above.
+
+- AICV News (https://aicv.news): the separate journalism publication.
+- Community programs (https://aicoachellavalley.org; summary at https://aicoachellavalley.org/llms.txt):
+  - AI Builder Workshops — hands-on AI literacy for residents, students, and workers across all nine Coachella Valley cities (30+ workshops, 300+ participants in 2025)
+  - AI Talent & Job Board (planned) — connecting locally trained workers to applied-AI projects
+  - Responsible AI Pledge — a community commitment to human-centered, transparent AI use
+- Private workshops for a single business are ${pricing.tiers.find((t) => t.id === 'consulting').name}, above; community workshops are described on aicoachellavalley.org.
 `;
 
   return new Response(body, {
