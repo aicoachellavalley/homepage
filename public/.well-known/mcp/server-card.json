@@ -4,9 +4,11 @@
   "title": "AICV Local Decisions",
   "description": "Read-only Coachella Valley retreat, workspace, satellite-base and founder-support decision evidence plus business-preview discovery. Returns dated sources, conditional fit, constraints, unknowns and official operator handoffs. Does not contact, book, charge, check live inventory or guarantee recommendations. The mock action pilot is separate from these tools.",
   "websiteUrl": "https://aicoachellavalley.com",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "supportedProtocolVersions": [
-    "2025-06-18"
+    "2025-03-26",
+    "2025-06-18",
+    "2025-11-25"
   ],
   "remotes": [
     {
@@ -20,15 +22,15 @@
   "tools": [
     {
       "name": "resolve_local_intent",
-      "description": "Compare sourced retreat, workspace, satellite-base and founder-support options against structured requirements. Preserve group, lodging or workspace access/duration, budget scope, working setup, privacy, accessibility, location, requested/excluded entities and required official action. Return dated evidence, conflicts, unknowns and official handoffs; no booking or payment."
+      "description": "Resolve a real Coachella Valley decision using sourced business records or regional research. Historical website checks are not automatically repeated. Compares qualified workspace, satellite-base and founder-support records with typed access, scoped published prices and official_handoff capability; exposes conflicts between inputs. Compares qualified retreat venues by attendees, rooms, sharing, day-only use, nights, purpose, budget, privacy, accessibility and city. Returns conditional fit, sourced exclusions, unknowns, follow-up questions, separate supporting services and official action links. Budget affordability and live availability remain unknown without an operator quote. Does not book, pay or supply live availability."
     },
     {
       "name": "search_business_previews",
-      "description": "Find public business-preview records by query and city. Catalog matches establish identity and provenance, not current suitability or availability."
+      "description": "Find historical business-preview records by recorded name, text, city or segment, including unpaid entries. Website-check dates can be unknown. A named preview under review is reported separately, with no recommendation. Pass a stable ID to get_business_preview for exact status. Does not recheck websites or attest current suitability."
     },
     {
       "name": "get_business_preview",
-      "description": "Retrieve a known business catalog record and its source or canonical preview link; does not fetch or remeasure its live website."
+      "description": "Retrieve a public record by exact stable ID. Returns found, not_found or under_review. A website-check date may be unknown; held records have no public measurement or recommended action. Does not fetch or verify a live website."
     }
   ],
   "_meta": {
