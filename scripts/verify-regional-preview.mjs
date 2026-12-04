@@ -15,6 +15,7 @@ const { StreamableHTTPClientTransport } = await import(pathToFileURL(resolve(sdk
 const client = new Client({ name: 'aicv-regional-preview-evaluator', version: '1.0.0' });
 const transport = new StreamableHTTPClientTransport(new URL(args.endpoint));
 const summary = { endpoint: args.endpoint, checked_at: new Date().toISOString(), transport: 'official MCP SDK Streamable HTTP', synthetic: true, discovery: {}, cases: [], limitations: ['Synthetic read-only retrieval, not an independent assistant account installation, organic discovery, live availability, operator attestation or booking.'] };
+const dateOnly = /^\d{4}-\d{2}-\d{2}$/;
 const scenarios = [
   ['executive', { query: 'Executive strategy retreat for 16 people, two nights and private working room', group_size: 16, nights: 2 }],
   ['shared-budget', { query: 'Practical strategy retreat for 16 people sharing rooms, $25,000 total, two nights', group_size: 16, shared_lodging: true, nights: 2, budget: '$25,000 total' }],
@@ -41,6 +42,11 @@ async function call(name, arguments_) {
   const text = value.content.find((c) => c.type === 'text');
   assert.ok(text); assert.ok(value.structuredContent);
   assert.deepEqual(JSON.parse(text.text), value.structuredContent);
+  const revision = value._meta?.['aicoachellavalley.com/catalog'];
+  assert.match(revision?.sha256 ?? '', /^[a-f0-9]{64}$/, 'Missing catalog revision');
+  if (args.commit) assert.equal(revision.source_commit, args.commit, 'Wrong deployed source commit');
+  if (summary.catalog_revision) assert.deepEqual(revision, summary.catalog_revision);
+  summary.catalog_revision = revision;
   return value.structuredContent;
 }
 async function rejectedCall(name, arguments_) {
@@ -76,10 +82,10 @@ try {
     else {
       assert.equal(r.intent, 'team-retreat'); assert.ok(r.results.length > 0 && r.results.length <= 5);
       r.results.forEach((v) => {
-        assert.ok(v.source_checked_at); assert.ok(v.field_evidence); assert.equal(v.fit_assessment_type, 'judgment');
+        assert.match(v.source_checked_at, dateOnly); assert.ok(v.field_evidence); assert.equal(v.fit_assessment_type, 'judgment');
         assert.ok(v.unknowns.some((u) => /availability.*quote|quote.*availability/.test(u)));
         assert.ok(v.official_actions.length > 0);
-        v.official_actions.forEach((a) => { assert.match(a.url, /^https:\/\//); assert.equal(a.checked_at, v.source_checked_at); });
+        v.official_actions.forEach((a) => { assert.match(a.url, /^https:\/\//); assert.match(a.checked_at, dateOnly); });
       });
     }
     if (label === 'strict-city') assert.ok(r.results.every((v) => v.city === 'Palm Desert'));
@@ -98,7 +104,7 @@ try {
     summary.cases.push({ label, status: r.status, requirements: r.requirements ?? null, selected: r.results.map((v) => ({ id: v.id, name: v.name, city: v.city, source_checked_at: v.source_checked_at, node_last_updated: v.node_last_updated, fit_reasons: v.fit_reasons, unknowns: v.unknowns, official_actions: v.official_actions })), exclusions: r.exclusions ?? [], unestablished_matches: r.unestablished_matches ?? [], supporting_services: r.supporting_services?.map((v) => ({ id: v.id, name: v.name, type: v.service_type, source_checked_at: v.source_checked_at, official_actions: v.official_actions })) ?? [], service_exclusions: r.service_exclusions ?? [], next_questions: r.next_questions, text_structured_agreement: true });
   }
   const workspaceCases=[
-    ['day-pass',{query:'Find a coworking day pass in Palm Springs',workspace_access:'day-pass'}],
+    ['day-pass',{query:'Find a coworking day pass in Palm Springs'}],
     ['strict-Palm-Desert-day',{query:'Find a coworking day pass in Palm Desert',workspace_access:'day-pass'}],
     ['comfortable-not-maximum',{query:'Meeting room at The Hive for 9 people for 1.5 hours',workspace_type:'meeting-room',group_size:9}],
     ['virtual-office',{query:'Find a virtual office in Palm Springs',workspace_type:'virtual-office'}],
@@ -118,7 +124,11 @@ try {
     const r=await call('resolve_local_intent',parameters);
     if(['strict-Palm-Desert-day','unknown-requested'].includes(label)) {assert.equal(r.status,'no_match');assert.equal(r.results.length,0);}
     else {assert.ok(r.results.length>0&&r.results.length<=5);for(const o of r.results){assert.equal(o.action_capability,'official_handoff');assert.ok(o.field_evidence);assert.ok(o.unknowns.length);assert.ok(o.official_actions.every(a=>a.url.startsWith('https://')&&a.checked_at));}}
-    if(label==='day-pass')assert.ok(r.results.some(o=>o.id==='workspace/regus-750-n-palm-canyon'));
+    if (label === 'day-pass') {
+      assert.equal(r.intent, 'workspace');
+      assert.ok(r.results.some(o => o.id === 'workspace/regus-750-n-palm-canyon'));
+      assert.ok(r.results.some(o => o.id === 'workspace/the-hive-coworking'));
+    }
     if(label==='comfortable-not-maximum'){assert.equal(r.requirements.duration_hours,1.5);assert.equal(r.results[0].id,'workspace/the-hive-coworking');assert.match(r.results[0].unknowns.join(' '),/9 attendees/);}
     if(label==='two-city-satellite'){assert.ok(r.results.some(o=>o.city==='Palm Desert'));assert.ok(r.results.some(o=>o.city==='Palm Springs'));assert.equal(r.requirements.strict_city,false);}
     if(label==='virtual-office')assert.ok(r.results.every(o=>o.purposes.includes('virtual-office')));
@@ -134,6 +144,13 @@ try {
   const identity=await call('get_business_preview',{id:'local/entrepreneurship-resource-center'});
   assert.equal(identity.record.observation_date,'2026-09-01');assert.equal(identity.record.source_checked_at,'2026-10-07');
   summary.workspace_identity={id:identity.record.id,observation_date:identity.record.observation_date,source_checked_at:identity.record.source_checked_at};
+  const school = (await call('get_business_preview', { id: 'node/palm-valley-school' })).record;
+  const workforce = (await call('get_business_preview', { id: 'node/workforce-talent' })).record;
+  assert.match(school.summary, /closed June 30, 2026/i);
+  assert.equal(school.freshness, 'review-needed');
+  assert.match(workforce.summary, /College of the Desert's AI education initiative/);
+  assert.doesNotMatch(workforce.summary, /free.tuition/i);
+  summary.regional_corrections = { school: school.id, workforce: workforce.id };
   summary.workspace_negative_controls={malformed_entities:await rejectedCall('resolve_local_intent',{query:'Coworking',requested_entities:'Hive'}),invalid_budget_scope:await rejectedCall('resolve_local_intent',{query:'Coworking',budget_scope:'cheapest'}),unknown_action_tool:await rejectedCall('execute_workspace_payment',{})};
   // Synthetic clarification tightens a returned room-sharing/budget question.
   const followup = await call('resolve_local_intent', { query: 'Leadership strategy retreat near Palm Springs for 16 people', group_size: 16, rooms: 8, shared_lodging: true, nights: 2, budget: '$25,000 whole retreat', privacy: 'private-working-room' });

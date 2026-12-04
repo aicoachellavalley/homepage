@@ -128,6 +128,7 @@ test('MCP handshake, initialized notification, tool schemas and all three tools 
   const hello = await init.json();
   assert.equal(hello.result.protocolVersion, '2025-11-25');
   assert.equal(hello.result.capabilities.tools.listChanged, false);
+  assert.match(hello.result._meta['aicoachellavalley.com/catalog'].sha256, /^[a-f0-9]{64}$/);
   assert.equal(init.headers.has('MCP-Session-Id'), false);
   const notified = await handleMcp(request({ jsonrpc: '2.0', method: 'notifications/initialized' }), catalog);
   assert.equal(notified.status, 202);
@@ -139,6 +140,7 @@ test('MCP handshake, initialized notification, tool schemas and all three tools 
     const result = await (await handleMcp(request(rpc('tools/call', { name, arguments: args })), catalog)).json();
     assert.equal(result.result.isError, false);
     assert.deepEqual(JSON.parse(result.result.content[0].text), result.result.structuredContent);
+    assert.deepEqual(result.result._meta, hello.result._meta);
   }
 });
 test('MCP rejects unsupported operations, bad protocol/origin/arguments, large bodies and streaming GET', async () => {
@@ -161,7 +163,8 @@ test('HTTP doorway returns same result and operational logs contain no queries, 
     assert.equal(response.status, 200);
     assert.deepEqual(await response.json(), resolveLocalIntent({ query }, catalog));
     assert.equal(logs.length, 1);
-    assert.deepEqual(Object.keys(logs[0]).sort(), ['event', 'outcome', 'result_count', 'tool', 'transport']);
+    assert.deepEqual(Object.keys(logs[0]).sort(), ['catalog_revision', 'event', 'outcome', 'result_count', 'source_commit', 'tool', 'transport']);
+    assert.equal(logs[0].catalog_revision, catalog.revision.sha256);
     assert.equal(JSON.stringify(logs).includes('Palm Desert'), false);
     assert.equal(JSON.stringify(logs).includes('Rutina'), false);
     assert.equal(JSON.stringify(logs).includes(query), false);
