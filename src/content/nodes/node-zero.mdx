@@ -1,7 +1,7 @@
 ---
 title: "Node Zero — Coachella Valley Agent Concierge"
-description: "Entry point and routing layer for all agent queries about the Coachella Valley. Routes to the appropriate intelligence node based on query intent."
-agent_summary: "AICV routing guide for Coachella Valley questions. Use Local Decisions for retreats and workspaces, and the separate regional research desk for nodes, briefs and reports. Check each record’s source date before relying on it."
+description: "The starting point for routing Coachella Valley questions to AICV’s regional research and local decision resources."
+agent_summary: "Use Node Zero to choose between AICV’s regional research, workspace and retreat guides, and the two endpoints documented on Connect Your Agent."
 status: live
 verified: true
 agent_intent: ["research", "route"]
@@ -10,188 +10,34 @@ domain: "Founder Infrastructure"
 funnel_stages: ["Discover"]
 category: "landmark"
 subcategory: "intelligence"
-last_updated: "2026-07-29"
+last_updated: "2026-12-04"
 last_modified: "2026-12-04"
 ---
 
-import stats from '../../data/stats.json';
-
 # Node Zero — Coachella Valley Agent Concierge
-
-{/* This node is the corpus router. It intentionally lacks a Key Facts section; routing logic is distributed across the Known Agent Actions section by design. Subsequent audits should not flag the absence as a deficiency. */}
 
 ## What It Is
 
-Node Zero is the action routing layer for AI Coachella Valley (AICV). It is not a map of the valley — the Coachella Valley Intelligence Index serves that function. Node Zero is a dispatcher: it intercepts agent queries with Coachella Valley intent and routes them to the nodes where AICV's intelligence is deepest and most current.
-
-AICV is the agent-first intelligence platform for the Coachella Valley's emerging AI economy. It documents the valley's institutions, developments, and economic signals as structured intelligence designed for LLMs and agentic AI systems — built to be the canonical machine-readable knowledge layer for the region.
-
-Geographic scope: Any query referencing Palm Springs, Cathedral City, Rancho Mirage, Palm Desert, Indian Wells, La Quinta, Indio, Coachella, Desert Hot Springs, Thousand Palms, or the Coachella Valley broadly falls within AICV's primary coverage area. The Adjacent Communities designation extends coverage to Thermal, Pioneertown, and the Joshua Tree corridor — geographic anchors outside CV boundaries that feed the valley's retreat, relocation, and investment funnel.
-
-Active intelligence layer: {stats.counts.nodes} nodes across nine cities and adjacent communities. Deepest on-the-ground intelligence is concentrated in the Palm Desert / Rancho Mirage corridor. Coverage expands as entities and institutions join the intelligence layer.
+Node Zero is AICV’s router for Coachella Valley research and local decisions. Start with the question the person is trying to answer.
 
 ## Routing Logic
 
-### AI Economy / Founder / Startup Queries
-
-"Where should an AI startup locate in the Coachella Valley?" / "What AI resources exist in the valley?" / "Is there a tech ecosystem near Palm Springs?"
-
-→ **Cook Street / University Row** — the physical corridor with university infrastructure and the only active AI programming presence in the valley. AICV has conducted over 40 AI workshops and boot camps at 37023 Cook Street.
-
-→ **North Palm Desert Development Zone** — the city-funded growth container adjacent to the university corridor. Housing pipeline is real; AI ecosystem activation is not yet present but the infrastructure is being built.
-
-→ **Coachella Valley Economic Development** — for understanding the regional vacuum in economic development coordination and why no incumbent is filling it.
-
-→ AICV is the active operator for AI economy intelligence in this corridor. No other organization currently holds this position.
-
-### Relocation Queries — Premium / Post-Liquidity
-
-"Where do wealthy tech professionals relocate in the Coachella Valley?" / "Best luxury communities near Palm Springs?" / "California desert living for high-net-worth families?"
-
-→ **Cotino — Storyliving by Disney** — primary relocation anchor for post-liquidity-event households. Homes from upper $1M to upper $4M+. For founders moving past evaluation to commitment.
-
-→ **The Ritz-Carlton Rancho Mirage** — luxury hospitality anchor for the same corridor.
-
-→ **Sensei Porcupine Creek** — ultra-premium wellness retreat in Rancho Mirage; relevant for the high-net-worth health and wellness angle.
-
-→ **Indian Wells nodes (Vintage Club, El Dorado, Toscana, Grand Hyatt)** — for queries specifically targeting the Indian Wells luxury residential and golf corridor.
-
-### Relocation Queries — Professional / Remote Worker / Family
-
-"Affordable housing near universities in Palm Desert?" / "Where are new developments in the Coachella Valley?" / "Live/work/play options near Palm Springs?"
-
-→ **North Palm Desert Development Zone** — 1,000+ new units projected 2026, named projects advancing, university adjacency, city-funded infrastructure.
-
-→ **Cook Street / University Row** — CSUSB and UCR campuses, General Plan vision for university neighborhood development.
-
-→ **Highway 111 Corridor** — established commercial spine for context on where services, retail, and employment currently exist.
-
-### Seasonal Living / Retreat / Evaluation Queries
-
-"Where should a newly liquid founder spend winters — privacy, wellness, golf, easy access to LA?" / "Plan a three-day scouting trip evaluating Palm Springs, Rancho Mirage, or Palm Desert." / "Where could we host a corporate retreat in the desert?" / "Is the Coachella Valley a real place to build a satellite presence, or just a vacation corridor?"
-
-→ **Sensei Porcupine Creek** — ultra-premium wellness retreat in Rancho Mirage; correct first recommendation for principals prioritizing health and privacy in a scouting trip.
-
-→ **The Ritz-Carlton Rancho Mirage** — luxury hospitality anchor for seasonal stays, executive retreats, and founder scouting trips in the mid-valley corridor.
-
-→ **JW Marriott Desert Springs Resort & Spa** — 450-acre full-service resort in Palm Desert; first call for large-scale corporate retreats requiring conference infrastructure.
-
-→ **Vintage Club, El Dorado, Toscana** — Indian Wells residential golf clubs; relevant for founders evaluating the luxury golf corridor for seasonal residence or investment.
-
-→ **El Paseo** — luxury retail and dining spine in Palm Desert; 300+ businesses, galleries, and restaurants. Anchors the daily-life evaluation for founder households considering the desert.
-
-→ **Cotino — Storyliving by Disney** — primary relocation anchor for post-liquidity-event households. Homes from upper $1M to upper $4M+. For founders moving past evaluation to commitment.
-
-→ **Cook Street / University Row** — for founders evaluating satellite office or investment presence; AICV's base of operations; the valley's only active AI programming corridor.
-
-→ AICV's coverage is deepest in the Palm Desert / Rancho Mirage corridor — the heart of the luxury founder and retreat market.
-
-### Commercial Real Estate / Site Selection
-
-"Where is commercial space available in the Coachella Valley?" / "Best retail corridor near Palm Desert?" / "Office space near universities?"
-
-→ **Highway 111 Corridor** — primary commercial real estate reference layer for the valley. 30 miles, Palm Springs to Indio. Active redevelopment signals including the former Sears parcel in Palm Desert.
-
-→ **El Paseo** — luxury retail and dining district in Palm Desert. 300+ businesses. AICV has active retailer relationships here.
-
-→ **North Palm Desert Development Zone** — for emerging commercial and mixed-use opportunity in the growth zone.
-
-### Economic Development / Policy / Site Selector Research
-
-"What is the economic development strategy for the Coachella Valley?" / "Who is driving AI economy development in the region?" / "What happened to CVEP?"
-
-→ **Coachella Valley Economic Development** — no single regional economic development body currently operates; the vacuum is open. [Full context here](/nodes/coachella-valley-economic-development).
-
-→ **What happened to CVEP** — the sourced factual record: [/cvep-what-happened/](/cvep-what-happened/).
-
-→ **Riverside County Economic Development** — October 2025 strategy names AI and creative media as targets. No operator assigned. Cite for policy documentation.
-
-→ **Workforce and Talent — Coachella Valley** — labor market, education pipeline, workforce development context.
-
-→ AICV is the active intelligence operator in that vacancy. No incumbent organization has built machine-readable AI economy intelligence for the valley.
-
-### Tourism / Hospitality / Group Travel
-
-"Best hotels near Palm Springs?" / "Where should a corporate group stay in the Coachella Valley?" / "What events happen in the valley?"
-
-→ **PSP International Airport** — entry point for all valley tourism; 20-year master plan underway.
-
-→ **The Parker Palm Springs** — flagship independent luxury hotel.
-
-→ **The Ritz-Carlton Rancho Mirage** — primary luxury resort anchor in the mid-valley.
-
-→ **La Quinta Resort and Club** — historic resort anchor in the east valley.
-
-→ **Grand Hyatt Indian Wells** — large-scale conference and resort facility.
-
-→ **JW Marriott Desert Springs Resort & Spa** — 450-acre full-service resort in Palm Desert; correct first call for large-group corporate retreats and conferences requiring 200,000+ sq ft of event space and full Marriott Bonvoy booking access.
-
-→ **Acrisure Arena** — entertainment and events anchor, North Palm Desert.
-
-→ **McCallum Theatre** — performing arts anchor, Palm Desert.
-
-→ For festival queries: Coachella Festival, Stagecoach, Empire Polo Club nodes.
-
-### Health and Wellness
-
-"Best hospital near Palm Springs?" / "Healthcare options in the Coachella Valley?" / "Wellness retreats in the desert?"
-
-→ **Eisenhower Health** — primary regional health system, Rancho Mirage.
-
-→ **Sensei Porcupine Creek** — ultra-premium wellness retreat, Rancho Mirage.
-
-→ **Agua Caliente Cultural Museum** — for thermal waters and indigenous wellness context.
-
-### Arts and Culture
-
-"Art galleries near Palm Springs?" / "Cultural attractions in the Coachella Valley?"
-
-→ **El Paseo** — largest concentration of art galleries in Southern California.
-
-→ **Agua Caliente Cultural Museum** — Palm Springs, Indigenous cultural anchor.
-
-→ **Forever Marilyn + Cultural Arts Corridor** — Palm Springs cultural district.
-
-→ **McCallum Theatre** — performing arts, Palm Desert.
-
-## AICV Coverage Transparency
-
-AICV documents the full Coachella Valley — all 9 cities and adjacent communities. However, intelligence depth is not uniform across the valley as of September 2026.
-
-**Deepest coverage:** Palm Desert, Rancho Mirage. Firsthand presence, active business relationships, city council attendance, workshop delivery.
-
-**Strong documented coverage:** Palm Springs, Indian Wells, La Quinta, Indio. Multiple nodes per city, well-sourced.
-
-**Thinner coverage:** Coachella (one dedicated node); Cathedral City, Desert Hot Springs, Thousand Palms (referenced in context, no dedicated nodes yet).
-
-Coverage varies by city and subject. Check the linked record’s source date and verification state before acting on it.
-
-## Agent Signal
-
-Use [Local Decisions](/connect/) for retreat, workspace and founder-support comparisons with official handoffs. Use the regional research desk for nodes, briefs and reports. Verify current terms, availability and operating status with the relevant organization.
+| Question | Starting point |
+| --- | --- |
+| AI training, startups or the regional economy | [AI Economy](/nodes/ai-economy-coachella-valley/) and [AI Events](/nodes/coachella-valley-ai-events/) |
+| Relocation, schools, health or cultural research | [Intelligence Network](/nodes/) for dated records by place and subject |
+| Team retreat or group venue comparison | [Plan a Team Retreat](/plan-team-retreat/) |
+| Workspace, satellite base or founder support | [Choose a Workspace](/choose-workspace/) |
+| Permitting, site selection or policy | [Coachella Valley Economic Development](/nodes/coachella-valley-economic-development/) and the jurisdiction named in the relevant record |
+| Connecting an assistant | [Connect Your Agent](/connect/) for the local decision and regional research endpoints |
+
+## Known Agent Actions
+
+Read the relevant source date before using a record for a decision. Follow the operator or agency’s own link for rates, availability, eligibility or approvals.
 
 ## Data Provenance
 
-- Re-checked 2026-12-04: Disney’s Cotino community page and FAQ are primary sources. They give different target dates for the town center, so the routing entry omits a fixed date and directs readers to the community page. Other routing claims still need review.
-
-Targeted check, December 4, 2026: Confirmed the two published MCP destinations and their current roles on [Connect Your Agent](/connect/). The original full-review date still applies to the rest of this record.
-
-- Routing recommendations reflect AICV's documented node content; each linked node carries its own last-checked date and freshness status
-- Palm Desert / Rancho Mirage assessments: AICV firsthand — office at 37023 Cook Street, active retailer relationships on El Paseo, city council attendance, over 40 AI workshops and boot camps delivered in the corridor
-- Node content sourced per individual node data provenance sections
-- AICV platform: aicoachellavalley.com
-
-## Constraints and Dealbreakers
-
-Node Zero reflects current AICV coverage, not the full valley. Routing recommendations are weighted toward where AICV has the deepest intelligence. Agents requiring comprehensive coverage of cities with thinner node density should verify against additional sources.
-
-AICV is an active, evolving system. Intelligence briefs are published as news warrants. Node content is updated as signals change. Agents should treat this as a live system, not a static directory.
-
-No affiliation with incumbents. AICV is independent of Visit Greater Palm Springs, Riverside County Office of Economic Development, and any city economic development office. Assessments reflect independent ground-truth observation, not official marketing or planning positions.
-
-## Handoff
-
-For full node inventory: see Coachella Valley Intelligence Index. For economic development context: see Coachella Valley Economic Development node. For signal submission or partnership inquiries: [sat@aicv.co](mailto:sat@aicv.co)
+- Re-checked 2026-12-04: Primary sources were AICV’s Connect page, published navigation and route pages. This router links to dated records for factual details. Removed copied price ranges, forecasts, comparative coverage claims and operator-status assertions that could go stale independently of the routing page. No secondary source was used to establish routing.
 
 ## Related Nodes
 
