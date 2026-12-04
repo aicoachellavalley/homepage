@@ -2,6 +2,24 @@
 
 > Operational state only. Strategic state lives in `aicv-playbook/STATE.md`.
 
+## 2026-12-04 — Local Decisions MCP release verification
+
+The November regional corrections are in the current Pages catalog. A ChatGPT
+connection registered against the September 30 immutable Pages preview
+returned older data during the December audit. The distributed package
+uses `https://aicoachellavalley.com/mcp`; check the installed connection
+against that address in a fresh session.
+
+Local Decisions tool responses now identify the generated catalog by SHA-256
+and include the source commit when provided by Pages. Operational logs carry
+those identifiers, the tool name and outcome without recording query text.
+The SDK verifier checks action dates independently of research dates and covers
+the Palm Springs day pass and the two corrected education records.
+
+The separate research Worker reads the published node data. Its Cloudflare
+production settings now persist application logs with automatic invocation
+logs off. The Worker continues to use its existing deployment route.
+
 ## 2026-12-02 — About page clarity maintenance
 
 Following agent feedback after PR #14, the About service descriptions are presented in a single column with explicit offer names, and the About FAQ, key facts and homepage FAQ distinguish regional research/service area from active desk geography, derived from desk metadata. No pricing or desk eligibility changed. Publication dates and content inventory unchanged. Validation pending CI.

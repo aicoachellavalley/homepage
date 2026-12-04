@@ -15,6 +15,7 @@ const { StreamableHTTPClientTransport } = await import(pathToFileURL(resolve(sdk
 const client = new Client({ name: 'aicv-retreat-independent-evaluator', version: '1.0.0' });
 const transport = new StreamableHTTPClientTransport(new URL(args.endpoint));
 const summary = { endpoint: args.endpoint, checked_at: new Date().toISOString(), transport: 'official MCP SDK Streamable HTTP', synthetic: true, discovery: {}, cases: [], limitations: ['Synthetic read-only retrieval, not an independent assistant account installation, organic discovery, live availability, operator attestation or booking.'] };
+const dateOnly = /^\d{4}-\d{2}-\d{2}$/;
 const scenarios = [
   ['executive', { query: 'Executive strategy retreat for 16 people, two nights and private working room', group_size: 16, nights: 2 }],
   ['shared-budget', { query: 'Practical strategy retreat for 16 people sharing rooms, $25,000 total, two nights', group_size: 16, shared_lodging: true, nights: 2, budget: '$25,000 total' }],
@@ -76,10 +77,10 @@ try {
     else {
       assert.equal(r.intent, 'team-retreat'); assert.ok(r.results.length > 0 && r.results.length <= 5);
       r.results.forEach((v) => {
-        assert.ok(v.source_checked_at); assert.ok(v.field_evidence); assert.equal(v.fit_assessment_type, 'judgment');
+        assert.match(v.source_checked_at, dateOnly); assert.ok(v.field_evidence); assert.equal(v.fit_assessment_type, 'judgment');
         assert.ok(v.unknowns.some((u) => /availability.*quote|quote.*availability/.test(u)));
         assert.ok(v.official_actions.length > 0);
-        v.official_actions.forEach((a) => { assert.match(a.url, /^https:\/\//); assert.equal(a.checked_at, v.source_checked_at); });
+        v.official_actions.forEach((a) => { assert.match(a.url, /^https:\/\//); assert.match(a.checked_at, dateOnly); });
       });
     }
     if (label === 'strict-city') assert.ok(r.results.every((v) => v.city === 'Palm Desert'));

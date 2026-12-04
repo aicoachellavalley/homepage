@@ -4,6 +4,7 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { validateRetreatContract, validateRetreatDerivation } from './retreat-contract.mjs';
 const require = createRequire(import.meta.url);
@@ -110,6 +111,11 @@ const catalog = {
 validateRetreatDerivation(catalog, retreat);
 const ids = [...catalog.previews, ...nodes].map((r) => r.id);
 if (new Set(ids).size !== ids.length) throw new Error('Duplicate stable retrieval ID');
+const sourceCommit = process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA;
+catalog.revision = {
+  sha256: createHash('sha256').update(JSON.stringify(catalog)).digest('hex'),
+  ...(/^[a-f0-9]{40}$/.test(sourceCommit ?? '') ? { source_commit: sourceCommit } : {}),
+};
 writeFileSync(resolve(root, 'src/data/intent-catalog.json'), JSON.stringify(catalog) + '\n');
 // The downloadable catalog excludes research bodies; /mcp uses the same source.
 writeFileSync(resolve(root, 'public/business-previews.json'), JSON.stringify({

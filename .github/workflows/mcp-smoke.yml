@@ -1,0 +1,53 @@
+name: Deployed AICV MCP smoke test
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      endpoint:
+        description: AICV production or Cloudflare branch preview MCP URL
+        default: https://aicoachellavalley.com/mcp
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment_status.creator.login == 'cloudflare-workers-and-pages[bot]' &&
+       github.event.deployment_status.environment_url != '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install official MCP SDK outside the site
+        run: npm install --prefix "$RUNNER_TEMP/aicv-sdk" --no-audit --no-fund @modelcontextprotocol/sdk@1.31.0
+      - name: Verify the deployed MCP and source commit
+        env:
+          MCP_TARGET: ${{ inputs.endpoint || github.event.deployment_status.environment_url }}
+          MCP_COMMIT: ${{ github.event.deployment.sha || github.sha }}
+        run: |
+          endpoint="$(node --input-type=module <<'JS'
+          const url = new URL(process.env.MCP_TARGET);
+          const allowed = /^(?:aicoachellavalley\.com|(?:[a-z0-9-]+\.)?aicoachellavalley-homepage\.pages\.dev)$/;
+          if (url.protocol !== 'https:' || !allowed.test(url.hostname) || url.username ||
+              url.password || url.port || url.search || url.hash || !['/', '/mcp'].includes(url.pathname)) {
+            throw new Error('Expected an AICV production or Pages preview MCP URL');
+          }
+          url.pathname = '/mcp';
+          console.log(url.href);
+          JS
+          )"
+          node scripts/verify-regional-preview.mjs \
+            --endpoint "$endpoint" \
+            --commit "$MCP_COMMIT" \
+            --sdk-path "$RUNNER_TEMP/aicv-sdk/node_modules/@modelcontextprotocol/sdk"
