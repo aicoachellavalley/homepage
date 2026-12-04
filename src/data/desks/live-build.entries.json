@@ -2402,34 +2402,6 @@
    }
   },
   {
-   "id": "palm-valley-school-rancho-mirage",
-   "name": "Palm Valley School",
-   "city": "Rancho Mirage",
-   "address": "35525 Da Vall Dr, Rancho Mirage, CA 92270",
-   "category": "schools",
-   "anchor": false,
-   "label": "observed",
-   "label_text": "Observed by AICV",
-   "observed_date": "2026-06-12",
-   "official_contact": {
-    "url": "https://www.pvs.org/",
-    "phone": null
-   },
-   "source": {
-    "url": "https://aicoachellavalley.com/agent-preview/family-schooling/palm-valley-school",
-    "name": "AICV Agent Preview record"
-   },
-   "description": null,
-   "facts": [
-    "Grades or ages: toddler–grade 12 (Preschool ages 2–5, K–12)",
-    "Affiliation: secular/none — explicitly \"non-religious\""
-   ],
-   "site_check": {
-    "date": "2026-10-31",
-    "result": "answered"
-   }
-  },
-  {
    "id": "powerstone-property-management-indian-wells",
    "name": "Powerstone Property Management",
    "city": "Indian Wells",
