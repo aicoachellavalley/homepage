@@ -122,7 +122,7 @@ Please confirm availability, total cost, cancellation terms and the proposed roo
       </div>
     </section>
   </main>
-  <Footer variant="compact" />
+  <Footer variant="compact"><span> · Page updated <time datetime={pageDates['/plan-team-retreat/']}>{pageDates['/plan-team-retreat/']}</time>; each source shows the date it was checked</span></Footer>
   <script type="application/json" id="retreat-data" set:html={JSON.stringify(retreatData).replace(/</g, '\u003c')} />
   <script>
     import { accommodationRequirements } from '../lib/retreat-requirements.mjs';
