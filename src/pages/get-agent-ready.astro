@@ -15,7 +15,7 @@ const faq = [
   { q: 'Does Agent Preview verify business facts?', a: 'Agent Preview reads one public web page. It reports content clarity and observable access signals. A factual accuracy review needs an owner-confirmed reference and dated samples of what assistants actually say.' },
   { q: 'Can Agent Preview check private Cloudflare settings?', a: 'Those settings need an owner review. Search, Agent, and Training are separate choices. Training is not a visibility requirement.' },
   { q: 'Does a website correction guarantee what AI will say?', a: 'Each search engine and assistant decides what to read, cite, and recommend. Answers can vary with the system, date, and question.' },
-  { q: 'Can I buy assisted implementation now?', a: 'The scope and terms are awaiting approval. Send an inquiry to discuss what would be feasible.' },
+  { q: 'How do I start assisted implementation?', a: 'Send an inquiry. We agree on scope, access and authorization before accepting payment.' },
 ];
 const schemaGraph = {
   "@context": "https://schema.org",
@@ -108,12 +108,12 @@ const schemaGraph = {
   <div class="gar-v2-inner">
     <div class="gar-v2-eyebrow">ASSISTED IMPLEMENTATION</div>
     <h2 class="gar-v2-tiers-h">Get help fixing business information</h2>
-    <p>{assisted.price_main}. Scope and terms are awaiting approval.</p>
+    <p>{assisted.price_main} for one location and one website you control. We agree on the scope before accepting payment.</p>
     <ul class="assisted-scope">
-      <li>Review dated samples of how Google AI Mode and ChatGPT describe your business, where accessible.</li>
+      <li>Review up to five factual prompts per accessible assistant, including Google AI Mode and ChatGPT where available.</li>
       <li>Identify discrepancies and accessibility issues, then confirm the facts with you.</li>
-      <li>Agree on a bounded set of website corrections we can make with your authorization.</li>
-      <li>Provide a before-and-after assessment using the same checks.</li>
+      <li>Make up to three agreed website corrections within two hours of website work, where feasible and authorized.</li>
+      <li>Repeat the same checks once and share a before-and-after assessment.</li>
     </ul>
     <p><a href={assistedContact.pathname + assistedContact.hash}>Discuss your business →</a></p>
     <p><a href="/terms/#agent-ready">Support and terms for previous Agent Ready purchases</a></p>

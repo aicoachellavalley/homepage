@@ -37,6 +37,7 @@ const schema = {
   <main class="dx-wrap">
     <h1>Business desk archive</h1>
     <p class="dx-lede">{description}</p>
+    {overlay.archive_snapshot_date && <p class="dx-count">Archived on <time datetime={overlay.archive_snapshot_date}>{formatDate(overlay.archive_snapshot_date)}</time>.</p>}
     <p class="dx-count">{total} historical records. At the time of observation: enrolled {count('submitted')}, verified by the business {count('verified')}. </p>
     <p class="dx-count">
       {lastFact && <>Most recent recorded facts: <time datetime={lastFact}>{formatDate(lastFact)}</time>. </>}

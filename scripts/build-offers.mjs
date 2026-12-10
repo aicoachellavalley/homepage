@@ -6,8 +6,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const { tiers, business_hub: businessHub, lines, updated } = JSON.parse(readFileSync(new URL('../src/data/pricing.json', import.meta.url), 'utf8'));
 const offers = [...tiers, ...businessHub].map(t => ({
   id: t.id, line: t.line, kind: t.kind, name: t.name, description: t.llms,
-  price: t.kind === 'proposed' ? null : t.onetime ? { amount: t.onetime, currency: 'USD', cadence: 'one-time' } : (t.kind === 'free' || t.kind === 'free-self-serve' ? { amount: 0, currency: 'USD' } : null),
-  ...(t.kind === 'proposed' ? { status: t.status, proposed_price: { amount: t.onetime, currency: 'USD', cadence: 'one-time' }, contact_url: t.contact, self_serve: false } : {}),
+  price: t.kind === 'inquiry-only' ? null : t.onetime ? { amount: t.onetime, currency: 'USD', cadence: 'one-time' } : (t.kind === 'free' || t.kind === 'free-self-serve' ? { amount: 0, currency: 'USD' } : null),
+  ...(t.kind === 'inquiry-only' ? { status: t.status, reference_price: { amount: t.onetime, currency: 'USD', cadence: 'one-time' }, contact_url: t.contact, self_serve: false } : {}),
   ...(t.id === 'consulting' ? { contact_url: t.url, contact_email: t.email, self_serve: false } : {}),
   ...(t.id === 'agent-preview' ? { tool_url: t.url } : {}),
   ...(t.id === 'business-hub-guide' ? { guide_url: t.url, provider_note: 'Claiming happens in OpenAI\'s Business Hub, not on AICV. AICV is not affiliated with OpenAI.' } : {}),
@@ -19,5 +19,5 @@ writeFileSync(new URL('../public/offers.json', import.meta.url), JSON.stringify(
   provider: 'SunshineFM LLC',
   service_lines,
   offers,
-  note: 'Assisted implementation is a proposal and cannot be purchased. Business Hub setup is separate and requires an eligibility check before payment.',
+  note: 'Assisted implementation begins with an inquiry. AICV agrees the scope before accepting payment. Business Hub setup is separate and requires an eligibility check before payment.',
 }, null, 2) + '\n');

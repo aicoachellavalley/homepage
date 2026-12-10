@@ -50,20 +50,20 @@
     {
       "id": "agent-ready",
       "line": "get-agent-ready",
-      "kind": "proposed",
+      "kind": "inquiry-only",
       "name": "Assisted implementation",
       "blurb": "Human review, owner-confirmed facts, and agreed website corrections where feasible and authorized.",
-      "price_main": "$500 proposed one-time",
-      "price_sub": "scope approval pending",
+      "price_main": "$500 one-time pilot",
+      "price_sub": "scope agreed before payment",
       "setup": 0,
       "annual": 0,
       "onetime": 500,
-      "llms": "Proposed $500 one-time service, pending scope and terms approval. Includes human-reviewed AI answer samples, discrepancies, access checks, owner-confirmed facts, agreed bounded corrections, and a before-and-after assessment. Inquiries only.",
+      "llms": "$500 one-time pilot for one location and one owner-controlled website. Includes up to five factual prompts in each accessible assistant, up to three agreed website corrections within two hours, and one matched follow-up sample. Scope and authorization are agreed before payment. Inquiries only.",
       "price_amount": "$500",
       "price_cadence": "one-time",
       "url": null,
       "contact": "https://aicoachellavalley.com/contact/#agent-ready",
-      "status": "proposed"
+      "status": "inquiry"
     },
     {
       "id": "consulting",

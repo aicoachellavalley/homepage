@@ -20,15 +20,18 @@ test('free diagnostic remains available before the proposal and states its limit
 test('revised assisted implementation is scoped and has no payment destination or Offer schema', () => {
   assert.deepEqual(tiers.map(tier => tier.id), ['agent-preview', 'agent-ready', 'consulting']);
   const assisted = tiers[1];
-  assert.equal(assisted.kind, 'proposed');
+  assert.equal(assisted.kind, 'inquiry-only');
+  assert.equal(assisted.status, 'inquiry');
   assert.equal(assisted.onetime, 500);
   assert.equal(assisted.url, null);
   assert.equal(assisted.contact, 'https://aicoachellavalley.com/contact/#agent-ready');
   assert.match(page, /const assistedContact = new URL\(assisted.contact\)/);
   assert.match(page, /href=\{assistedContact.pathname \+ assistedContact.hash\}/);
-  assert.match(page, /Scope and terms are awaiting approval/);
+  assert.match(page, /one location and one website you control/);
+  assert.match(page, /agree on the scope before accepting payment/);
   assert.match(page, /Google AI Mode and ChatGPT/);
-  assert.match(page, /bounded set of website corrections/);
+  assert.match(page, /up to five factual prompts per accessible assistant/);
+  assert.match(page, /up to three agreed website corrections within two hours/);
   assert.match(page, /before-and-after assessment/);
   assert.equal([...page.matchAll(/"@type": "Offer"/g)].length, 1);
   assert.match(page, /"@type": "Offer", price: preview.onetime/);
