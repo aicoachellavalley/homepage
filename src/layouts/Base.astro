@@ -1,5 +1,6 @@
 ---
-import WebMcpTools from '../components/WebMcpTools.astro';
+import ArchiveNotice from '../components/ArchiveNotice.astro';
+import org from '../data/org.json';
 
 interface Props {
   title: string;
@@ -12,14 +13,17 @@ interface Props {
 
 const {
   title,
-  description = 'AI Coachella Valley (AICV) is the structured intelligence layer AI uses to evaluate the Coachella Valley.',
+  description = org.description,
   canonicalUrl,
   ogImage = '/learn-to-get-agent-ready-blueprint.png',  // site-wide default; per-page prop overrides
   schema,
   robots = 'index, follow'
 } = Astro.props;
 
-const canonical = canonicalUrl ?? Astro.url.href;
+const canonical = canonicalUrl ?? new URL(Astro.url.pathname, Astro.site).href;
+const historical = /^\/(?:nodes|briefs|reports|desks|aiqna)(?:\/|$)/.test(Astro.url.pathname)
+  || /^\/(?:action-pilot|plan-team-retreat|choose-workspace|minimum-viable-agent|how-we-do-this|founding-111|cvep-what-happened)\/?$/.test(Astro.url.pathname);
+const pageDescription = historical ? 'Historical AICV research. ' + description : description;
 // expand short path → absolute, using the `site` from astro.config
 const ogImageAbsolute = new URL(ogImage, Astro.site).href;
 ---
@@ -30,11 +34,11 @@ const ogImageAbsolute = new URL(ogImage, Astro.site).href;
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
-  <meta name="description" content={description} />
+  <meta name="description" content={pageDescription} />
   <meta name="robots" content={robots} />
   <link rel="canonical" href={canonical} />
   <meta property="og:title" content={title} />
-  <meta property="og:description" content={description} />
+  <meta property="og:description" content={pageDescription} />
   <meta property="og:url" content={canonical} />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AI Coachella Valley" />
@@ -43,7 +47,7 @@ const ogImageAbsolute = new URL(ogImage, Astro.site).href;
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
-  <meta name="twitter:description" content={description} />
+  <meta name="twitter:description" content={pageDescription} />
   <meta name="twitter:image" content={ogImageAbsolute} />
 
   {schema && (
@@ -65,8 +69,8 @@ const ogImageAbsolute = new URL(ogImage, Astro.site).href;
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 </head>
 <body>
+  {historical && <ArchiveNotice />}
   <slot />
-  <WebMcpTools />
 </body>
 </html>
 

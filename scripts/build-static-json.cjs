@@ -140,7 +140,6 @@ function buildNodes() {
 
     const slug = path.basename(filePath, '.mdx');
     if (fm.verified === undefined || fm.verified === null || fm.verified === '') NODES_MISSING_VERIFIED_FLAG.push(slug);
-    const fresh = nodeFreshness(fm.last_updated, fm.verified === true || fm.verified === 'true');
 
     nodes.push({
       slug,
@@ -151,8 +150,9 @@ function buildNodes() {
       category: fm.category || '',
       subcategory: fm.subcategory || '',
       status: fm.status || '',
-      verified: fresh.verified,
-      verified_until: fresh.verified_until,
+      verified: false,
+      verified_until: null,
+      last_source_check: fm.last_updated || null,
       agent_intent: Array.isArray(fm.agent_intent) ? fm.agent_intent : [],
       domain: fm.domain || '',
       funnel_stages: Array.isArray(fm.funnel_stages) ? fm.funnel_stages : [],
@@ -485,11 +485,13 @@ function generateLlmsFullTxt() {
     const modified = reportDateModified(slug, fm);
     const copyDate = reportCopyDate(slug);
     const editNote = copyDate ? `Copy edited: ${copyDate}; research dates are unchanged.\n` : '';
-    return `## report: ${slug}\n\n${editNote}Last modified: ${modified}\n\n${toFlatText(content)}`;
+    return `## report: ${slug}\n\nOriginally published: ${fm.date || 'date unavailable'}\n${editNote}Last modified: ${modified}\n\n${toFlatText(content)}`;
   });
 
   const header = [
-    `# AI Coachella Valley — Full Content Dump`,
+    `# AI Coachella Valley — Historical Research Archive`,
+    `# Historical records. Dates describe original publication, amendment, or source checks; confirm current facts with the original source.`,
+    `# Current commercial services: https://aicoachellavalley.com/llms.txt`,
     `# Generated: ${timestamp}`,
     `# Nodes: ${nodeSections.length} | Briefs: ${briefSections.length} | Reports: ${reportSections.length}`,
     `# https://aicoachellavalley.com`,
@@ -676,10 +678,10 @@ async function main() {
   const aiqna     = buildAiqna();
 
   // Serialize
-  const nodesJson     = JSON.stringify(nodes,     null, 2);
-  const briefsJson    = JSON.stringify(briefs,    null, 2);
-  const reportsJson   = JSON.stringify(reports,   null, 2);
-  const aiqnaJson     = JSON.stringify(aiqna,     null, 2);
+  const nodesJson     = JSON.stringify(nodes.map(record => ({ ...record, archive_status: 'historical' })), null, 2);
+  const briefsJson    = JSON.stringify(briefs.map(record => ({ ...record, archive_status: 'historical' })), null, 2);
+  const reportsJson   = JSON.stringify(reports.map(record => ({ ...record, archive_status: 'historical' })), null, 2);
+  const aiqnaJson     = JSON.stringify(aiqna.map(record => ({ ...record, archive_status: 'historical' })), null, 2);
 
   // Size guard
   const nodesSize  = Buffer.byteLength(nodesJson,  'utf8');

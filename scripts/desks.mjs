@@ -90,11 +90,17 @@ export function applyOverlay(slug, entries, overlay = {}) {
   });
 }
 
-// Preview builds talk to the preview service; production uses its own origin.
+// Use the current Pages preview for links between archived records.
 export const previewBranch = () => { const b = process.env.CF_PAGES_BRANCH; return Boolean(b && b !== 'main'); };
 const PROD_ORIGIN = 'https://aicoachellavalley.com';
 const PREVIEW_ORIGIN = 'https://three-desks-2026-10.aicoachellavalley-homepage.pages.dev';
-export const siteOrigin = () => previewBranch() ? (process.env.PREVIEW_SITE_ORIGIN || PREVIEW_ORIGIN) : PROD_ORIGIN;
+export function siteOrigin() {
+  if (!previewBranch()) return PROD_ORIGIN;
+  const deployment = process.env.CF_PAGES_URL;
+  const currentPreview = /^https:\/\/[a-z0-9-]+\.aicoachellavalley-homepage\.pages\.dev\/?$/i.test(deployment || '')
+    ? deployment.replace(/\/$/, '') : null;
+  return process.env.PREVIEW_SITE_ORIGIN || currentPreview || PREVIEW_ORIGIN;
+}
 /* Agent Preview pages are served only by production and carry a live buy button, so a
  * preview names them as a source but never links out to them. */
 export const sourceHref = url => {

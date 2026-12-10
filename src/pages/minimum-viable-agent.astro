@@ -2,7 +2,6 @@
 import Footer from '../components/Footer.astro';
 import Base from '../layouts/Base.astro';
 import pageDates from '../data/page-dates.json';
-import pricing from '../data/pricing.json';
 
 const pageTitle = 'Minimum Viable Agent (MVA) — AICV';
 const pageDescription = 'A Minimum Viable Agent (MVA) is a public, agent-readable representation of a Coachella Valley business, venue, institution or place. It brings together dated facts, local context and official action links so people and their assistants can evaluate fit and take the next step.';
@@ -120,32 +119,12 @@ const schemaGraph = {
   <div class="mva-inner">
     <div class="mva-eyebrow">WHY "MINIMUM VIABLE"</div>
     <h2 class="mva-h2">The foundation, not the ceiling.</h2>
-    <p class="mva-body">AICV's public business previews are the starting records for this canvas: dated, unclaimed observations with their limits stated. Agent Ready activates the business's MVA with facts it supplies and a private review. Paying alone does not verify ownership. An optional, automatic DNS check does. A profile can point to an existing booking or ordering page today; it does not manage live availability, confirm appointments or take payment. Additional transaction capabilities will be offered only after they are tested and separately agreed.</p>
+    <p class="mva-body">AICV used dated, unclaimed observations as starting records for this profile design. In the former Agent Ready service, businesses supplied facts for a public profile and could confirm domain control by DNS. Profiles linked to existing booking or ordering pages. Records and examples are preserved here as historical research.</p>
   </div>
 </section>
 
 <!-- ─── HOW AICV DELIVERS MVAs TODAY ─── -->
-<section class="mva-tiers">
-  <div class="mva-inner">
-    <div class="mva-eyebrow">HOW AICV DELIVERS MVAs TODAY</div>
-    <h2 class="mva-h2">One business record, from observed to verified.</h2>
-    <div class="mva-tier-grid">
-      <div class="mva-tier-card">
-        <div class="mva-tier-name">Agent Visibility card</div>
-        <p class="mva-tier-desc">Free for businesses with a place on a desk: public facts observed by AICV and dated, with the official website checked on a schedule. It does not create an MVA, and existing Agent Preview pages outside the desks stay online as dated snapshots.</p>
-      </div>
-      <div class="mva-tier-card">
-        <div class="mva-tier-name">Agent Ready</div>
-        <p class="mva-tier-desc">You review, correct and approve your record. An automatic DNS check that confirms control of the domain labels it Verified by the business, and the desk answers from it. A private agent-readiness review is included where AICV has measured the website.</p>
-      </div>
-      <div class="mva-tier-card">
-        <div class="mva-tier-name">{pricing.tiers[2].name}</div>
-        <p class="mva-tier-desc">{pricing.tiers[2].blurb} Scoped in a conversation, with no public price.</p>
-      </div>
-    </div>
-    <a href="/get-agent-ready/" class="mva-cta">See current pricing and join the network →</a>
-  </div>
-</section>
+<section class="mva-section"><h2>Historical implementation</h2><p>AICV used this profile design in its former regional network. The original methodology stays here for reference.</p><p><a href="/get-agent-ready/#diagnostic">Try the current free website diagnostic</a>.</p></section>
 
 <!-- ─── FOR AGENTS ─── -->
 <section class="mva-for-agents">

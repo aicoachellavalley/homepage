@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Footer from '../components/Footer.astro';
+import CommercialNav from '../components/CommercialNav.astro';
+import pricing from '../data/pricing.json';
 import org from '../data/org.json';
 import pageDates from '../data/page-dates.json';
 
 const canonicalUrl = `${org.url}contact/`;
 const title = 'Contact AICV — AI Coachella Valley';
-const description = 'Contact Sat Singh at AI Coachella Valley for business services, regional intelligence, questions or corrections.';
+const description = 'Contact Sat Singh at AI Coachella Valley for AI assistance, business information accuracy, or archive corrections.';
 const hq = org.headquarters;
 const schema = {
   '@context': 'https://schema.org',
@@ -39,10 +41,7 @@ const schema = {
 ---
 
 <Base title={title} description={description} canonicalUrl={canonicalUrl} schema={schema}>
-  <nav class="contact-nav" aria-label="Main navigation">
-    <a href="/" class="contact-logo">AICV <span>AI Coachella Valley</span></a>
-    <div><a href="/about/">About</a><a href="/get-agent-ready/">Get Agent Ready →</a></div>
-  </nav>
+  <CommercialNav />
   <header class="contact-header">
     <div class="contact-inner">
       <p class="contact-eyebrow">AI Coachella Valley</p>
@@ -56,6 +55,16 @@ const schema = {
       <p><strong>{org.founder.name}</strong>, {org.founder.jobTitle}</p>
       <p><a class="contact-email" href={`mailto:${org.email}`}>{org.email}</a></p>
       <p>For business services, include your business name and website. For ChatGPT Business Hub setup, also tell us whether you found your listing in Business Hub; we confirm eligibility before you pay. For a correction, include the page link and the source we should check.</p>
+    </section>
+    <section id="consulting">
+      <h2>Consulting &amp; Custom Assistance</h2>
+      <p>{pricing.tiers[2].blurb}</p>
+      <p><a href={pricing.tiers[2].url}>Schedule a conversation</a></p>
+    </section>
+    <section id="agent-ready">
+      <h2>Ask about assisted implementation</h2>
+      <p>Send your website and the detail you want to check. We’ll confirm what’s feasible and agree the work with you before accepting payment.</p>
+      <p><a href="mailto:sat@aicv.co?subject=Get%20Agent%20Ready%20inquiry">Email about your business</a></p>
     </section>
     <section>
       <h2>Based in Palm Desert</h2>

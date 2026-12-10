@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { historicalRecord } from '../src/lib/mcp-handler.mjs';
 // Derive an assistant retrieval view from existing public records. No network,
 // source edits, paid ranking, invented business facts or freshness reset.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -99,7 +100,7 @@ validateWorkspaceContract(workspace,{existing:[...previews,...local,...nodes]});
 researched.push(...workspace.options.map(o=>({...o,record_type:'researched-workspace-option',summary:o.facts.map(f=>f.text).join(' ')})));
 const uniqueIds = new Set([...previews, ...local, ...nodes, ...researched].map((r) => r.id));
 const catalog = {
-  scope: 'Derived lookup of published business previews, attributed local observations, regional research and qualified retreat, workspace and founder-support decision evidence. Inclusion is independent of payment.',
+  scope: 'Historical lookup of published business previews, attributed observations, and dated regional research. Inclusion is independent of payment. Records do not establish current suitability, prices, or availability.',
   source_counts: { published_previews: previews.length, additional_local_observations: local.length,
     regional_nodes: nodes.length, researched_retreat_venues: retreat.options.length,
     retreat_supporting_services: retreat.services.length, qualified_workspace_options:workspace.options.length, total_lookup_records: uniqueIds.size },
@@ -121,7 +122,8 @@ writeFileSync(resolve(root, 'src/data/intent-catalog.json'), JSON.stringify(cata
 writeFileSync(resolve(root, 'public/business-previews.json'), JSON.stringify({
   scope: catalog.scope, source_counts: catalog.source_counts, source_dates_note: catalog.source_dates_note,
   local_observations_date_note: catalog.local_observations_date_note,
-  records: catalog.previews,
-  researched_entities: researched,
+  archive_status: 'historical',
+  records: catalog.previews.map(historicalRecord),
+  researched_entities: researched.map(historicalRecord),
 }) + '\n');
 console.log(`Intent catalog: ${previews.length} previews, ${local.length} additional local observations, ${nodes.length} regional nodes, ${retreat.options.length} qualified retreat venues, ${retreat.services.length} supporting services`);

@@ -9,6 +9,7 @@ const dataDir = resolve(root, 'src/data/desks');
 const outDir = resolve(root, 'public/desks');
 const meta = JSON.parse(readFileSync(resolve(dataDir, 'desks.json'), 'utf8'));
 const overlay = JSON.parse(readFileSync(resolve(dataDir, 'overlay.json'), 'utf8'));
+const snapshot = overlay.archive_snapshot_date ? { archive_snapshot_date: overlay.archive_snapshot_date } : {};
 mkdirSync(outDir, { recursive: true });
 
 const index = [];
@@ -18,8 +19,10 @@ for (const file of readdirSync(dataDir).filter(f => f.endsWith('.entries.json'))
   const problems = deskProblems(entries);
   if (problems.length) throw new Error(`Desk ${slug} failed:\n${problems.join('\n')}`);
   const desk = assembleDesk(meta, slug, entries);
-  writeFileSync(resolve(outDir, `${slug}.json`), JSON.stringify(desk));
+  desk.archive_status = 'historical';
+  desk.entries = desk.entries.map(record => ({ ...record, archive_status: 'historical' }));
+  writeFileSync(resolve(outDir, `${slug}.json`), JSON.stringify({ ...desk, ...snapshot }));
   index.push({ slug, title: desk.desk.title, url: desk.desk.url, data: `${siteOrigin()}/desks/${slug}.json`, counts: desk.counts });
 }
-writeFileSync(resolve(outDir, 'index.json'), JSON.stringify({ network_cap: meta.network_cap, coverage: meta.coverage, desks: index }));
+writeFileSync(resolve(outDir, 'index.json'), JSON.stringify({ archive_status: 'historical', ...snapshot, network_cap: meta.network_cap, coverage: meta.coverage, desks: index }));
 console.log(`Desks written: ${index.map(d => `${d.slug} (${d.counts.records})`).join(', ')}`);
