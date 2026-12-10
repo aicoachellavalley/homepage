@@ -1,5 +1,7 @@
 ---
 import '../styles/palette.css';
+import CommercialNav from '../components/CommercialNav.astro';
+import Footer from '../components/Footer.astro';
 /**
  * /terms/ — the addressable Terms of Use.
  *
@@ -30,8 +32,6 @@ const pageDescription =
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family:var(--font-sans); background:var(--sand); color:var(--pine-dark); line-height:1.65; -webkit-font-smoothing:antialiased; }
-    header { background:var(--gunmetal); padding:1.1rem 1.5rem; }
-    header a { display:inline-flex; align-items:center; gap:.7rem; text-decoration:none; }
     .mark { width:32px; height:32px; background:var(--accent); display:flex; align-items:center; justify-content:center; font-family:var(--font-sans); font-weight:800; font-size:10px; color:var(--pine); }
     .brand { font-family:var(--font-sans); font-weight:800; font-size:13px; color:#fff; }
     main { max-width:760px; margin:0 auto; padding:3rem 1.5rem 5rem; }
@@ -56,9 +56,7 @@ const pageDescription =
   <link rel="icon" href="/favicon.ico" sizes="any" />
 </head>
 <body>
-  <header>
-    <a href="/"><span class="mark">AICV</span><span class="brand">AI Coachella Valley</span></a>
-  </header>
+  <CommercialNav />
 
   <main>
     <h1>Terms of Use</h1>
@@ -68,8 +66,14 @@ const pageDescription =
       different terms — read the one that applies to you.
     </p>
 
+    <section id="commercial-transition">
+      <h2>Current services and previous purchases</h2>
+      <p>The regional desk records are now preserved in the <a href="/research-archive/">Research Archive</a>. New purchases of the former desk-record service are closed. The dated terms below remain available to customers who bought that service. Contact <a href="mailto:billing@aicv.co">billing@aicv.co</a> for purchase support.</p>
+      <p>Free Agent Preview remains available under the diagnostic terms below. Proposed assisted implementation is inquiry only. <a href="/chatgpt-business-hub/#aicv-setup">Business Hub setup</a> has its own eligibility, verification, and refund terms.</p>
+    </section>
+
     <section id="desks">
-      <h2>AICV desks — records, corrections and claims</h2>
+      <h2>AICV desks — historical terms for records, corrections and claims</h2>
       <div class="dated">Effective November 1, 2026</div>
       <p>AICV maintains up to 1,000 records across three desks. Each record is AICV's own observation of public information about a business, labeled Observed by AICV with the date it was recorded. The business has not confirmed an observed record, and it may have changed since. Being on a desk is free. It is never paid for and never depends on buying anything.</p>
       <h3>Correcting or claiming a record</h3>
@@ -87,7 +91,7 @@ const pageDescription =
     </section>
 
     <section id="agent-ready">
-      <h2>Agent Ready (paid tier) — $500 one-time</h2>
+      <h2>Legacy Agent Ready purchases — $500 one-time</h2>
       <div class="dated">Effective August 21, 2026</div>
 
       <p>
@@ -218,9 +222,8 @@ const pageDescription =
       <p>Questions? Reach us at <a href="mailto:sat@aicv.co">sat@aicv.co</a></p>
     </section>
 
-    <footer>
-      AI Coachella Valley · A product and service of SunshineFM LLC · <a href="/">aicoachellavalley.com</a>
-    </footer>
+
   </main>
+  <Footer />
 </body>
 </html>

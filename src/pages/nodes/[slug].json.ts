@@ -18,6 +18,7 @@ export const GET: APIRoute = ({ props }) => {
   const content = nodeContent(entry.body, stats.counts);
   const body = JSON.stringify({
     slug,
+    archive_status: 'historical',
     title: entry.data.title,
     description: entry.data.description,
     last_updated: entry.data.last_updated,

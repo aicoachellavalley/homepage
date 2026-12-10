@@ -92,13 +92,11 @@ test('near Palm Springs retreat question includes regional candidates without cl
   }
   assert.ok(resolveLocalIntent({ query: 'Plan a leadership retreat around Palm Desert.' }, catalog).results.some((r) => r.city !== 'Palm Desert'));
 });
-test('the actual retreat form default resolves the work and overnight trip without requiring the retreat keyword', () => {
+test('the archived default still resolves the original work and overnight fixture without requiring the retreat keyword', () => {
   const page = readFileSync(new URL('../src/pages/plan-team-retreat.astro', import.meta.url), 'utf8');
-  const defaultQuery = page.match(/<textarea\b[^>]*\bid="retreat-query"[^>]*>([\s\S]*?)<\/textarea>/)?.[1];
-  assert.ok(defaultQuery, 'The shipped form must supply a default decision question.');
-  // Keep the originally observed browser regression even if page copy evolves.
+  assert.doesNotMatch(page, /<form|api\/resolve-local-intent/);
   const regressionQuery = 'We’re bringing a leadership team to the Coachella Valley for two nights. We need a private working session and time to reconnect. Which venues should we compare?';
-  for (const decision of [defaultQuery, regressionQuery,
+  for (const decision of [regressionQuery,
     'Where can our executive team stay overnight and have a private working session in the Coachella Valley?',
     'Compare venues for a corporate team gathering with meeting rooms in the Coachella Valley.']) {
     const result = resolveLocalIntent({ query: decision, group_size: 16 }, catalog);
@@ -122,7 +120,7 @@ test('satellite decision routes research deliberately and calculates freshness a
   assert.ok(result.results.length > 0);
   assert.ok(result.results.every(r=>r.action_capability==='official_handoff'));
 });
-test('MCP handshake, initialized notification, tool schemas and all three tools work in stable JSON transport', async () => {
+test('MCP handshake, initialized notification, the historical tools and the unadvertised compatibility call work in stable JSON transport', async () => {
   const init = await handleMcp(request(rpc('initialize', { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'aicv-test', version: '1' } })), catalog);
   assert.equal(init.status, 200);
   const hello = await init.json();
@@ -134,13 +132,22 @@ test('MCP handshake, initialized notification, tool schemas and all three tools 
   assert.equal(notified.status, 202);
   assert.equal(await notified.text(), '');
   const list = await (await handleMcp(request(rpc('tools/list')), catalog)).json();
-  assert.deepEqual(list.result.tools.map((t) => t.name), ['resolve_local_intent', 'search_business_previews', 'get_business_preview']);
+  assert.deepEqual(list.result.tools.map((t) => t.name), ['search_business_previews', 'get_business_preview']);
   assert.ok(list.result.tools.every((t) => t.annotations.readOnlyHint && !t.annotations.openWorldHint));
   for (const [name, args] of [['resolve_local_intent', { query }], ['search_business_previews', { query: 'Rutina' }], ['get_business_preview', { id: 'local/rutina-coffee' }]]) {
     const result = await (await handleMcp(request(rpc('tools/call', { name, arguments: args })), catalog)).json();
     assert.equal(result.result.isError, false);
     assert.deepEqual(JSON.parse(result.result.content[0].text), result.result.structuredContent);
     assert.deepEqual(result.result._meta, hello.result._meta);
+    const outcome = result.result.structuredContent;
+    if (name === 'resolve_local_intent') {
+      assert.equal(outcome.status, 'archived');
+      assert.deepEqual(outcome.results, []);
+      assert.match(outcome.archive_url, /research-archive/);
+    } else {
+      assert.equal(outcome.archive_status, 'historical');
+      assert.equal((outcome.record ?? outcome.results[0]).archive_status, 'historical');
+    }
   }
 });
 test('MCP rejects unsupported operations, bad protocol/origin/arguments, large bodies and streaming GET', async () => {
@@ -161,8 +168,12 @@ test('HTTP doorway returns same result and operational logs contain no queries, 
   try {
     const response = await handleIntentHttp(request({ query }), catalog);
     assert.equal(response.status, 200);
-    assert.deepEqual(await response.json(), resolveLocalIntent({ query }, catalog));
-    assert.equal(logs.length, 1);
+    const mcp = await (await handleMcp(request(rpc('tools/call', { name: 'resolve_local_intent', arguments: { query } })), catalog)).json();
+    const body = await response.json();
+    assert.deepEqual(body, mcp.result.structuredContent);
+    assert.equal(body.status, 'archived');
+    assert.equal(logs.every(event => event.result_count === 0 && event.outcome === 'archived'), true);
+    assert.equal(logs.length, 2);
     assert.deepEqual(Object.keys(logs[0]).sort(), ['catalog_revision', 'event', 'outcome', 'result_count', 'source_commit', 'tool', 'transport']);
     assert.equal(logs[0].catalog_revision, catalog.revision.sha256);
     assert.equal(JSON.stringify(logs).includes('Palm Desert'), false);
@@ -171,8 +182,9 @@ test('HTTP doorway returns same result and operational logs contain no queries, 
     const satelliteQuery = 'Is Palm Desert a satellite office option?';
     const satellite = await handleIntentHttp(request({ query: satelliteQuery }), catalog);
     const satelliteResult = await satellite.json();
-    assert.equal(logs[1].result_count, satelliteResult.results.length + satelliteResult.regional_context.length);
-    assert.ok(logs[1].result_count > 0);
+    assert.equal(satelliteResult.status, "archived");
+    assert.deepEqual(satelliteResult.results, []);
+    assert.equal(logs[2].result_count, 0);
     assert.equal(JSON.stringify(logs).includes(satelliteQuery), false);
   } finally { console.info = original; }
 });
@@ -203,8 +215,8 @@ test('MCP search and exact get agree on the canonical historical preview; other 
   }
 });
 
-test('MCP decision fixtures retain ordered retreat and workspace options, handoffs and unknown availability', async () => {
-  const decide = async (args) => (await (await handleMcp(request(rpc('tools/call', { name: 'resolve_local_intent', arguments: args })), catalog)).json()).result.structuredContent;
+test('archived decision fixtures retain ordered retreat and workspace options, handoffs and unknown availability', async () => {
+  const decide = (args) => resolveLocalIntent(args, catalog);
   const retreat = await decide({query:'Plan a November leadership retreat for 16 people near Palm Springs.',group_size:16,rooms:16,nights:2,budget:'$25,000 total'});
   assert.equal(retreat.status,'needs_details');
   assert.deepEqual(retreat.results.map(r=>r.id), ['retreat/courtyard-palm-desert','retreat/courtyard-palm-springs','retreat/fairfield-palm-desert','retreat/residence-inn-palm-desert']);

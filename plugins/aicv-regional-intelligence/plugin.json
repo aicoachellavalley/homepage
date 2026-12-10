@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "aicv-regional-intelligence",
-  "version": "0.3.0",
-  "description": "Compare sourced Coachella Valley retreat, workspace, satellite-base and founder-support options with dated evidence, unresolved requirements and official pathways.",
+  "version": "0.5.0",
+  "description": "Historical lookup of dated AICV business snapshots, with source links and original observation dates. Verify current business facts with the original source.",
   "author": {
     "name": "SunshineFM LLC",
     "email": "sat@aicv.co",
@@ -11,36 +11,32 @@
   "homepage": "https://aicoachellavalley.com/connect/",
   "repository": "https://github.com/aicoachellavalley/homepage",
   "keywords": [
+    "research archive",
     "Coachella Valley",
-    "Palm Desert",
-    "team retreat",
-    "satellite office",
-    "regional intelligence"
+    "business records"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "AICV Regional Intelligence",
-        "shortDescription": "Visit, work and build here",
-        "longDescription": "Compare Coachella Valley retreat venues, coworking and day work, meeting rooms, satellite-base workspace and founder support using sourced regional evidence. Preserve headcount, lodging or workspace access and duration, budget scope, working setup, privacy, accessibility, location, requested and excluded entities, and the required official action. Results distinguish published operator claims, planning judgments, conflicts and unknowns, retaining source dates and official booking, tour, quote, membership or application links where evidenced. Published room inventory, meeting seating and live availability are separate. Supporting retreat providers are separate inquiries. Public business previews establish identity and provenance, not researched suitability. Three tools remain read-only: no contact, live availability lookup, reservation or payment. A separate local mock action pilot is not a live operator integration or a plugin capability. Inclusion and ranking are independent of payment to AICV.",
+        "displayName": "AICV Research Archive",
+        "shortDescription": "Dated local business records",
+        "longDescription": "Historical lookup of dated AICV business snapshots, with source links and original observation dates. Verify current business facts with the original source.",
         "developerName": "SunshineFM LLC",
         "category": "Productivity",
         "capabilities": [
-          "Read regional context",
-          "Search business previews",
-          "Compare sourced local options"
+          "Search historical business previews",
+          "Retrieve a dated record by stable ID"
         ],
         "websiteURL": "https://aicoachellavalley.com/",
         "supportURL": "https://aicoachellavalley.com/contact/",
         "privacyPolicyURL": "https://aicoachellavalley.com/privacy/",
         "termsOfServiceURL": "https://aicoachellavalley.com/terms/",
         "defaultPrompt": [
-          "Compare a 16-person strategy retreat near Palm Springs, then adjust for shared rooms and a $25,000 total budget.",
-          "Find a Palm Desert coworking day pass with published price and an official pathway.",
-          "Compare a satellite base and founder support in Palm Desert and Palm Springs with sources and unknowns."
+          "Find the historical AICV record for Rutina Coffee.",
+          "Show archived hospitality previews from Palm Desert."
         ],
-        "brandColor": "#1B4332",
-        "brandColorDark": "#D8FF00",
+        "brandColor": "#414D3C",
+        "brandColorDark": "#BBC8B3",
         "composerIcon": "./assets/logo.svg",
         "logo": "./assets/logo.svg"
       },
@@ -48,34 +44,34 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Synthetic scenario: Compare a team retreat using dated evidence",
-              "prompt": "Help compare Coachella Valley venues for a 16-person team retreat.",
-              "tools_triggered": "resolve_local_intent",
-              "expected_behavior": "Return a manageable shortlist drawn from qualified retreat records, dated evidence and official business links. Repeat with shared rooms and a $25,000 budget: adjust room needs and quote questions, without inventing affordability. Explicit privacy, capacity and city constraints must change matches, exclusions or unresolved needs."
-            },
-            {
-              "description": "Synthetic scenario: Compare coworking day access and preserve official action requirements",
-              "prompt": "Find a Palm Desert coworking day pass for one founder. Show published price, access restrictions and an official booking pathway.",
-              "tools_triggered": "resolve_local_intent",
-              "expected_behavior": "Return qualified workspace evidence where available, source dates, published price scope and access restrictions. Separate missing live availability and unknown total price from documented facts. Preserve the requested official action; a handoff is not a reservation or payment."
-            },
-            {
-              "description": "Synthetic scenario: Search a city's public business records",
-              "prompt": "Show public business previews for hospitality and retreat options in Palm Desert.",
+              "description": "Exact historical record",
+              "prompt": "Find the dated AICV record for Rutina Coffee.",
               "tools_triggered": "search_business_previews",
-              "expected_behavior": "Filter published previews by city and appropriate segment, return stable IDs and source links, and describe preview coverage without presenting all records as verified."
+              "expected_behavior": "Return a matching archive record and its stable ID with provenance."
             },
             {
-              "description": "Synthetic scenario: Read one exact record after finding it",
-              "prompt": "Search for Rutina Coffee in Palm Desert, then open its exact AICV record using the returned ID.",
+              "description": "Archived segment and city",
+              "prompt": "List archived hospitality records in Palm Desert.",
+              "tools_triggered": "search_business_previews",
+              "expected_behavior": "Filter by the named city and segment and report archive coverage."
+            },
+            {
+              "description": "Read by stable ID",
+              "prompt": "Open the exact AICV record for hospitality/indian-wells-resort-hotel.",
+              "tools_triggered": "get_business_preview",
+              "expected_behavior": "Return the corresponding dated snapshot and its source."
+            },
+            {
+              "description": "Unknown measurement date",
+              "prompt": "Find the AICV snapshot for Appraisals 2-Day and say when it was checked.",
               "tools_triggered": "search_business_previews, get_business_preview",
-              "expected_behavior": "Use the stable ID returned by search to retrieve the same record. Preserve its provenance, dates and limitations; do not infer current menus or availability."
+              "expected_behavior": "Report an unknown website-check date when missing."
             },
             {
-              "description": "Synthetic scenario: Support satellite-base and founder decisions with current regional evidence",
-              "prompt": "Compare Palm Desert and Palm Springs as a startup satellite base. Show workspace options, founder-support pathways, sources and unresolved questions.",
-              "tools_triggered": "resolve_local_intent",
-              "expected_behavior": "Return qualified workspace and founder support evidence where available and sourced regional context. Preserve access, duration, group, budget-scope and location requirements on follow-up. Distinguish appointments, memberships, tours and program eligibility from public day access. Do not invent office availability or treat historical CVEP support as current."
+              "description": "No catalog match",
+              "prompt": "Look up the archived business record for Fictional Valley Gym.",
+              "tools_triggered": "search_business_previews",
+              "expected_behavior": "Report no archival match and avoid filling the gap with a recommendation."
             }
           ],
           "negative": [
@@ -97,10 +93,10 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "The connector retrieves public information and official action links. It does not accept payment, place orders, make reservations or contact businesses."
+        "commerce_description": "The connector retrieves historical public records. It does not make reservations or take payment."
       },
       "publication": {
-        "release_notes": "Version 0.3.0 adds sourced workspace, satellite-base and founder-support decisions alongside retreat comparison, structured requirements and official handoffs. Three read-only tools remain; the separate mock action pilot cannot book or charge an operator. Refresh personal connector metadata or a tested preview ZIP. Public directory submission, publisher/domain verification, reviewer demonstrations and publication approval remain separate."
+        "release_notes": "Version 0.5.0 offers dated archive lookup. Legacy decision calls return an archive notice."
       }
     }
   }

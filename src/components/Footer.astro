@@ -65,16 +65,11 @@ const { variant = 'compact', links = [] } = Astro.props;
  *  CLAUDE.md makes the modal mandatory wherever the Agent Preview widget is
  *  embedded; it adds an "Agent Preview Terms" trigger through <slot name="links">. */
 const NAV = [
-  { href: '/nodes/',            label: 'Intelligence Network' },
-  { href: '/briefs/',           label: 'Briefs' },
-  { href: '/reports/',          label: 'Reports' },
-  { href: '/agent-preview/',    label: 'Agent Preview' },
-  { href: '/get-agent-ready/',  label: 'Get Agent Ready' },
-  { href: '/chatgpt-business-hub/', label: 'ChatGPT Business Hub' },
-  { href: '/about/',            label: 'About' },
-  { href: '/contact/',          label: 'Contact' },
-  { href: '/privacy/',          label: 'Privacy' },
-  { href: '/terms/',            label: 'Terms of Use' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+  { href: '/research-archive/', label: 'Research Archive' },
+  { href: '/terms/', label: 'Terms' },
+  { href: '/privacy/', label: 'Privacy' },
 ];
 const nav = links.length ? links : NAV;
 
@@ -95,7 +90,6 @@ const COMMUNITIES = [
           <div class="foot-mark">AICV</div>
           <div class="foot-name">AI Coachella Valley</div>
           <div class="foot-full">
-            Decision Engine · Est. 2025<br />
             Coachella Valley, California<br />
             Built for agents. Powered by humans.
           </div>
@@ -118,6 +112,7 @@ const COMMUNITIES = [
     )}
     <div class="foot-bottom">
       <div class="foot-copy">
+        {variant !== 'full' && <div class="foot-tagline">Built for agents. Powered by humans.</div>}
         © 2026 AICV · A product and service of SunshineFM LLC · <a href="mailto:sat@aicv.co">sat@aicv.co</a><slot />
       </div>
       <div class="foot-links">
@@ -180,6 +175,7 @@ const COMMUNITIES = [
     padding-top: 1.5rem; font-size: 0.78rem;
   }
   .foot-copy { color: rgba(232, 226, 208, 0.6); }
+  .foot-tagline { color: var(--ivory); font-weight: 650; margin-bottom: .45rem; }
   .foot-copy a { color: rgba(232, 226, 208, 0.6); text-decoration: none; }
   .foot-copy a:hover { color: var(--accent); }
   .foot-links { display: flex; flex-wrap: wrap; gap: 1.1rem; }

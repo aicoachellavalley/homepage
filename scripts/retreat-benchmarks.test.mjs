@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { handleMcp } from '../src/lib/mcp-handler.mjs';
+import { resolveLocalIntent } from '../src/lib/local-intent.mjs';
 const catalog = JSON.parse(readFileSync(new URL('../src/data/intent-catalog.json', import.meta.url)));
 const options = catalog.retreat.options;
 const bySlug = (slug) => options.find((o) => o.slug === slug);
@@ -21,6 +22,7 @@ const cases = [
   ['outside-coverage', { query: 'Leadership retreat near San Diego for 16 people', group_size: 16 }],
 ];
 async function call(args, name = 'resolve_local_intent') {
+  if (name === 'resolve_local_intent') return resolveLocalIntent(args, catalog);
   const response = await handleMcp(new Request('https://example.com/mcp', {
     method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', 'MCP-Protocol-Version': '2025-11-25' },
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }),
@@ -33,7 +35,7 @@ async function call(args, name = 'resolve_local_intent') {
   return envelope.result.structuredContent;
 }
 const results = new Map();
-for (const [label, args] of cases) test(`synthetic MCP benchmark: ${label}`, async () => {
+for (const [label, args] of cases) test(`archived resolver benchmark: ${label}`, async () => {
   const result = await call(args); results.set(label, result);
   if (label === 'unsupported-name' || label === 'outside-coverage') {
     assert.equal(result.status, 'no_match'); assert.deepEqual(result.results, []); return;
@@ -128,7 +130,7 @@ test('retreat tool rejects ill-typed expanded constraints through actual MCP ada
     assert.equal((await res.json()).error.code, -32602);
   }
 });
-test('only explicitly qualified records enter retreat comparison and targeted dates survive the adapter', async () => {
+test('only explicitly qualified records enter archived retreat fixtures and targeted dates survive public retrieval', async () => {
   const copy = structuredClone(catalog);
   const original = copy.retreat.options.find((o) => o.slug === 'courtyard-palm-desert');
   original.source_checked_at = '2026-10-06';
@@ -137,8 +139,7 @@ test('only explicitly qualified records enter retreat comparison and targeted da
   const unqualified = structuredClone(original);
   Object.assign(unqualified, { id: 'retreat/unqualified-probe', slug: 'unqualified-probe', name: 'Unqualified Probe', qualified: false });
   copy.retreat.options.push(unqualified);
-  const response = await handleMcp(new Request('https://example.com/mcp', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'resolve_local_intent', arguments: { query: 'Retreat at Courtyard Palm Desert for 16 people', group_size: 16 } } }) }), copy);
-  const r = (await response.json()).result.structuredContent;
+  const r = resolveLocalIntent({ query: 'Retreat at Courtyard Palm Desert for 16 people', group_size: 16 }, copy);
   const record = r.results.find((v) => v.id === original.id);
   assert.ok(record); assert.equal(record.source_checked_at, '2026-10-06');
   assert.equal(record.field_evidence.meeting_spaces.checked_at, '2026-10-05');

@@ -1,58 +1,69 @@
 {
-  "$comment": "SINGLE SOURCE OF TRUTH for AICV's services, provided by SunshineFM LLC: three service lines, five offers. `tiers` is the Get Agent Ready ladder plus Consulting (ids and order pinned by get-agent-ready.test.mjs). `business_hub` is a separate service line in its own array so it can never be folded into Agent Ready: the two $500 offers are separate purchases and are never bundled. Consumed by get-agent-ready.astro, chatgpt-business-hub.astro, index.astro, about.astro, llms.txt.ts and scripts/build-offers.mjs. Change a price HERE only, never in a page. scripts/check-pricing.mjs fails the build if any surface diverges.",
-  "updated": "2026-12-02",
+  "$comment": "Commercial catalog. A proposal can show an indicative price and inquiry destination but is never a purchase or an Offer.",
+  "updated": "2026-12-09",
   "lines": [
     {
       "id": "get-agent-ready",
       "name": "Get Agent Ready",
       "page": "https://aicoachellavalley.com/get-agent-ready/",
-      "offers": ["agent-visibility", "agent-ready"]
+      "offers": [
+        "agent-preview",
+        "agent-ready"
+      ]
     },
     {
       "id": "business-hub",
       "name": "ChatGPT Business Hub",
       "page": "https://aicoachellavalley.com/chatgpt-business-hub/",
-      "offers": ["business-hub-guide", "business-hub-setup"],
+      "offers": [
+        "business-hub-guide",
+        "business-hub-setup"
+      ],
       "affiliation": "AICV is not affiliated with OpenAI."
     },
     {
       "id": "consulting",
       "name": "Consulting & Custom Assistance",
       "page": "https://aicoachellavalley.com/contact/",
-      "offers": ["consulting"]
+      "offers": [
+        "consulting"
+      ]
     }
   ],
   "tiers": [
     {
-      "id": "agent-visibility",
+      "id": "agent-preview",
       "line": "get-agent-ready",
       "kind": "free",
-      "name": "Agent Visibility card",
-      "blurb": "AICV's dated record of public facts about your business, if it has a place on a desk. Labeled Observed by AICV, with its website checked on a schedule.",
+      "name": "Agent Preview & DIY guidance",
+      "blurb": "See what an assistant can read and understand from one public web page, with practical suggestions.",
       "price_main": "Free",
-      "price_sub": "never conditional on buying",
+      "price_sub": "free website diagnostic",
       "setup": 0,
       "annual": 0,
       "onetime": 0,
-      "llms": "free, for businesses with a place on a desk: AICV-observed public facts, labeled Observed by AICV with the date recorded, and scheduled checks of the official website",
+      "llms": "Free diagnostic for one public page. It checks content clarity and observable access signals and suggests improvements. It does not independently verify business facts.",
       "price_amount": "Free",
-      "price_cadence": ""
+      "price_cadence": "",
+      "url": "https://aicoachellavalley.com/get-agent-ready/#diagnostic"
     },
     {
       "id": "agent-ready",
       "line": "get-agent-ready",
-      "kind": "paid",
-      "name": "Agent Ready",
-      "blurb": "Review and approve your record, then confirm you control your domain. It becomes Verified by the business, and the desk answers from it.",
-      "price_main": "$500 one-time",
-      "price_sub": "no annual fee",
+      "kind": "proposed",
+      "name": "Assisted implementation",
+      "blurb": "Human review, owner-confirmed facts, and agreed website corrections where feasible and authorized.",
+      "price_main": "$500 proposed one-time",
+      "price_sub": "scope approval pending",
       "setup": 0,
       "annual": 0,
       "onetime": 500,
-      "llms": "$500 one-time: the owner reviews and approves their record, and changes show as submitted information with identity unconfirmed. After an automatic DNS check confirms control of the business domain, the record is labeled Verified by the business and the desk answers from it. Includes a private agent-readiness review where AICV has measured the website. The check does not confirm the facts, which remain the responsibility of the business. Paying alone never changes the label, and buying does not buy a place on a desk. No annual fee. No guarantee of outside indexing or citation.",
+      "llms": "Proposed $500 one-time service, pending scope and terms approval. Includes human-reviewed AI answer samples, discrepancies, access checks, owner-confirmed facts, agreed bounded corrections, and a before-and-after assessment. Inquiries only.",
       "price_amount": "$500",
       "price_cadence": "one-time",
-      "url": "https://buy.stripe.com/6oUfZhcZN0hBcEa1we8k801"
+      "url": null,
+      "contact": "https://aicoachellavalley.com/contact/#agent-ready",
+      "status": "proposed"
     },
     {
       "id": "consulting",

@@ -29,7 +29,7 @@ const schema = {
       <p class="eyebrow">Team Retreat → Satellite Base → Relocate → Build</p>
       <h1>A useful offsite.<br />A different view of the valley.</h1>
       <p class="hero-description">Bring the team together for the work that needs a room, a little space and a change of scene. Start with a few researched options, understand the tradeoffs, then plan directly with the property.</p>
-      <a class="hero-link" href="#compare">Find your starting point ↓</a>
+      <a class="hero-link" href="#compare">Read the research ↓</a>
     </div>
   </header>
 
@@ -37,28 +37,8 @@ const schema = {
     <section id="compare" aria-labelledby="compare-title">
       <p class="eyebrow">Your question, your constraints</p>
       <h2 id="compare-title">What does the team need?</h2>
-      <p>Compare researched resorts, hotels, private group properties and meeting venues. Describe the work and the constraints; each shortlist explains the evidence, exclusions and details that remain unresolved. Change the requirements to see a different comparison. Source-check dates do not confirm current rates or availability.</p>
-      <form id="retreat-form" class="retreat-form">
-        <label for="retreat-query">Tell us what you are planning</label>
-        <textarea id="retreat-query" name="query" rows="3" maxlength="1200" required>We’re bringing a leadership team to the Coachella Valley for a two-night retreat. We need a private working session and time to reconnect. Which venues should we compare?</textarea>
-        <div class="brief-inputs">
-          <label for="retreat-guests">People <input id="retreat-guests" name="group_size" type="number" min="1" max="10000" placeholder="e.g. 12" /></label>
-          <label for="retreat-rooms">Overnight rooms <input id="retreat-rooms" name="rooms" type="number" min="1" max="10000" placeholder="e.g. 8" /></label>
-          <label for="retreat-nights">Nights <input id="retreat-nights" name="nights" type="number" min="0" max="365" placeholder="e.g. 2" /></label>
-          <label for="retreat-dates">Dates or season <input id="retreat-dates" name="dates" type="text" maxlength="100" placeholder="e.g. November; flexible" /></label>
-          <label for="retreat-budget">Budget and scope <input id="retreat-budget" name="budget" type="text" maxlength="150" placeholder="e.g. total budget incl. rooms and meals" /></label>
-        </div>
-        <div class="brief-inputs">
-          <label for="retreat-lodging">Accommodation <select id="retreat-lodging"><option value="">Sharing undecided</option><option value="shared">Room sharing acceptable</option><option value="single">Individual rooms required</option><option value="day">Day-only; no lodging</option></select></label>
-          <label for="retreat-privacy">Privacy <select id="retreat-privacy"><option value="">Tell us in your question</option><option value="private-working-room">Dedicated private working room</option><option value="exclusive-use">Entire-property exclusive use</option></select></label>
-          <label for="retreat-accessibility">Accessibility needs <input id="retreat-accessibility" maxlength="400" placeholder="e.g. step-free routes and accessible rooms" /></label>
-        </div>
-        <button class="retreat-button" type="submit" id="compare-button">Compare retreat options →</button>
-        <p class="form-note">Your question is sent to AICV’s comparison service. It does not contact a venue or place a booking.</p>
-      </form>
-      <noscript><p>JavaScript is needed for the question box. The researched comparison and official planning links below are available without it.</p></noscript>
-      <div id="decision-status" class="decision-status" role="status" aria-live="polite"></div>
-      <section id="decision-answer" class="decision-answer" hidden aria-label="Your retreat comparison"></section>
+      <p>Compare researched resorts, hotels, private group properties and meeting venues. The historical record includes sources, exclusions and unresolved details for each venue. Source-check dates do not confirm current rates or availability.</p>
+
     </section>
 
     <section class="researched-section" aria-labelledby="options-title">
@@ -81,7 +61,6 @@ const schema = {
               {option.node_source && <a href={option.node_source}>AICV research record · {option.node_last_updated} →</a>}
             </div>
             <div class="option-actions">
-              <button type="button" class="prepare-button" data-option={option.slug}>Prepare a brief for this venue</button>
               <a class="official-link" href={option.action_url}>{option.action_label} ↗</a>
             </div>
           </article>
@@ -95,23 +74,7 @@ const schema = {
       <div class="retreat-options">{(retreatData.services || []).map(service => <article class="retreat-option"><p class="eyebrow">{service.service_type}</p><h3>{service.name}</h3><p>{service.fit}</p><ul>{service.constraints.map(item => <li>{item}</li>)}</ul><p class="form-note">Source check: {service.source_checked_at}</p>{service.primary_sources.map(source => <p><a href={source.url}>{source.label} ↗</a></p>)}<a class="official-link" href={service.action_url}>{service.action_label} ↗</a></article>)}</div>
     </section>
 
-    <section id="handoff" class="handoff-section" aria-labelledby="handoff-title">
-      <p class="eyebrow">Make the next step concrete</p>
-      <h2 id="handoff-title">Take a prepared brief to the venue.</h2>
-      <p>Choose a venue above to create an editable brief for your assistant or the property’s official planning form. Add room needs, accessibility, meeting setup and your decision deadline before sending it.</p>
-      <label for="handoff-brief">Your planning brief</label>
-      <textarea id="handoff-brief" rows="10" spellcheck="true">Venue: [choose an option above]
-Dates and flexibility: [add dates]
-Attendees and guest rooms: [add people, rooms and room-sharing needs]
-Retreat purpose and meeting setup: [add agenda, privacy and AV needs]
-Total budget and inclusions: [add rooms, food, meeting space and activities]
-Accessibility and dietary needs: [add requirements]
-Decision deadline: [add date]
-Please confirm availability, total cost, cancellation terms and the proposed room/meeting configuration before any commitment.</textarea>
-      <div class="handoff-actions"><button id="copy-brief" class="prepare-button" type="button">Copy the brief</button><a id="chosen-action" class="official-link" hidden>Open the venue’s official planning page ↗</a></div>
-      <p id="copy-status" role="status" aria-live="polite"></p>
-      <p class="form-note">The property controls availability, rates, group contracts and payment. AICV does not confirm a reservation. The official links here open a proposal or planning process; they are not instant checkout.</p>
-    </section>
+    <section id="handoff" class="handoff-section"><h2>Planning resources</h2><p>The links above identify the original sources. Contact the venue to confirm present availability, costs, and terms.</p></section>
 
     <section class="regional-section" aria-labelledby="regional-title">
       <h2 id="regional-title">Plan the trip around the work.</h2>
@@ -123,138 +86,6 @@ Please confirm availability, total cost, cancellation terms and the proposed roo
     </section>
   </main>
   <Footer variant="compact"><span> · Page updated <time datetime={pageDates['/plan-team-retreat/']}>{pageDates['/plan-team-retreat/']}</time>; each source shows the date it was checked</span></Footer>
-  <script type="application/json" id="retreat-data" set:html={JSON.stringify(retreatData).replace(/</g, '\u003c')} />
-  <script>
-    import { accommodationRequirements } from '../lib/retreat-requirements.mjs';
-    const form = document.querySelector<HTMLFormElement>('#retreat-form');
-    const query = document.querySelector<HTMLTextAreaElement>('#retreat-query');
-    const guests = document.querySelector<HTMLInputElement>('#retreat-guests');
-    const rooms = document.querySelector<HTMLInputElement>('#retreat-rooms');
-    const nights = document.querySelector<HTMLInputElement>('#retreat-nights');
-    const lodging = document.querySelector<HTMLSelectElement>('#retreat-lodging');
-    const privacy = document.querySelector<HTMLSelectElement>('#retreat-privacy');
-    const accessibility = document.querySelector<HTMLInputElement>('#retreat-accessibility');
-    const dates = document.querySelector<HTMLInputElement>('#retreat-dates');
-    const budget = document.querySelector<HTMLInputElement>('#retreat-budget');
-    const status = document.querySelector<HTMLElement>('#decision-status');
-    const answer = document.querySelector<HTMLElement>('#decision-answer');
-    const compare = document.querySelector<HTMLButtonElement>('#compare-button');
-    const brief = document.querySelector<HTMLTextAreaElement>('#handoff-brief');
-    const chosen = document.querySelector<HTMLAnchorElement>('#chosen-action');
-    const copyStatus = document.querySelector<HTMLElement>('#copy-status');
-    const data = JSON.parse(document.querySelector('#retreat-data')?.textContent || '{"options":[]}');
-    const comparisonNotes = new Map<string, string[]>();
-    type BriefRequirements = { group_size: number | null; rooms: number | null; rooms_basis: string | null; shared_lodging: boolean | null; day_only: boolean; nights: number | null };
-    let comparedRequirements: BriefRequirements | null = null;
-    let comparedForm = '';
-    const formSnapshot = () => JSON.stringify([query?.value, guests?.value, rooms?.value, nights?.value, lodging?.value, dates?.value, budget?.value, privacy?.value, accessibility?.value]);
-    function briefAccommodation() {
-      // Use returned requirements only while every current form value matches
-      // that request. Otherwise derive the brief from the edited form.
-      const sameComparison = formSnapshot() === comparedForm;
-      const requirement = sameComparison ? comparedRequirements : null;
-      const current = accommodationRequirements({
-        query: query?.value || '',
-        ...(guests?.value ? { group_size: Number(guests.value) } : {}),
-        ...(rooms?.value ? { rooms: Number(rooms.value) } : {}),
-        ...(nights?.value ? { nights: Number(nights.value) } : {}),
-        ...(lodging?.value === 'day' ? { day_only: true } : lodging?.value ? { shared_lodging: lodging.value === 'shared' } : {}),
-      });
-      const { group_size: attendees, rooms: roomCount, rooms_basis: roomBasis, shared_lodging: sharing, day_only: dayOnly, nights: duration } = requirement || current;
-      return { attendees: attendees || '[add number]', rooms: dayOnly ? 'not required (day-only)' : roomCount ? `${roomCount}${roomBasis?.startsWith('planning estimate') ? ` (${roomBasis}; confirm room count, beds and occupancy)` : ''}` : '[add room count]', accommodation: dayOnly ? 'Day-only; no lodging' : sharing === true ? 'Room sharing acceptable; confirm separate beds and occupancy' : sharing === false ? 'Individual rooms required' : 'Sharing undecided', nights: dayOnly ? '0' : duration ?? '[add nights]', sameComparison };
-    }
-    const recordEvent = (event: string) => {
-      // Count an action without sending the question, chosen venue or brief.
-      void fetch('/api/usage', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({event}), keepalive: true}).catch(() => {});
-    };
-    document.querySelectorAll<HTMLAnchorElement>('.official-link').forEach(link => link.addEventListener('click', () => recordEvent('official_action_opened')));
-    const paragraph = (parent: HTMLElement, text: string) => { const p = document.createElement('p'); p.textContent = text; parent.append(p); };
-    const list = (parent: HTMLElement, items: string[]) => { if (!items.length) return; const ul = document.createElement('ul'); items.forEach(text => {const li = document.createElement('li'); li.textContent = text; ul.append(li);}); parent.append(ul); };
-    function prepare(slug: string) {
-      const option = data.options.find((item: {slug: string}) => item.slug === slug);
-      if (!option || !brief || !chosen) return;
-      const accommodation = briefAccommodation();
-      brief.value = `Venue: ${option.name}, ${option.city || 'city unresolved'}\nDates and flexibility: ${dates?.value.trim() || '[add dates]'}\nAttendees: ${accommodation.attendees}; guest rooms: ${accommodation.rooms}; accommodation: ${accommodation.accommodation}; nights: ${accommodation.nights}\nPurpose: ${query?.value.trim() || '[add retreat purpose]'}\nTotal budget and inclusions: ${budget?.value.trim() || '[add rooms, food, meeting space and activities]'}\nMeeting setup, privacy and AV: ${privacy?.value || '[add requirements]'}\nAccessibility and dietary needs: ${accessibility?.value.trim() || '[add requirements]'}\nDecision deadline: [add date]\nPlanning constraints: ${[...option.constraints, ...(accommodation.sameComparison ? comparisonNotes.get(option.id) || [] : [])].join(' ')}\nPlease confirm availability, total cost, cancellation terms and the proposed room/meeting configuration before any commitment.\nOfficial planning page: ${option.action_url}\nSource check: ${option.source_checked_at || 'see linked sources'}; these are planning candidates, not confirmed bookings.`;
-      chosen.href = option.action_url;
-      chosen.hidden = false;
-      document.querySelector('#handoff')?.scrollIntoView({behavior: 'smooth', block: 'start'});
-      brief.focus({preventScroll: true});
-      if (copyStatus) copyStatus.textContent = 'Brief prepared. Edit the details before taking it to the venue.';
-    }
-    document.querySelectorAll<HTMLButtonElement>('[data-option]').forEach(button => button.addEventListener('click', () => prepare(button.dataset.option || '')));
-    form?.addEventListener('submit', async event => {
-      event.preventDefault();
-      if (!query || !status || !answer || !compare) return;
-      const question = query.value.trim();
-      if (!question) { query.focus(); return; }
-      const details = [question, dates?.value.trim() ? `Dates: ${dates.value.trim()}.` : '', budget?.value.trim() ? `Budget: ${budget.value.trim()}.` : ''].filter(Boolean).join(' ');
-      if (details.length > 1200) { status.textContent = 'Please shorten your question, dates and budget to 1,200 characters combined.'; query.focus(); return; }
-      const submittedForm = formSnapshot();
-      compare.disabled = true; status.textContent = 'Comparing the researched options…'; answer.hidden = true;
-      const controller = new AbortController();
-      const timeout = window.setTimeout(() => controller.abort(), 15000);
-      try {
-        const response = await fetch('/api/resolve-local-intent', {method: 'POST', headers: {'Content-Type': 'application/json'}, signal: controller.signal, body: JSON.stringify({query: details, ...(guests?.value ? {group_size: Number(guests.value)} : {}), ...(rooms?.value ? {rooms: Number(rooms.value)} : {}), ...(nights?.value ? {nights: Number(nights.value)} : {}), ...(lodging?.value === 'day' ? {day_only: true} : lodging?.value ? {shared_lodging: lodging.value === 'shared'} : {}), ...(budget?.value.trim() ? {budget: budget.value.trim()} : {}), ...(privacy?.value ? {privacy: privacy.value} : {}), ...(accessibility?.value.trim() ? {accessibility: accessibility.value.trim()} : {}), limit: 4})});
-        if (!response.ok) throw new Error('comparison unavailable');
-        const result = await response.json();
-        comparedForm = submittedForm;
-        comparedRequirements = result.requirements || null;
-        comparisonNotes.clear();
-        for (const item of result.results || []) comparisonNotes.set(item.id, [...(item.unknowns || []), ...(item.conflicts || []).map((conflict: {reason: string}) => conflict.reason)]);
-        answer.replaceChildren();
-        const heading = document.createElement('h3'); heading.textContent = result.intent === 'team-retreat' ? 'Your researched starting points' : 'AICV’s answer'; answer.append(heading);
-        for (const item of result.results || []) {
-          const article = document.createElement('article'); article.className = 'answer-option';
-          const name = document.createElement('h4'); name.textContent = item.name; article.append(name);
-          paragraph(article, item.summary || ''); list(article, item.fit_reasons || []); list(article, item.fit_basis || []); list(article, item.constraints || []); if (item.unknowns?.length) { paragraph(article, 'Still to confirm'); list(article, item.unknowns); }
-          const known = data.options.find((option: {slug: string; id?: string}) => item.id === option.id || item.id === option.slug || item.id?.endsWith('/' + option.slug) || item.source_url?.includes('/nodes/' + option.slug));
-          if (known) { const button = document.createElement('button'); button.type = 'button'; button.className = 'prepare-button'; button.textContent = 'Prepare a brief for this venue'; button.addEventListener('click', () => prepare(known.slug)); article.append(button); }
-          for (const action of item.official_actions || []) {
-            const url = new URL(action.url, location.origin);
-            if (url.protocol !== 'https:') continue;
-            const link = document.createElement('a'); link.href = url.href; link.textContent = `${action.label} ↗`; link.className = 'official-link'; link.addEventListener('click', () => recordEvent('official_action_opened')); article.append(link);
-          }
-          if (item.source_url) { const source = document.createElement('a'); const url = new URL(item.source_url, location.origin); if (url.protocol === 'https:' || url.origin === location.origin) { source.href = url.href; source.textContent = `Source record · ${item.source_checked_at || 'see source date'}`; source.className = 'answer-source'; article.append(source); } }
-          answer.append(article);
-        }
-        if (!result.results?.length && result.regional_context?.length) {
-          paragraph(answer, 'Your question calls for regional research rather than a venue shortlist. Start with these sources; the retreat comparison remains below.');
-          for (const item of result.regional_context.slice(0, 3)) {
-            const article = document.createElement('article'); article.className = 'answer-option';
-            const name = document.createElement('h4'); name.textContent = item.name; article.append(name);
-            paragraph(article, item.summary || '');
-            if (item.source_url) {
-              const url = new URL(item.source_url, location.origin);
-              if (url.protocol === 'https:' || url.origin === location.origin) { const source = document.createElement('a'); source.href = url.href; source.className = 'answer-source'; source.textContent = `Read the research · ${item.source_checked_at || 'see source date'}`; article.append(source); }
-            }
-            answer.append(article);
-          }
-        }
-        if (result.exclusions?.length || result.service_exclusions?.length) { paragraph(answer, 'Documented exclusions'); list(answer, [...(result.exclusions || []), ...(result.service_exclusions || [])].map((item: {name: string; reasons: {reason: string}[]}) => `${item.name}: ${item.reasons.map(reason => reason.reason).join(' ')}`)); }
-        if (result.unestablished_matches?.length) { paragraph(answer, 'Matches not established because evidence is missing'); list(answer, result.unestablished_matches.map((item: {name: string; reasons: {reason: string}[]}) => `${item.name}: ${item.reasons.map(reason => reason.reason).join(' ')}`)); }
-        if (result.supporting_services?.length) { paragraph(answer, 'Separate services relevant to this brief'); for (const service of result.supporting_services) { const article = document.createElement('article'); article.className = 'answer-option'; paragraph(article, `${service.name}: ${service.summary}`); list(article, service.constraints || []); for (const action of service.official_actions || []) { const url = new URL(action.url); if (url.protocol === 'https:') { const link = document.createElement('a'); link.href = url.href; link.textContent = `${action.label} ↗`; link.className = 'official-link'; link.addEventListener('click', () => recordEvent('official_action_opened')); article.append(link); } } answer.append(article); } }
-        list(answer, [...(result.requirement_conflicts ?? []),...(result.unresolved_constraints ?? [])] || []); list(answer, result.next_questions || []); list(answer, result.limitations || []);
-        answer.hidden = false;
-        if (result.results?.length || result.regional_context?.length) recordEvent('decision_answer_viewed');
-        status.textContent = result.results?.length ? 'Comparison ready. Review the constraints before choosing.' : result.regional_context?.length ? 'Regional research found. This answer does not establish a venue choice.' : 'No suitable match was established. Review the missing details below.';
-      } catch {
-        status.textContent = 'The comparison service is unavailable. You can still compare the sourced options below and prepare a brief.';
-      } finally { window.clearTimeout(timeout); compare.disabled = false; }
-    });
-    document.querySelector('#copy-brief')?.addEventListener('click', async () => {
-      if (!brief || !copyStatus) return;
-      let clipboardTimeout: ReturnType<typeof setTimeout>;
-      try {
-        await Promise.race([
-          navigator.clipboard.writeText(brief.value),
-          new Promise((_, reject) => { clipboardTimeout = setTimeout(() => reject(new Error('Clipboard confirmation timed out.')), 2000); }),
-        ]);
-        copyStatus.textContent = 'Brief copied. Nothing has been sent to a venue.';
-      }
-      catch { brief.focus(); brief.select(); copyStatus.textContent = 'Your brief is selected. Use your browser’s Copy command.'; }
-      finally { clearTimeout(clipboardTimeout); }
-    });
-  </script>
   <style>
     :global(#decision-answer .answer-option){margin-top:1rem;padding-top:1rem;border-top:1px solid var(--sand-dark)}
     :global(#decision-answer h4){font-family:var(--font-sans);font-size:1.15rem}

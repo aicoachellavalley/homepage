@@ -18,8 +18,10 @@ for (const file of readdirSync(dataDir).filter(f => f.endsWith('.entries.json'))
   const problems = deskProblems(entries);
   if (problems.length) throw new Error(`Desk ${slug} failed:\n${problems.join('\n')}`);
   const desk = assembleDesk(meta, slug, entries);
+  desk.archive_status = 'historical';
+  desk.entries = desk.entries.map(record => ({ ...record, archive_status: 'historical' }));
   writeFileSync(resolve(outDir, `${slug}.json`), JSON.stringify(desk));
   index.push({ slug, title: desk.desk.title, url: desk.desk.url, data: `${siteOrigin()}/desks/${slug}.json`, counts: desk.counts });
 }
-writeFileSync(resolve(outDir, 'index.json'), JSON.stringify({ network_cap: meta.network_cap, coverage: meta.coverage, desks: index }));
+writeFileSync(resolve(outDir, 'index.json'), JSON.stringify({ archive_status: 'historical', network_cap: meta.network_cap, coverage: meta.coverage, desks: index }));
 console.log(`Desks written: ${index.map(d => `${d.slug} (${d.counts.records})`).join(', ')}`);

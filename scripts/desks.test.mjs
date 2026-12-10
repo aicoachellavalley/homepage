@@ -101,24 +101,33 @@ test('one business, one entry: an enrollment naming a known record cannot add a 
   assert.equal(fresh.at(-1).official_contact.phone, null);
 });
 
-test('every record can reach a purchase, and says so when no review is included', () => {
+test('archive preserves record identity and presents a correction contact without checkout', () => {
   const desk = assembleDesk(meta, 'visit-retreat', entries);
   assert.ok(desk.entries.every(e => e.purchase_ref && e.profile_url));
   assert.ok(desk.entries.some(e => !e.has_measured_review));
   const page = readFileSync(new URL('../src/pages/desks/[desk]/[record].astro', import.meta.url), 'utf8');
-  assert.match(page, /no private agent-readiness review/);
+  assert.match(page, /Corrections and removal/);
+  assert.doesNotMatch(page, /stripe|<form|client_reference_id|Get Agent Ready — \$500/);
 });
 
 test('a preview cannot reach a live payment or a production page by link', () => {
   const saved = process.env.CF_PAGES_BRANCH;
+  const savedUrl = process.env.CF_PAGES_URL;
   process.env.CF_PAGES_BRANCH = 'three-desks-2026-10';
   try {
     assert.match(assembleDesk(meta, 'visit-retreat', entries).entries[0].profile_url, /pages\.dev\/desks\//);
     assert.equal(sourceHref('https://aicoachellavalley.com/agent-preview/hospitality/x'), null);
     assert.match(sourceHref('https://aicoachellavalley.com/reports/x/'), /pages\.dev\/reports\/x\//);
+    process.env.CF_PAGES_URL = 'https://abc1.aicoachellavalley-homepage.pages.dev/';
+    assert.equal(sourceHref('https://aicoachellavalley.com/reports/x/'), 'https://abc1.aicoachellavalley-homepage.pages.dev/reports/x/');
+    process.env.CF_PAGES_URL = 'https://abc1.aicoachellavalley-homepage.pages.dev.unrelated.example';
+    assert.match(sourceHref('https://aicoachellavalley.com/reports/x/'), /^https:\/\/[a-z0-9-]+\.aicoachellavalley-homepage\.pages\.dev\/reports\/x\/$/);
     delete process.env.CF_PAGES_BRANCH;
     assert.match(assembleDesk(meta, 'visit-retreat', entries).entries[0].profile_url, /^https:\/\/aicoachellavalley\.com\//);
-  } finally { if (saved === undefined) delete process.env.CF_PAGES_BRANCH; else process.env.CF_PAGES_BRANCH = saved; }
+  } finally {
+    if (saved === undefined) delete process.env.CF_PAGES_BRANCH; else process.env.CF_PAGES_BRANCH = saved;
+    if (savedUrl === undefined) delete process.env.CF_PAGES_URL; else process.env.CF_PAGES_URL = savedUrl;
+  }
 });
 
 test('an enrolled business takes claims and verification the same way as any record', () => {
@@ -137,8 +146,7 @@ test('an enrolled business takes claims and verification the same way as any rec
 test('verification is described as domain control, and the facts stay the business responsibility', () => {
   assert.match(meta.labels.verified.meaning, /control of the business's domain/);
   assert.match(meta.labels.verified.meaning, /responsible for the facts/);
-  const pricing = read('../src/data/pricing.json');
-  assert.match(pricing.tiers[1].llms, /confirms control of the business domain/);
-  assert.match(pricing.tiers[1].llms, /remain the responsibility of the business/);
-  assert.doesNotMatch(JSON.stringify(meta) + JSON.stringify(pricing), /ownership check/i);
+  const terms = readFileSync(new URL('../src/pages/terms.astro', import.meta.url), 'utf8');
+  assert.match(terms, /an automatic check labels the record Verified by the business/);
+  assert.match(terms, /does not confirm that what you supplied is accurate/);
 });

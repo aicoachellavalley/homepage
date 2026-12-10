@@ -1,216 +1,63 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import vm from 'node:vm';
 import { createHash } from 'node:crypto';
-
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const page = read('../src/pages/get-agent-ready.astro');
-const tiers = JSON.parse(read('../src/data/pricing.json')).tiers;
-const body = page.split('\n---\n')[1];
-const section = id => body.match(new RegExp(`<section[^>]*id="${id}"[^>]*>([\\s\\S]*?)</section>`))?.[1];
-const faqSource = page.match(/const faq = (\[[\s\S]*?\n\]);/)[1];
-const faq = vm.runInNewContext(`(${faqSource})`);
+const { tiers, business_hub: businessHub } = JSON.parse(read('../src/data/pricing.json'));
 
-test('positive control: sales copy retains the approved invitation', () => {
-  assert.match(section('tiers'), /CHOOSE YOUR FUTURE/);
-  assert.match(section('tiers'), /Start free\. Build when you're ready\./);
-  assert.match(body, /Who's already asking/);
-});
-
-test('sensitivity control: section reader cannot mistake a sibling for the offer', () => {
-  assert.equal(section('not-a-real-section'), undefined);
-  assert.doesNotMatch(section('agent-access'), /CHOOSE YOUR FUTURE/);
-});
-
-test('technical access guidance follows the offer and network story', () => {
-  assert.ok(body.indexOf('id="tiers"') < body.indexOf('id="agent-access"'));
-  assert.ok(body.indexOf('class="gr-why"') < body.indexOf('id="agent-access"'));
-  assert.match(section('agent-access'), /<details>\s*<summary>/);
-  assert.doesNotMatch(section('agent-access'), /<details[^>]*\bopen\b/);
-});
-
-test('hero keeps agentic language without adding a vendor sales panel', () => {
-  const hero = body.match(/<div class="gr-hero">([\s\S]*?)<div class="gr-stats">/)[1];
-  assert.match(hero, /agentic internet/);
-  assert.match(hero, /AI agents and assistants/);
-  assert.match(hero, /Minimum Viable Agent \(MVA\)/);
-  assert.match(hero, /profile/);
-  assert.doesNotMatch(hero, /Cloudflare|Stripe|Muse|<script|<iframe/);
-  assert.equal(section('outcomes'), undefined);
-});
-
-test('pricing choices continue to use the shared ladder', () => {
-  const cards = section('tiers');
-  assert.equal([...cards.matchAll(/class="gar-v2-tier-name"/g)].length, tiers.length);
-  for (const [index, tier] of tiers.entries()) {
-    assert.ok(cards.includes(`>${tier.name}</div>`));
-    assert.ok(cards.includes(`{pricing.tiers[${index}].price_amount}`));
-    assert.ok(cards.includes(`{pricing.tiers[${index}].blurb}`));
-    assert.ok(tier.blurb.split(/\s+/).length <= 30, `${tier.name} card should stay brief`);
-  }
-});
-
-test('shared FAQ stays plain text and renders visibly and in JSON-LD', () => {
-  assert.ok(faq.length > 0);
-  assert.equal(new Set(faq.map(item => item.q)).size, faq.length);
-  for (const { q, a } of faq) {
-    assert.ok(q && a);
-    assert.doesNotMatch(q + a, /<[^>]+>/);
-  }
+test('free diagnostic remains available before the proposal and states its limits', () => {
+  assert.match(page, /id="diagnostic"[\s\S]+id="aio-analyzer"[\s\S]+id="tiers"/);
+  assert.match(page, /content clarity and observable agent-access signals/);
+  assert.match(page, /A factual accuracy review needs an owner-confirmed reference/);
+  assert.match(page, /cannot verify private Cloudflare settings/);
+  assert.match(page, /Keep WAF, DDoS protection, authentication and private areas protected/);
+  assert.match(page, /Training is not a visibility requirement/);
   assert.match(page, /"mainEntity": faq\.map/);
-  assert.match(section('faq'), /faq\.map/);
-  assert.doesNotMatch(section('faq'), /<details/);
+  assert.match(page, /\{faq\.map/);
 });
 
-test('purchase matching note sits below all the cards and remains associated with checkout', () => {
-  const offer = section('tiers');
-  const note = offer.indexOf('<p class="purchase-match-note"');
-  assert.ok(note > offer.indexOf('id="agentReadyPurchase"'));
-  assert.ok(note > offer.indexOf("document.getElementById('inc-consulting')"));
-  assert.ok(note < offer.indexOf('class="gar-v2-tier-note"'));
-  assert.equal((offer.match(/id="purchase-match-note"/g) || []).length, 1);
-  assert.match(offer, /id="agentReadyPurchase"[^>]+aria-describedby="purchase-match-note"/);
-  assert.match(offer, /Buying Agent Ready\?/);
-  assert.match(offer, /confirm your business before checkout/);
-  assert.doesNotMatch(offer, /Without a confirmed match|before your MVA and private review are released/);
+test('revised assisted implementation is scoped and has no payment destination or Offer schema', () => {
+  assert.deepEqual(tiers.map(tier => tier.id), ['agent-preview', 'agent-ready', 'consulting']);
+  const assisted = tiers[1];
+  assert.equal(assisted.kind, 'proposed');
+  assert.equal(assisted.onetime, 500);
+  assert.equal(assisted.url, null);
+  assert.match(assisted.contact, /contact\/#agent-ready/);
+  assert.match(page, /href=\{assisted.contact\}/);
+  assert.match(page, /Scope and terms are awaiting approval/);
+  assert.match(page, /Google AI Mode and ChatGPT/);
+  assert.match(page, /bounded set of website corrections/);
+  assert.match(page, /before-and-after assessment/);
+  assert.equal([...page.matchAll(/"@type": "Offer"/g)].length, 1);
+  assert.match(page, /"@type": "Offer", price: preview.onetime/);
+  assert.doesNotMatch(page, /buy\.stripe\.com|client_reference_id|agentReadyPurchase/);
 });
 
-test('Cloudflare caveats remain adjacent to the offer and in the FAQ', () => {
-  const access = section('agent-access');
-  assert.match(access, /cannot verify private Cloudflare settings/);
-  assert.doesNotMatch(access, /does not test bookings or make purchases/);
-  assert.doesNotMatch(access, /You or your site manager join the review; changes are separately agreed/);
-  assert.match(access, /\$500 Agent Ready purchase does not include a Cloudflare account audit/);
-  assert.match(access, /Keep WAF, DDoS protection, authentication and private areas protected/);
-  const answer = faq.find(item => item.q.includes('Cloudflare')).a;
-  assert.match(answer, /training is not a visibility requirement/);
+test('Business Hub still confirms eligibility and preserves verification and refund commitments', () => {
+  const [guide, setup] = businessHub;
+  assert.equal(guide.onetime, 0);
+  assert.equal(setup.onetime, 500);
+  assert.equal(setup.eligibility_check_first, true);
+  assert.match(setup.contact, /^mailto:/);
+  assert.match(setup.refund, /full refund/);
+  const hub = read('../src/pages/chatgpt-business-hub.astro');
+  assert.match(hub, /verify it yourself/);
+  assert.match(hub, /eligibility before you pay/);
+  assert.match(hub, /not affiliated with OpenAI/);
+  assert.match(read('../src/pages/terms.astro'), /id="agent-ready"/);
+  assert.match(read('../src/pages/terms.astro'), /existing|previous|former/i);
 });
 
-test('agent purchases depend on compatible systems and customer approval, not anything from AICV', () => {
-  const answer = faq.find(item => item.q === 'Can customers book and pay through AI?').a;
-  assert.match(answer, /where their assistant works with your booking or checkout system/);
-  assert.match(answer, /doesn't manage availability, confirm appointments or take payments itself/);
-  assert.match(answer, /Purchases still need the customer's approval/);
-  assert.match(answer, /don't need anything from AICV/);
-  assert.match(answer, /AICV never takes bookings or payments/);
-  assert.doesNotMatch(answer, /Muse testing is planned, not yet completed/);
-});
-
-test('assistant-discovery FAQ names the current set without promising an outcome', () => {
-  const answer = faq.find(item => item.q === 'Which AI assistants is AICV built for?').a;
-  assert.match(answer, /ChatGPT, Claude from Anthropic, Google Gemini, Grok, Muse and Perplexity/);
-  assert.match(answer, /The list keeps growing/);
-  assert.doesNotMatch(answer, /guarantee|recommend|sale/);
-});
-
-test('payment matching and purchase terms remain explicit', () => {
-  assert.match(body, /[Oo]nce your purchase is matched to your business/);
-  assert.match(body, /We match your purchase to your business\. Paying alone never changes the label/);
-  assert.match(body, /href="\/terms\/#agent-ready"/);
-  assert.match(body, /href="\/terms\/#agent-access"/);
-});
-
-test('sales benefits promise publication, not outside indexing or first-read priority', () => {
-  const visible = body.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ');
-  assert.match(page, /const readyDescription = '[^']*review, correct and approve your record[^']*Verified by the business/);
-  assert.match(visible, /We match your purchase to your business\./);
-  assert.match(visible, /Each AI service decides what it reads, cites or recommends/);
-  assert.doesNotMatch(visible, /indexed, agent-readable|index agents read first|list it reads before anything else/);
-});
-
-test('two visual MVA cards show before and after activation without extra actions', () => {
-  const example = body.slice(body.indexOf('<div class="gar-example"'), body.indexOf('<!-- CONDENSED PERSUASION'));
-  assert.match(example, /role="region" aria-labelledby="profile-example-title"/);
-  assert.match(example, /<h2 id="profile-example-title">/);
-  assert.match(example, /See what \{pricing\.tiers\[1\]\.price_amount\} builds/);
-  assert.match(example, /See your MVA before and after activation/);
-  assert.match(example, /existing booking or ordering page/);
-  assert.match(example, /your current systems handle the appointment or sale/);
-  assert.match(example, /Your website stays as it is/);
-  assert.doesNotMatch(example, /purchase-to-business matching|not a chatbot|does not fix/);
-  assert.doesNotMatch(example, /<script|<form|<details|<summary|application\/ld\+json|buy\.stripe\.com/);
-  const cards = [...example.matchAll(/<article class="gar-example-card">([\s\S]*?)<\/article>/g)];
-  assert.equal(cards.length, 2);
-  for (const [index, name] of ['preview', 'published'].entries()) {
-    const card = cards[index][1];
-    assert.doesNotMatch(card, /<p\b|<ul\b|<li\b/);
-    assert.equal([...card.matchAll(/<iframe\b/g)].length, 1);
-    assert.match(card, /class="gar-example-miniature" aria-hidden="true" inert/);
-    assert.ok(card.includes(`src="/get-agent-ready/examples/${name}.html"`));
-    assert.match(card, /loading="lazy" sandbox="" tabindex="-1" scrolling="no"/);
-    assert.equal([...card.matchAll(/<a\b/g)].length, 0);
-  }
-  assert.ok(example.indexOf('examples/preview.html') < example.indexOf('examples/published.html'));
-  assert.match(example, /href="\/agent-preview"/);
-  assert.doesNotMatch(example, /Open the full page|not customer testimonials|fictional Sample Bistro details|not a customer or a live booking/);
-  assert.match(example, /The MVA before activation/);
-  assert.match(faq.find(item => item.q === 'What does the $500 record look like?').a, /before and after activation/);
-});
-
-test('the publication promise agrees with the FAQ and current dated Terms', () => {
-  const answer = faq.find(item => item.q === 'What does AICV publish for my business?').a;
-  const terms = read('../src/pages/terms.astro');
-  assert.match(body, /We publish your public, agent-readable business profile/);
-  assert.match(body, /purchase is matched to your business/);
-  assert.match(answer, /labeled Observed by AICV/);
-  for (const surface of [body, answer]) assert.doesNotMatch(surface, /guaranteed visibility|guarantee visibility/);
-  assert.match(answer, /AI services decide whether to visit, cite or recommend/);
-  assert.match(terms, /visit, index, cite or recommend/);
-  assert.match(terms, /id="agent-visibility"/);
-  assert.match(terms, /Effective September 19, 2026/);
-  assert.match(terms, /id="agent-publication"/);
-  assert.match(terms, /Effective September 30, 2026/);
-  assert.match(body, /href="\/terms\/#agent-publication"/);
-  assert.match(body, /The agentic internet is forming all around us, at a blinding pace/);
-  assert.match(body, /A clear, readable profile is a must-have — table stakes/);
-  assert.doesNotMatch(body, /Latest published research update|Individual business reviews carry their own dates/);
-});
-
-test('generated examples are traceable and fictional, with no callable actions or entity markup', () => {
+test('historical sales examples remain fictional, index-protected, and non-actionable', () => {
   const manifest = JSON.parse(read('../public/get-agent-ready/examples/provenance.json'));
   assert.equal(manifest.synthetic, true);
   for (const name of ['published.html', 'preview.html', 'review.html']) {
-    const html = read(`../public/get-agent-ready/examples/${name}`);
+    const html = read('../public/get-agent-ready/examples/' + name);
     assert.equal(createHash('sha256').update(html).digest('hex'), manifest.files[name]);
     assert.match(html, /fictional business/);
     assert.match(html, /noindex,nofollow/);
     assert.doesNotMatch(html, /<script\b|<form\b|<a\b|application\/ld\+json|rel="canonical"|buy\.stripe\.com|[?&]token=/);
   }
-  const headers = read('../public/_headers');
-  assert.match(headers, /\/get-agent-ready\/examples\/\*\n  X-Robots-Tag: noindex, nofollow/);
-});
-
-test('the offers are the free card, $500 and consulting, and nothing else', () => {
-  assert.deepEqual(tiers.map(t => t.id), ['agent-visibility', 'agent-ready', 'consulting']);
-  assert.equal(tiers[1].onetime, 500);
-  assert.equal(tiers[1].url, 'https://buy.stripe.com/6oUfZhcZN0hBcEa1we8k801');
-  assert.doesNotMatch(section('tiers') + JSON.stringify(tiers), /gets you cited|Agent Ready Business|Agent Ready Premium/);
-  assert.doesNotMatch(page, /Agent Ready Business|Agent Ready Premium|concierge/);
-});
-
-test('a buyer cannot read the $500 as buying a place or an automatic verified label', () => {
-  assert.match(tiers[1].llms, /Paying alone never changes the label/);
-  assert.match(tiers[1].llms, /does not buy a place/);
-  assert.match(page, /Paying alone never changes the label/);
-  assert.match(tiers[0].llms, /Observed by AICV/);
-});
-
-test('human offer details and agent Service descriptions share the same copy', () => {
-  for (const key of ['previewDescription', 'readyDescription', 'consultingDescription']) {
-    assert.ok(page.includes(`"description": ${key}`));
-    assert.ok(body.includes(`<p>{${key}}</p>`));
-  }
-  assert.match(page, /"description": pageDescription/);
-  assert.doesNotMatch(page, /LLM-favored|discoverable and citable from day one|nothing for you to do/);
-  assert.match(tiers[1].llms, /private agent-readiness review/);
-  assert.match(tiers[1].llms, /No annual fee/);
-  assert.match(tiers[2].llms, /not self-serve/);
-});
-
-test('activation explanation does not sell a separate page or a transactional chatbot', () => {
-  const answer = faq.find(item => item.q === 'What changes when I buy Agent Ready?').a;
-  assert.match(answer, /review, correct and approve your record/);
-  assert.match(answer, /automatic DNS check/);
-  assert.match(answer, /Paying alone does not change the label/);
+  assert.match(read('../public/_headers'), /\/get-agent-ready\/examples\/\*\n  X-Robots-Tag: noindex, nofollow/);
 });
