@@ -7,6 +7,7 @@ import pageDates from '../data/page-dates.json';
 import Base from '../layouts/Base.astro';
 
 const [preview, assisted] = pricing.tiers;
+const assistedContact = new URL(assisted.contact);
 const pageTitle = 'Get Agent Ready | AI Coachella Valley';
 const pageDescription = 'See what AI can read and understand about your business with Agent Preview, and explore help correcting business information on your website.';
 const canonicalUrl = org.url + 'get-agent-ready/';
@@ -114,7 +115,7 @@ const schemaGraph = {
       <li>Agree on a bounded set of website corrections we can make with your authorization.</li>
       <li>Provide a before-and-after assessment using the same checks.</li>
     </ul>
-    <p><a href={assisted.contact}>Discuss your business →</a></p>
+    <p><a href={assistedContact.pathname + assistedContact.hash}>Discuss your business →</a></p>
     <p><a href="/terms/#agent-ready">Support and terms for previous Agent Ready purchases</a></p>
   </div>
 </section>

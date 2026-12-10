@@ -23,8 +23,9 @@ test('revised assisted implementation is scoped and has no payment destination o
   assert.equal(assisted.kind, 'proposed');
   assert.equal(assisted.onetime, 500);
   assert.equal(assisted.url, null);
-  assert.match(assisted.contact, /contact\/#agent-ready/);
-  assert.match(page, /href=\{assisted.contact\}/);
+  assert.equal(assisted.contact, 'https://aicoachellavalley.com/contact/#agent-ready');
+  assert.match(page, /const assistedContact = new URL\(assisted.contact\)/);
+  assert.match(page, /href=\{assistedContact.pathname \+ assistedContact.hash\}/);
   assert.match(page, /Scope and terms are awaiting approval/);
   assert.match(page, /Google AI Mode and ChatGPT/);
   assert.match(page, /bounded set of website corrections/);
