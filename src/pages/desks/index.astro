@@ -41,7 +41,7 @@ const schema = {
     <p class="dx-count">{total} historical records. At the time of observation: enrolled {count('submitted')}, verified by the business {count('verified')}. </p>
     <p class="dx-count">
       {lastFact && <>Most recent recorded facts: <time datetime={lastFact}>{formatDate(lastFact)}</time>. </>}
-      {lastWebsite && <>Most recent automated website check: <time datetime={lastWebsite}>{formatDate(lastWebsite)}</time>. Website checks do not update recorded facts.</>}
+      {lastWebsite && <>Most recent automated website check (UTC): <time datetime={lastWebsite}>{formatDate(lastWebsite)}</time>. Website checks do not update recorded facts.</>}
     </p>
     <div class="dx-grid">
       {desks.map(d => (

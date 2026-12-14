@@ -17,7 +17,7 @@ PreShift and Amy are independent. No pricing change, new subscription, automatio
 ## Commercial decisions
 
 - The approved pilot covers one location and one owner-controlled website, up to five factual prompts in each accessible assistant, up to three agreed corrections within two hours of website work, and one matched follow-up sample. Capture prompt, date, assistant, evidence, owner approval and change log. Agree a written scope and handoff before accepting payment if access or authorization prevents a correction. DNS, crawler policy, third-party profiles and redesigns are outside the pilot.
-- The branch still carries the December 9 review copy of the overlay. Replace it on the actual Pacific cutover date after public desk writes are closed. Keep original record dates and separate purchase, correction and recovery obligations from the frozen public archive.
+- The desk overlay was frozen on December 13, 2026 Pacific, after public desk writes were closed. The snapshot contains 331 observations and one enrolled record. Original observation dates, correction and removal support, and legacy payment recovery are preserved.
 
 ## Pre-release external actions
 
@@ -62,5 +62,5 @@ The original source contains 204 cases. The comparison run on a clean source exp
 
 ### Rollback
 
-- Stop the rollout at the first failed gate and retain the snapshot and payment records. Restore the affected Pages deployment or revert the release commit. The baseline `.com` source is `ad16b1e`. Restore the recorded previous Worker versions and revert the `.org` machine card and health-check expectations together when rolling back the research connector.
+- Stop the rollout at the first failed gate and retain the snapshot and payment records. Restore the affected Pages deployment or revert the release commit. The pre-cutover `.com` source is `4888f2b`, which includes the December node re-verification. Restore the recorded previous Worker versions and revert the `.org` machine card and health-check expectations together when rolling back the research connector.
 - Preserve D1, KV, claim records, checkout sessions and refunds. Worker version rollback does not revert connected data or schedule configuration. Restore either desk cron separately only if that job and its earlier write behavior are explicitly approved for restoration. Keep the Stripe link inactive unless the owner explicitly approves reopening it after reconciling all legacy payment obligations. Recheck crawler settings, debt recovery and previously paid review access after rollback.
