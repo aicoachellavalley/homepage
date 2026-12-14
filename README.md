@@ -1,13 +1,11 @@
 # homepage
 
 Source for **aicoachellavalley.com** — the AICV Intelligence Network's
-agent-native platform. Astro v7, deployed on Cloudflare Pages.
+commercial AI services site and preserved Research Archive. Astro v7, deployed on Cloudflare Pages.
 
 ## What this serves
 
-The public `.com` surface for AI Coachella Valley: regional nodes,
-intelligence briefs, snapshots, and the `/get-agent-ready/` analyzer.
-Built to be read by agents first and humans second.
+AICV helps Coachella Valley businesses prepare for AI assistants and agents. The site offers the free Agent Preview diagnostic, ChatGPT Business Hub setup and individually scoped consulting. The commercial service catalog lives in `src/data/pricing.json`. Dated regional evidence remains available at `/research-archive/`.
 
 ## Stack
 
@@ -26,6 +24,19 @@ Built to be read by agents first and humans second.
 - `/.well-known/api-catalog` — API catalog index
 - `/nodes.json`, `/briefs.json` — static JSON corpora
 - `/sitemap.xml`
+
+## Release checks
+
+Run `npm test` and `AICV_NO_INDEXNOW=1 npm run build` before release. The
+repository’s existing CI also runs its dependency audit. Use
+`scripts/verify-regional-preview.mjs` against the deployed revision after
+release approval. The public compatibility endpoint returns an archive
+response for legacy local decision calls.
+
+The [commercial transition notes](research/commercial-transition/README.md)
+record the approved-release dependencies, separate Workers, preservation
+checks, and rollback. The material below documents the earlier research and
+preview design. Its original capabilities and release notes are historical.
 
 ## Team retreat decisions
 

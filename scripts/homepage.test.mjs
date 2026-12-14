@@ -2,38 +2,34 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const page = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
-const section = page.match(/<section class="agent-use-wrap"[\s\S]*?<\/section>/)?.[0];
+const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
+const page = read('../src/pages/index.astro');
+const nav = read('../src/components/CommercialNav.astro');
 
-test('homepage connects the four founder decisions to local businesses in visible HTML', () => {
-  assert.ok(section);
-  assert.match(section, /aria-labelledby="agent-use-title"/);
-  assert.match(section, /id="agent-use-title"/);
-  for (const title of ['Team Retreat', 'Satellite Base', 'Research a Startup Move', 'Build, Invest, and Belong']) {
-    assert.ok(section.includes(`<h3>${title}</h3>`));
-  }
-  assert.equal([...section.matchAll(/class="agent-use-scenario"/g)].length, 4);
-  assert.equal([...section.matchAll(/class="agent-use-relevance"/g)].length, 4);
-  assert.equal([...section.matchAll(/class="agent-use-cta"/g)].length, 4);
-  assert.match(section, /<ol class="agent-use-scenarios">/);
-  assert.match(section, /href="\/choose-workspace\/">Compare workspaces for a satellite base/);
-  assert.match(section, /href="\/nodes\/coachella-valley-intelligence-index\/">Start with regional research/);
-  assert.match(section, /not a relocation service/);
-  assert.doesNotMatch(section, /<script|<details|<iframe|\shidden(?:\s|=|>)|role="tab/);
+test('homepage leads with the commercial question and three visible service choices', () => {
+  assert.match(page, /Your future customers will have AI assistants\./);
+  assert.match(page, /Is your business ready\?/);
+  assert.match(page, /Accuracy\. Accessibility\. Assistance\./);
+  assert.equal([...page.matchAll(/<article class="home-service /g)].length, 3);
+  for (const label of ['Get Agent Ready', 'Your Business in ChatGPT', 'consulting.name']) assert.ok(page.includes(label));
+  assert.match(page, /href="\/get-agent-ready\/#diagnostic"/);
+  assert.match(page, /href="\/chatgpt-business-hub\/#aicv-setup"/);
+  assert.match(page, /href="\/contact\/#consulting"/);
+  assert.doesNotMatch(page, /Stripe|<form|onclick=|\bAmy\b|PreShift|Team Retreat/);
 });
 
-test('illustrative questions are not presented as customer testimonials or guaranteed leads', () => {
-  assert.match(section, /For example, someone might ask their assistant/);
-  assert.equal([...section.matchAll(/class="agent-use-question"/g)].length, 4);
-  assert.doesNotMatch(section, /<em>|guarantee|will recommend|will cite/);
+test('primary navigation is commercial and the archive is in the footer', () => {
+  assert.deepEqual([...nav.matchAll(/\['[^']+', '([^']+)'\]/g)].map(m => m[1]),
+    ['Services', 'Agent Visibility', 'About', 'Contact']);
+  assert.doesNotMatch(nav, /Research Archive|\/nodes|\/desks/);
+  assert.match(read('../src/components/Footer.astro'), /href: '\/research-archive\/', label: 'Research Archive'/);
 });
 
-test('human reading path leads to the service explanation, not a payment action', () => {
-  const serviceExplanation = page.indexOf('id="what-agents-use"');
-  const newsBand = page.indexOf('<!-- ─── LATEST FROM AICV NEWS');
-  assert.ok(serviceExplanation >= 0 && newsBand > serviceExplanation);
-  assert.match(section, /href="\/get-agent-ready\/"/);
-  assert.match(section, /Explore Get Agent Ready/);
-  assert.match(section, /start with the free check/);
-  assert.doesNotMatch(section, /buy\.stripe\.com|<form|onclick=/);
+test('report is reserved without findings, a publication schedule, or a live findings link', () => {
+  assert.match(page, /<h2>The Agent Visibility Report<\/h2>/);
+  assert.doesNotMatch(page, /href="\/agent-visibility\/|Explore the latest findings|published monthly/);
+  const report = read('../src/pages/agent-visibility.astro');
+  assert.match(report, /robots="noindex, follow"/);
+  assert.match(report, /Inclusion and findings are independent of payments/);
+  assert.doesNotMatch(report, /most recommended business is|the best|every month/);
 });

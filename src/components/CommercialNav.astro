@@ -1,0 +1,29 @@
+---
+const links = [
+  ['/#services', 'Services'],
+  ['/#agent-visibility', 'Agent Visibility'],
+  ['/about/', 'About'],
+  ['/contact/', 'Contact'],
+];
+---
+<header class="commercial-header">
+  <nav aria-label="Primary navigation" class="commercial-nav">
+    <a href="/" class="commercial-mark" aria-label="AI Coachella Valley home">AICV<span>.</span></a>
+    <div class="commercial-links">
+      {links.map(([href, label]) => (
+        <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>
+      ))}
+    </div>
+  </nav>
+</header>
+
+<style>
+  .commercial-header { border-bottom: 1px solid color-mix(in srgb, var(--olive) 20%, transparent); background: var(--ivory); }
+  .commercial-header .commercial-nav { position: static; background: none; border: 0; max-width: 74rem; margin: auto; min-height: 4.25rem; padding: .6rem clamp(1rem, 4vw, 3rem); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .2rem 1.2rem; }
+  .commercial-mark { color: var(--charcoal); font-size: 1.45rem; font-weight: 800; letter-spacing: -.06em; line-height: 1.1; padding: .55rem 0; text-decoration: none; }
+  .commercial-mark span { color: var(--olive); }
+  .commercial-links { display: flex; flex-wrap: wrap; column-gap: clamp(.75rem, 2.5vw, 2rem); }
+  .commercial-links a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .15rem 0; color: var(--olive); font-weight: 600; font-size: .9rem; text-decoration: none; }
+  .commercial-links a:hover, .commercial-links a[aria-current] { text-decoration: underline; text-underline-offset: .24em; }
+  @media (max-width: 380px) { .commercial-links a { font-size: .83rem; } }
+</style>

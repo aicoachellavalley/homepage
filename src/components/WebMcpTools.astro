@@ -1,28 +1,7 @@
 ---
-/**
- * WebMcpTools — exposes AICV's public MCP desk to in-browser agents through
- * WebMCP (Web Machine Learning CG draft, document.modelContext.registerTool).
- * Added 2026-10-17.
- *
- * WHAT IT IS. A thin bridge, not a second implementation. When the browser
- * offers WebMCP, the page asks the live desk (mcp.aicoachellavalley.com) which
- * tools it serves and registers each one, prefixed `aicv_`, with the desk's
- * own description and input schema. Calling a tool calls the desk. So the page
- * can never advertise a tool the desk does not answer, and a desk outage means
- * no tools are registered rather than tools that fail.
- *
- * WHAT IT IS NOT. Every desk tool is a read of published AICV research; the
- * tools are registered readOnlyHint. No login, no write, nothing the visitor
- * types is sent anywhere except as the arguments of the call the agent makes.
- * The desk logs the call envelope (method, tool name, user agent, ray id,
- * country), never the arguments.
- *
- * COST TO ORDINARY VISITORS: none. Without WebMCP support the script stops at
- * the feature test and makes no request.
- */
----
+
 <script>
-  const DESK = 'https://mcp.aicoachellavalley.com/mcp';
+  const DESK = '/mcp';
 
   type DeskTool = { name: string; description?: string; inputSchema?: object };
   type ModelContext = { registerTool: (tool: object, options?: object) => Promise<void> };
@@ -56,7 +35,7 @@
       Promise.resolve().then(() => ctx.registerTool({
         name: `aicv_${t.name}`,
         title: `AICV: ${t.name.replace(/_/g, ' ')}`,
-        description: `${t.description ?? ''} Read-only; answered live by AICV's public MCP desk (https://mcp.aicoachellavalley.com/mcp).`.trim(),
+        description: `${t.description ?? ''} Read-only retrieval from the AICV Research Archive.`.trim(),
         inputSchema: t.inputSchema ?? { type: 'object', properties: {} },
         annotations: { readOnlyHint: true },
         async execute(input: object) {

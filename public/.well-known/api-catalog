@@ -11,79 +11,84 @@
         {
           "href": "https://aicoachellavalley.com/llms.txt",
           "type": "text/plain",
-          "title": "AICV llms.txt — human-readable content summary"
+          "title": "Current commercial services and archive links"
         },
         {
           "href": "https://aicoachellavalley.com/llms-full.txt",
           "type": "text/plain",
-          "title": "AICV llms-full.txt — complete agent-readable export"
+          "title": "Historical research text export"
         },
         {
           "href": "https://aicoachellavalley.com/plan-team-retreat/",
           "type": "text/html",
-          "title": "Team retreat comparison: sourced venue evidence, requirements and official handoffs"
+          "title": "Historical research — /plan-team-retreat/"
         },
         {
           "href": "https://aicoachellavalley.com/choose-workspace/",
           "type": "text/html",
-          "title": "Coworking, meeting rooms, satellite-base and founder-support decisions: dated evidence and official pathways"
+          "title": "Historical research — /choose-workspace/"
         },
         {
           "href": "https://aicoachellavalley.com/desks/visit-retreat/",
           "type": "text/html",
-          "title": "Visit & Retreat desk: labeled, dated and sourced records with official contacts"
+          "title": "Historical research — /desks/visit-retreat/"
         },
         {
           "href": "https://aicoachellavalley.com/desks/wellness-health/",
           "type": "text/html",
-          "title": "Wellness & Health desk: labeled, dated and sourced records with official contacts"
+          "title": "Historical research — /desks/wellness-health/"
         },
         {
           "href": "https://aicoachellavalley.com/desks/live-build/",
           "type": "text/html",
-          "title": "Live & Build desk: labeled, dated and sourced records with official contacts"
+          "title": "Historical research — /desks/live-build/"
         },
         {
           "href": "https://aicoachellavalley.com/desks/",
           "type": "text/html",
-          "title": "AICV desks: three desks of labeled, dated and sourced records"
+          "title": "Historical research — /desks/"
+        },
+        {
+          "href": "https://aicoachellavalley.com/research-archive/",
+          "type": "text/html",
+          "title": "AICV Research Archive"
         }
       ],
       "service-desc": [
         {
           "href": "https://aicoachellavalley.com/nodes.json",
           "type": "application/json",
-          "title": "AICV Nodes — structured entity dataset for the Coachella Valley"
+          "title": "Historical research — /nodes.json"
         },
         {
           "href": "https://aicoachellavalley.com/briefs.json",
           "type": "application/json",
-          "title": "AICV Intelligence Briefs"
+          "title": "Historical research — /briefs.json"
         },
         {
           "href": "https://aicoachellavalley.com/reports.json",
           "type": "application/json",
-          "title": "AICV Intelligence Reports — regional analyses"
+          "title": "Historical research — /reports.json"
         },
         {
           "href": "https://aicoachellavalley.com/business-previews.json",
           "type": "application/json",
-          "title": "Searchable business-preview catalog with source-linked local observations; catalog presence is not a suitability or live availability finding"
+          "title": "Historical research — /business-previews.json"
         },
         {
           "href": "https://aicoachellavalley.com/desks/visit-retreat.json",
           "type": "application/json",
-          "title": "Visit & Retreat desk records"
+          "title": "Historical research — /desks/visit-retreat.json"
         },
         {
           "href": "https://aicoachellavalley.com/desks/wellness-health.json",
           "type": "application/json",
-          "title": "Wellness & Health desk records"
+          "title": "Historical research — /desks/wellness-health.json"
         },
         {
           "href": "https://aicoachellavalley.com/desks/live-build.json",
           "type": "application/json",
-          "title": "Live & Build desk records"
+          "title": "Historical research — /desks/live-build.json"
         },
         {
           "href": "https://aicoachellavalley.com/offers.json",
@@ -94,11 +99,7 @@
       "service-meta": [
         {
           "href": "https://aicoachellavalley.com/mcp",
-          "title": "AICV local decision MCP — business-preview discovery and source-backed intent answers"
-        },
-        {
-          "href": "https://mcp.aicoachellavalley.com/mcp",
-          "title": "AICV MCP Server — agent-native access via Model Context Protocol (JSON-RPC 2.0 over HTTP)"
+          "title": "Read-only historical business preview connector"
         },
         {
           "href": "https://aicoachellavalley.com/.well-known/mcp/server-card.json",

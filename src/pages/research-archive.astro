@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import CommercialNav from '../components/CommercialNav.astro';
+import Footer from '../components/Footer.astro';
+import org from '../data/org.json';
+
+const collections = [
+  { title: 'Regional intelligence', description: 'Sourced research on the places, institutions, and economy of the Coachella Valley.',
+    links: [['/nodes/', 'Regional nodes'], ['/briefs/', 'Intelligence briefs'], ['/reports/', 'Research reports'], ['/cvep-what-happened/', 'CVEP case record']] },
+  { title: 'Business records', description: 'Dated records and website checks from the AICV business census.',
+    links: [['/desks/', 'Business desks'], ['/agent-preview/', 'Historical Agent Previews'], ['/how-we-do-this/', 'Research methods'], ['/minimum-viable-agent/', 'Minimum Viable Agent methodology']] },
+  { title: 'Comparisons and prototypes', description: 'Research examples and experimental interfaces preserved for reference.',
+    links: [['/plan-team-retreat/', 'Retreat research'], ['/choose-workspace/', 'Workspace and relocation research'], ['/action-pilot/', 'Simulated booking demonstration'], ['/aiqna/', 'AIQnA pilot'], ['/connect/', 'Technical documentation and data']] },
+];
+---
+<Base title="Research Archive | AI Coachella Valley" description="Dated Coachella Valley nodes, reports, business records, methods, and demonstrations from AI Coachella Valley." canonicalUrl={org.url + 'research-archive/'}>
+  <CommercialNav />
+  <main class="archive-hub">
+    <h1>Research Archive</h1>
+    <p>AICV’s regional research, preserved with its original dates and sources. These collections are historical and are no longer continuously maintained. Check current prices, opening hours, and availability with the original source.</p>
+    <div class="archive-collections">
+      {collections.map(({ title, description, links }) => (
+        <section>
+          <h2>{title}</h2><p>{description}</p>
+          <ul>{links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+        </section>
+      ))}
+    </div>
+    <p><a href="/contact/">Request a correction or removal</a></p>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .archive-hub { max-width: 70rem; margin: 0 auto; padding: clamp(2.5rem, 7vw, 5rem) 1.2rem 0; }
+  h1 { font: 400 clamp(2.8rem, 7vw, 5rem)/1 var(--font-serif); margin-bottom: 1rem; }
+  .archive-hub > p { max-width: 67ch; }
+  .archive-collections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem; margin: 2.5rem 0; }
+  .archive-collections section { border-top: 2px solid var(--sage); padding-top: .75rem; }
+  h2 { font: 500 1.65rem/1.15 var(--font-serif); }
+  ul { padding: .6rem 0 0 1.1rem; }
+  a { color: var(--olive); text-underline-offset: .2em; }
+</style>

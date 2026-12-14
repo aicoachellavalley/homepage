@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { searchBusinessPreviews, getBusinessPreview, resolveLocalIntent } from '../src/lib/local-intent.mjs';
-import { TOOLS } from '../src/lib/mcp-handler.mjs';
+import { TOOLS, historicalRecord } from '../src/lib/mcp-handler.mjs';
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
 const catalog = read('../src/data/intent-catalog.json');
 const exported = read('../public/business-previews.json');
@@ -18,7 +18,8 @@ test('a held record stays in the archive with no public location, date, evidence
   const row = exported.records.find(x => x.id === id);
   const got = getBusinessPreview({ id }, catalog);
   assert.equal(got.status, 'under_review');
-  assert.deepEqual(got.record, row);
+  assert.deepEqual(historicalRecord(got.record), row);
+  assert.equal(row.archive_status, 'historical');
   assert.equal(row.city, null);
   assert.equal(row.measurement_date, null);
   assert.equal(row.indexable, false);

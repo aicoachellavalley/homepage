@@ -1,17 +1,20 @@
-// Reads the desks service at build time. A failure leaves the committed fallback in
-// place and says so: the desks keep their last real dates rather than failing the build.
+// Captures the final desk overlay once, on the approved production cutover date.
+// Website builds use the committed snapshot and never invoke this command.
 import { writeFileSync } from 'node:fs';
 const target = new URL('../src/data/desks/overlay.json', import.meta.url);
-try {
-  if (process.env.AICV_NO_OVERLAY) throw new Error('disabled for this build');
-  const branch = process.env.CF_PAGES_BRANCH;
-  const base = branch && branch !== 'main' ? (process.env.PREVIEW_DESKS_API || 'https://aicv-desks-preview.sunshinefm.workers.dev') : 'https://aicoachellavalley.com';
-  const res = await fetch(`${base}/api/desks/overlay.json`, { signal: AbortSignal.timeout(15000) });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const data = await res.json();
-  if (!data.observations || !Array.isArray(data.supplied) || !data.claims || !data.submissions) throw new Error('unexpected shape');
-  writeFileSync(target, JSON.stringify(data));
-  console.log(`Desk overlay: ${Object.keys(data.observations).length} observations, ${data.supplied.length} enrolled, ${Object.keys(data.claims).length} claims`);
-} catch (error) {
-  console.log(`Desk overlay not read (${error.message}); keeping the last committed values.`);
+const [flag, cutoverDate] = process.argv.slice(2);
+const localDate = new Intl.DateTimeFormat('en-CA', { dateStyle: 'short', timeZone: 'America/Los_Angeles' }).format(new Date());
+if (flag !== '--archive-cutover' || cutoverDate !== localDate) {
+  throw new Error(`Use --archive-cutover ${localDate} on the approved production cutover date (Pacific time).`);
 }
+
+const res = await fetch('https://aicoachellavalley.com/api/desks/overlay.json', { signal: AbortSignal.timeout(15000), cache: 'no-store' });
+if (!res.ok) throw new Error(`Desk overlay HTTP ${res.status}`);
+const { observations, supplied, claims, submissions, archive_status } = await res.json();
+const object = value => Boolean(value && typeof value === 'object' && !Array.isArray(value));
+if (archive_status !== 'historical' || !object(observations) || !Object.keys(observations).length ||
+    !Array.isArray(supplied) || !object(claims) || !object(submissions)) {
+  throw new Error('Expected the production desk overlay from the archived Worker. The existing snapshot was kept.');
+}
+writeFileSync(target, JSON.stringify({ archive_snapshot_date: cutoverDate, observations, supplied, claims, submissions }) + '\n');
+console.log(`Desk snapshot ${cutoverDate}: ${Object.keys(observations).length} observations, ${supplied.length} enrolled, ${Object.keys(claims).length} claims.`);

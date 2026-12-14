@@ -16,7 +16,7 @@ export function getStaticPaths() {
 const data = assembleDesk(meta, Astro.params.desk, applyOverlay(Astro.params.desk, Astro.props.entries, overlay));
 const entries = data.entries;
 const config = meta.desks.find(d => d.slug === Astro.params.desk);
-const canonical = data.desk.url;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const cities = [...new Set(entries.map(e => e.city))].sort();
 const sections = data.desk.categories
   .map(c => ({ ...c, entries: entries.filter(e => e.category === c.id) }))
@@ -37,7 +37,7 @@ const schema = {
       '@type': 'ListItem',
       position: i + 1,
       name: e.name,
-      ...(e.official_contact.url ? { url: e.official_contact.url } : {}),
+      url: new URL(new URL(e.profile_url).pathname, Astro.site).href,
     })),
   },
 };
@@ -53,24 +53,24 @@ const schema = {
       <p class="desk-eyebrow">{config.title} desk</p>
       <h1>{config.headline}</h1>
       <p class="desk-lede">{config.description}</p>
-      <p class="desk-count">{data.counts.records} maintained records. Participation: {data.counts.submitted} enrolled, {data.counts.verified} verified by the business</p>
+      <p class="desk-count">{data.counts.records} historical records. Participation at the time: {data.counts.submitted} enrolled, {data.counts.verified} verified by the business</p>
     </div>
   </header>
 
   <main class="desk-wrap desk-main">
     <section class="desk-terms" aria-labelledby="coverage-title">
       <div>
-        <h2 id="coverage-title">What this desk covers</h2>
-        <p>{config.scope} Coverage is {coverageCities.join(', ')}. {meta.coverage.anchors_only} It does not actively cover {meta.coverage.not_covered.slice(0, 4).join(', ')} or other communities.</p>
-        <p>{meta.coverage.rule} AICV maintains up to {meta.network_cap.toLocaleString('en-US')} records across its desks.</p>
+        <h2 id="coverage-title">What this desk covered</h2>
+        <p>{config.scope} Coverage was {coverageCities.join(', ')}. {meta.coverage.anchors_only} It did not cover {meta.coverage.not_covered.slice(0, 4).join(', ')} or other communities.</p>
+
       </div>
       <div>
         <h2>How to read a record</h2>
         <p><strong>Observed by AICV</strong> means public facts AICV recorded on the date shown. The business has not confirmed them, and a business may have changed since.</p>
         <p><strong>Submitted information, identity unconfirmed</strong> means someone submitted it for the business, and AICV has not confirmed who. It never replaces a sourced field. <strong>Verified by the business</strong> means the owner approved the record and an ownership check cleared.</p>
-        <p>AICV checks official websites on a schedule to see whether they answer and whether they changed. Those checks do not update hours, addresses, services or capacities, so each fact keeps the date it was recorded.</p>
+        <p>AICV recorded whether the official website answered during past checks. The date of each fact remains separate from the website check.</p>
         <p>AICV does not check live availability, quote prices, take bookings or take payments. Contact each business through its official site or phone number.</p>
-        <p>Your business here, or missing? <a href="/desks/join/">Check eligibility</a> or open your record to suggest a correction. <a href="/terms/#desks">How records work</a>.</p>
+        <p><a href="/contact/">Request a correction or removal</a>. <a href="/terms/#desks">How records work</a>.</p>
       </div>
     </section>
 

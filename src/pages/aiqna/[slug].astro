@@ -1,4 +1,5 @@
 ---
+import ArchiveNotice from '../../components/ArchiveNotice.astro';
 import '../../styles/palette.css';
 import { getCollection, render } from 'astro:content';
 
@@ -250,6 +251,7 @@ const cloudSize: Record<string, string> = { xl: '32px', lg: '24px', md: '18px', 
 </head>
 
 <body>
+<ArchiveNotice />
 
 <main class="wrap">
 

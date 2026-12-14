@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Footer from '../components/Footer.astro';
+import CommercialNav from '../components/CommercialNav.astro';
 import pageDates from '../data/page-dates.json';
 import pricing from '../data/pricing.json';
 
@@ -57,8 +58,7 @@ const schema = {
           price: setup.onetime.toFixed(2),
           priceCurrency: 'USD',
           description: setup.llms,
-          url: canonicalUrl + '#aicv-setup',
-          availability: 'https://schema.org/InStock'
+          url: canonicalUrl + '#aicv-setup'
         }
       ]
     },
@@ -75,17 +75,7 @@ const schema = {
 ---
 
 <Base title={title} description={description} canonicalUrl={canonicalUrl} schema={schema}>
-  <nav class="bh-nav" aria-label="Primary navigation">
-    <a href="/" class="bh-brand" aria-label="AICV homepage">
-      <span class="bh-mark">AICV</span>
-      <span class="bh-brand-type"><strong>AI Coachella Valley</strong><small>Intelligence Network · Coachella Valley</small></span>
-    </a>
-    <div class="bh-nav-links">
-      <a href="/about/">About</a>
-      <a href="/briefs/">Briefs</a>
-      <a href="/get-agent-ready/">Get Agent Ready</a>
-    </div>
-  </nav>
+  <CommercialNav />
 
   <main id="main">
     <header class="bh-hero">
@@ -199,7 +189,7 @@ const schema = {
           </details>
           <details>
             <summary>Is this the same as AICV's Get Agent Ready?</summary>
-            <p>No. They are separate services and separate purchases, and neither includes the other. Business Hub setup works inside OpenAI's ChatGPT. <a href="/get-agent-ready/">Get Agent Ready</a> is AICV's service for publishing an agent-readable business profile on AICV's own network.</p>
+            <p>No. They are separate services. Business Hub setup focuses on your eligible profile in ChatGPT. Business Hub setup works inside OpenAI's ChatGPT. <a href="/get-agent-ready/">Get Agent Ready</a> is AICV’s website readability check and business information assistance.</p>
           </details>
         </div>
       </div>

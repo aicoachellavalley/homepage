@@ -11,6 +11,7 @@
   --border-subtle: #DEDFD7;
   --ink-muted: #464A40;
   --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-serif: 'EB Garamond', Georgia, serif;
 
   /* Semantic aliases shared by the existing templates. */
   --accent: var(--sage);
