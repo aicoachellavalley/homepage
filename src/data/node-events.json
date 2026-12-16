@@ -6,7 +6,9 @@
     "endDate": "2027-03-02T23:59:59-08:00",
     "eventStatus": "https://schema.org/EventScheduled",
     "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-    "url": "https://www.cvgivingday.org/",
+    "url": "https://www.cvgiving.org/",
+    "locationUrl": "https://www.cvgivingday.org/",
+    "description": "Desert Community Foundation and California Bank & Trust co-founded CV Giving Day. The foundation operates the campaign. The bank is its Founding Sponsor. RAP Foundation/NPO Centric is a long-standing sponsor and nonprofit capacity-building partner. One Valley Foundation presents Community Night. Amazon is a corporate sponsor and KESQ is a media partner. Early giving opens February 2, 2027. Community Night on February 3 has $22,500 in confirmed awards. Nonprofit registration closes February 23. CV Giving Day is March 2, 2027. CV Giving Day has raised more than $3 million since 2023. In 2026, 173 nonprofits participated and 149 received donations. Use cvgiving.org for information and nonprofit discovery. Use cvgivingday.org for donations and registration.",
     "organizer": { "name": "Desert Community Foundation", "url": "https://www.desertfoundation.org" },
     "sponsor": { "name": "California Bank & Trust", "url": "https://www.calbanktrust.com" },
     "sources": [
