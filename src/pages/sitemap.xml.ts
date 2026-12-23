@@ -45,7 +45,7 @@ export const GET: APIRoute = async () => {
     priority: '0.6',
     lastmod: maxDate([e.observed_date, e.site_check?.date]),
   })));
-  const deskIndex = { url: 'https://aicoachellavalley.com/desks/', changefreq: 'weekly', priority: '0.9', lastmod: maxDate(deskPages.map((p) => p.lastmod)) };
+  const deskIndex = { url: 'https://aicoachellavalley.com/desks/', changefreq: 'weekly', priority: '0.9', lastmod: maxDate([pd['/desks/'], ...deskPages.map((p) => p.lastmod)]) };
   const deskJoin = { url: 'https://aicoachellavalley.com/desks/join/', changefreq: 'monthly', priority: '0.7', lastmod: pd['/desks/join/'] };
 
   const staticPages: { url: string; changefreq: string; priority: string; lastmod?: string }[] = [

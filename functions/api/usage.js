@@ -1,8 +1,12 @@
-const allowedEvents = new Set(['official_action_opened', 'decision_answer_viewed', 'assistant_setup_opened']);
+const conversions = new Set([
+  'agent_preview_completed', 'business_hub_email_clicked', 'consulting_email_clicked',
+  'agent_ready_email_clicked', 'schedule_clicked',
+]);
+const allowedEvents = new Set([...conversions, 'official_action_opened', 'decision_answer_viewed', 'assistant_setup_opened']);
 
 // Operational events only. Never accept a query, identity, business, URL or
 // arbitrary payload. Hosting access logs are outside this application's scope.
-export async function onRequest({ request }) {
+export async function onRequest({ request, env }) {
   if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });
   const origin = request.headers.get('Origin');
   if (origin && origin !== new URL(request.url).origin) return new Response(null, { status: 403 });
@@ -24,6 +28,15 @@ export async function onRequest({ request }) {
   try { payload = JSON.parse(new TextDecoder().decode(bytes)); }
   catch { return new Response(null, { status: 400 }); }
   if (!payload || Object.keys(payload).length !== 1 || !allowedEvents.has(payload.event)) return new Response(null, { status: 400 });
+  if (conversions.has(payload.event)) {
+    if (origin !== new URL(request.url).origin) return new Response(null, { status: 403 });
+    if (request.headers.get('Sec-GPC') === '1' || request.headers.get('DNT') === '1') return new Response(null, {status:204});
+    // Optional Analytics Engine sink. Operational logging works independently.
+    if (env?.AICV_CONVERSIONS && new URL(request.url).hostname === 'aicoachellavalley.com') {
+      try { env.AICV_CONVERSIONS.writeDataPoint({ blobs: [payload.event], doubles: [1] }); }
+      catch { console.warn('Conversion dataset unavailable'); }
+    }
+  }
   console.info(JSON.stringify({ event: payload.event, transport: 'website' }));
   return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
 }

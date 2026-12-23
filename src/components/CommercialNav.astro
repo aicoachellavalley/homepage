@@ -1,7 +1,6 @@
 ---
 const links = [
   ['/#services', 'Services'],
-  ['/#agent-visibility', 'Agent Visibility'],
   ['/about/', 'About'],
   ['/contact/', 'Contact'],
 ];
@@ -16,6 +15,11 @@ const links = [
     </div>
   </nav>
 </header>
+
+<script>
+  import { installConversions } from '../scripts/conversions.js';
+  installConversions(document);
+</script>
 
 <style>
   .commercial-header { border-bottom: 1px solid color-mix(in srgb, var(--olive) 20%, transparent); background: var(--ivory); }

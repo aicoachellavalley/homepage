@@ -36,6 +36,7 @@ const schema = {
     <section class="home-hero">
       <p class="home-kicker">AI Coachella Valley</p>
       <h1>Your future customers will have AI assistants.<br /><em>Is your business ready?</em></h1>
+      <p class="home-intro">We help Coachella Valley businesses get found by AI assistants, keep their information accurate and put practical AI tools to work.</p>
       <p class="home-principles">Accuracy. Accessibility. Assistance.</p>
     </section>
 
@@ -62,14 +63,6 @@ const schema = {
         <a class="home-contact" href="/contact/#consulting">Talk with us <span aria-hidden="true">→</span></a>
       </article>
     </section>
-
-    <section class="home-report" id="agent-visibility">
-      <p class="home-kicker">Our original research</p>
-      <h2>The Agent Visibility Report</h2>
-      <p>Who are AI assistants recommending in the Coachella Valley? Who are they overlooking?</p>
-      <p class="report-note">Dated samples. Independent findings. No paid placement.</p>
-      <p class="report-note">The first findings will be published after the method is validated.</p>
-    </section>
   </main>
   <Footer />
 </Base>
@@ -80,13 +73,14 @@ const schema = {
   .home-kicker { color: var(--olive); font-size: .76rem; letter-spacing: .13em; font-weight: 750; text-transform: uppercase; }
   h1 { max-width: 15.5ch; margin: .5rem 0 1rem; font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.6rem, 7.1vw, 5.9rem); line-height: .99; letter-spacing: -.045em; color: var(--charcoal); }
   h1 em { color: var(--olive); font-weight: 400; }
+  .home-intro { max-width: 54ch; font-size: clamp(1.05rem, 2vw, 1.27rem); line-height: 1.5; margin: 0 0 1rem; text-wrap: pretty; }
   .home-principles { color: var(--olive); font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 650; }
   .home-services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; scroll-margin-top: 2rem; }
   .home-service { display: flex; flex-direction: column; padding: clamp(1rem, 2.4vw, 1.65rem); min-width: 0; color: var(--charcoal); border-radius: .35rem; }
   .home-ready { background: color-mix(in srgb, var(--sage) 59%, var(--ivory)); }
   .home-hub { background: color-mix(in srgb, var(--lavender) 55%, var(--ivory)); }
   .home-consulting { background: color-mix(in srgb, var(--ochre) 48%, var(--ivory)); }
-  .home-service h2, .home-report h2 { font: 500 clamp(1.6rem, 3vw, 2.15rem)/1.08 var(--font-serif); margin: 0 0 .65rem; }
+  .home-service h2 { font: 500 clamp(1.6rem, 3vw, 2.15rem)/1.08 var(--font-serif); margin: 0 0 .65rem; }
   .home-description { margin-bottom: 1.25rem; }
   .home-service ul { list-style: none; margin-top: auto; }
   .home-service li { display: flex; justify-content: space-between; gap: .55rem; align-items: baseline; border-top: 1px solid color-mix(in srgb, var(--olive) 25%, transparent); padding: .65rem 0; }
@@ -94,8 +88,5 @@ const schema = {
   .home-service li span { display: block; color: var(--olive); font-size: .83rem; }
   .home-service li strong { white-space: nowrap; }
   .home-contact { align-self: flex-start; margin-top: auto; padding: .55rem 0; }
-  .home-report { border-top: 1px solid color-mix(in srgb, var(--olive) 27%, transparent); margin-top: clamp(2.25rem, 6vw, 4.75rem); padding-top: clamp(1.45rem, 3.5vw, 2.8rem); scroll-margin-top: 2rem; }
-  .home-report h2 { margin-top: .35rem; font-size: clamp(2rem, 4vw, 3.2rem); }
-  .report-note { color: var(--olive); font-size: .9rem; margin-top: .45rem; }
   @media (max-width: 800px) { .home-services { grid-template-columns: 1fr; } }
 </style>
