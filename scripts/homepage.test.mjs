@@ -20,16 +20,17 @@ test('homepage leads with the commercial question and three visible service choi
 
 test('primary navigation is commercial and the archive is in the footer', () => {
   assert.deepEqual([...nav.matchAll(/\['[^']+', '([^']+)'\]/g)].map(m => m[1]),
-    ['Services', 'Agent Visibility', 'About', 'Contact']);
+    ['Services', 'About', 'Contact']);
   assert.doesNotMatch(nav, /Research Archive|\/nodes|\/desks/);
   assert.match(read('../src/components/Footer.astro'), /href: '\/research-archive\/', label: 'Research Archive'/);
 });
 
-test('report is reserved without findings, a publication schedule, or a live findings link', () => {
-  assert.match(page, /<h2>The Agent Visibility Report<\/h2>/);
-  assert.doesNotMatch(page, /href="\/agent-visibility\/|Explore the latest findings|published monthly/);
-  const report = read('../src/pages/agent-visibility.astro');
-  assert.match(report, /robots="noindex, follow"/);
-  assert.match(report, /Inclusion and findings are independent of payments/);
-  assert.doesNotMatch(report, /most recommended business is|the best|every month/);
+test('commercial site explains local services and makes no public report commitment', () => {
+  assert.match(page, /We help Coachella Valley businesses get found by AI assistants/);
+  const legacy = read('../src/pages/agent-visibility.astro');
+  assert.match(legacy, /robots="noindex, follow"/);
+  assert.doesNotMatch(page + nav + legacy, /Agent Visibility Report|#agent-visibility|findings will be published/);
+  for (const content of [legacy, read('../src/pages/research-archive.astro'), read('../src/pages/desks/index.astro')]) {
+    assert.ok(content.includes('href="/get-agent-ready/#diagnostic"'));
+  }
 });

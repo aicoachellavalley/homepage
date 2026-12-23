@@ -5,8 +5,8 @@
   "/how-we-do-this/": "2026-09-30",
   "/about/": "2026-12-09",
   "/connect/": "2026-12-09",
-  "/contact/": "2026-12-09",
-  "/": "2026-12-09",
+  "/contact/": "2026-12-23",
+  "/": "2026-12-23",
   "/reports/": "2026-11-24",
   "/briefs/": "2026-11-24",
   "/terms/": "2026-12-09",
@@ -25,10 +25,11 @@
   "/reports/state-of-ai-q1-2026/": "2026-09-30",
   "/reports/state-of-ai-q2-2026/": "2026-09-30",
   "/plan-team-retreat/": "2026-11-24",
-  "/privacy/": "2026-12-09",
+  "/privacy/": "2026-12-23",
   "/choose-workspace/": "2026-11-24",
   "/action-pilot/": "2026-10-07",
+  "/desks/": "2026-12-23",
   "/desks/join/": "2026-12-01",
-  "/chatgpt-business-hub/": "2026-12-09",
-  "/research-archive/": "2026-12-09"
+  "/chatgpt-business-hub/": "2026-12-23",
+  "/research-archive/": "2026-12-23"
 }

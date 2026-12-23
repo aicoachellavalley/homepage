@@ -1,4 +1,5 @@
 ---
+import pageDates from '../../data/page-dates.json';
 import Base from '../../layouts/Base.astro';
 import Footer from '../../components/Footer.astro';
 import meta from '../../data/desks/desks.json';
@@ -24,7 +25,7 @@ const schema = {
   name: 'AICV desks',
   description,
   url: canonical,
-  dateModified: latest,
+  dateModified: [latest, pageDates['/desks/']].filter(Boolean).sort().at(-1),
   publisher: { '@id': 'https://aicoachellavalley.com/#organization' },
 };
 ---
@@ -52,6 +53,7 @@ const schema = {
         </a>
       ))}
     </div>
+    <p>Own a local business? <a href="/get-agent-ready/#diagnostic">Check your website with Agent Preview</a> for a current reading.</p>
     <p><a href="/contact/">Request a correction or removal</a>.</p>
   </main>
   <Footer />
