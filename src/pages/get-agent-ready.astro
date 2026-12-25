@@ -45,7 +45,7 @@ const schemaGraph = {
     <div class="gr-hero">
       <div class="gr-eyebrow">Accuracy and accessibility</div>
       <h1 class="gr-h1">Get agent ready.</h1>
-      <p class="gr-sub">Can AI read your website and get your business right?</p>
+      <p class="gr-sub">Can AI read your website, get your business right, and keep up when things change?</p>
       <p class="gr-lead">Start with a free page check and practical DIY suggestions. If you find a problem, talk with us about fixing it.</p>
       <div class="gr-stats">
         <span class="gr-stat">Established 2025</span>
@@ -115,6 +115,11 @@ const schemaGraph = {
       <li>Make up to three agreed website corrections within two hours of website work, where feasible and authorized.</li>
       <li>Repeat the same checks once and share a before-and-after assessment.</li>
     </ul>
+    <details class="cv-intel-example">
+      <summary>We tested this on our own website.</summary>
+      <p>When we tested CV-Intel across four AI platforms, we discovered that even when our website was accessible and up to date, one assistant was still returning older information.</p>
+      <p>Imagine that happening with your business hours, pricing or availability.</p>
+    </details>
     <p><a href={assistedContact.pathname + assistedContact.hash}>Discuss your business →</a></p>
     <p><a href="/terms/#agent-ready">Support and terms for previous Agent Ready purchases</a></p>
   </div>
@@ -122,6 +127,9 @@ const schemaGraph = {
 
 <style>
   .assisted-scope { margin: 1rem 0; padding-inline-start: 1.3rem; max-width: 65ch; }
+  .cv-intel-example { max-width: 65ch; margin-bottom: 1rem; line-height: 1.6; }
+  .cv-intel-example summary { cursor: pointer; font-weight: 600; padding: .75rem 0; }
+  .cv-intel-example summary:focus-visible { outline: 2px solid var(--pine-dark); outline-offset: 3px; }
   #tiers p + p { margin-top: .7rem; }
   #tiers a { color: var(--olive); text-underline-offset: .2em; }
 </style>
@@ -2398,7 +2406,7 @@ const schemaGraph = {
     clearBusinessMatch();
     if (event && event.preventDefault) event.preventDefault();
     const url = norm(document.getElementById('urlInput').value);
-    if (!url) { showErr('Please enter a valid website address, like yourrestaurant.com'); return; }
+    if (!url) { showErr('Please enter a valid website address, like yourbusiness.com'); return; }
 
     document.getElementById('aioErr').classList.remove('on');
     document.getElementById('aioResults').classList.remove('on');
