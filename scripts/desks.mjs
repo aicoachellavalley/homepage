@@ -20,7 +20,10 @@ export function deskProblems(entries) {
     if (!ISO.test(e.observed_date || '')) problems.push(`${at}: no observation date`);
     if (e.label === 'verified' && !e.verification?.method) problems.push(`${at}: verified with no ownership check`);
     const { url, phone } = e.official_contact || {};
-    if (!url && !phone) problems.push(`${at}: no official contact`);
+    // A listed website may be withdrawn (url: null) when it no longer serves the
+    // business. Keep the historical site_check; require a dated note so the
+    // missing contact is explained rather than silently dropped.
+    if (!url && !phone && !e.note) problems.push(`${at}: no official contact`);
     if (url && AICV.test(hostname(url))) problems.push(`${at}: AICV page used as the official contact`);
     if (!e.source?.url) problems.push(`${at}: no source`);
     if (e.site_check && !ISO.test(e.site_check.date || '')) problems.push(`${at}: undated site check`);

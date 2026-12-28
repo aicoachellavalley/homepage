@@ -1850,8 +1850,9 @@
    "label": "observed",
    "label_text": "Observed by AICV",
    "observed_date": "2026-07-06",
+   "note": "The listed website showed a parked-domain page when checked December 25, 2026.",
    "official_contact": {
-    "url": "https://laquintapilates.com/",
+    "url": null,
     "phone": null
    },
    "source": {
