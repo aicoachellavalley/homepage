@@ -24,6 +24,7 @@ test('the rule rejects each kind of untrue or incomplete record', () => {
     [{ label: 'trusted' }, 'unknown label'],
     [{ label: 'verified' }, 'verified with no ownership check'],
     [{ official_contact: {} }, 'no official contact'],
+    [{ official_contact: { url: null, phone: null } }, 'no official contact'],
     [{ official_contact: { url: 'https://aicoachellavalley.com/nodes/x/' } }, 'AICV page used as the official contact'],
     [{ source: {} }, 'no source'],
     [{ ai_chat: ['intercom'] }, 'internal field ai_chat'],
@@ -31,6 +32,20 @@ test('the rule rejects each kind of untrue or incomplete record', () => {
   for (const [change, message] of cases) {
     assert.ok(deskProblems([{ ...good, ...change }]).some(p => p.includes(message)), message);
   }
+});
+
+test('a withdrawn official website may be null when a dated note explains it', () => {
+  const withdrawn = { ...good, official_contact: { url: null, phone: null }, note: 'The listed website showed a parked-domain page when checked December 25, 2026.' };
+  assert.deepEqual(deskProblems([withdrawn]), []);
+  const pilates = read('../src/data/desks/wellness-health.entries.json').entries.find(e => e.id === 'la-quinta-pilates-la-quinta');
+  assert.equal(pilates.official_contact.url, null);
+  assert.equal(pilates.note, 'The listed website showed a parked-domain page when checked December 25, 2026.');
+  assert.equal(pilates.site_check.date, '2026-10-31');
+  assert.equal(pilates.site_check.result, 'answered');
+  const recordPage = readFileSync(new URL('../src/pages/desks/[desk]/[record].astro', import.meta.url), 'utf8');
+  const deskPage = readFileSync(new URL('../src/pages/desks/[desk].astro', import.meta.url), 'utf8');
+  assert.match(recordPage, /e\.official_contact\.url \|\| e\.official_contact\.phone/);
+  assert.match(deskPage, /e\.official_contact\.url \|\| e\.official_contact\.phone/);
 });
 
 test('every published record on all three desks passes the rule', () => {

@@ -3486,7 +3486,9 @@
           "label": "Explicit corporate and exclusive use",
           "url": "https://venueten.com/corporate-retreats",
           "checked_at": "2026-10-07",
-          "quality": "Official operator"
+          "quality": "Official operator",
+          "historical": true,
+          "redirected": true
         },
         {
           "label": "Current lodging footprint and location",
@@ -3498,25 +3500,31 @@
           "label": "Published capacities and policies",
           "url": "https://venueten.com/faqs/",
           "checked_at": "2026-10-07",
-          "quality": "Official operator"
+          "quality": "Official operator",
+          "historical": true,
+          "redirected": true
         },
         {
           "label": "Guest house configuration/stairs",
           "url": "https://venueten.com/vacation-rentals/casa-de-lujo",
           "checked_at": "2026-10-07",
-          "quality": "Official operator"
+          "quality": "Official operator",
+          "historical": true,
+          "redirected": true
         },
         {
           "label": "Official inquiry form",
           "url": "https://venueten.com/contact",
           "checked_at": "2026-10-07",
-          "quality": "Official operator"
+          "quality": "Official operator",
+          "historical": true,
+          "redirected": true
         }
       ],
       "source_checked_at": "2026-10-07",
       "node_source": null,
       "node_last_updated": null,
-      "action_url": "https://venueten.com/contact",
+      "action_url": "https://venueten.com/contact-us",
       "action_label": "Official retreat inquiry",
       "action_kind": "inquiry",
       "phone": "+1 (442) 394-0133",

@@ -95,7 +95,7 @@ const COMMUNITIES = [
           </div>
         </div>
         <div class="foot-geo">
-          <div class="foot-cities-label">Nine incorporated cities</div>
+          <div class="foot-cities-label">Coachella Valley cities</div>
           <div class="foot-cities">
             {INCORPORATED.map((c, i) => (
               <><span class="foot-city">{c}</span>{i < INCORPORATED.length - 1 && <span class="foot-sep">·</span>}</>
@@ -113,7 +113,7 @@ const COMMUNITIES = [
     <div class="foot-bottom">
       <div class="foot-copy">
         {variant !== 'full' && <div class="foot-tagline">Built for agents. Powered by humans.</div>}
-        © 2026 AICV · A product and service of SunshineFM LLC · <a href="mailto:sat@aicv.co">sat@aicv.co</a><slot />
+        © {new Date().getFullYear()} AICV · A product and service of SunshineFM LLC · <a href="mailto:sat@aicv.co">sat@aicv.co</a><slot />
       </div>
       <div class="foot-links">
         {nav.map((l) => <a href={l.href}>{l.label}</a>)}

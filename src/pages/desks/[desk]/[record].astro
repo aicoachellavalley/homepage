@@ -40,10 +40,12 @@ const schema = {
     {e.note && <p><strong>{e.note}</strong></p>}
     {e.description && <p>{e.description}</p>}
     {e.facts.length > 0 && <ul>{e.facts.map(f => <li>{f}</li>)}</ul>}
-    <p class="rec-contact">
-      {e.official_contact.url && <a href={e.official_contact.url} rel="nofollow noopener">{hostname(e.official_contact.url)} →</a>}
-      {e.official_contact.phone && <span>{e.official_contact.phone}</span>}
-    </p>
+    {(e.official_contact.url || e.official_contact.phone) && (
+      <p class="rec-contact">
+        {e.official_contact.url && <a href={e.official_contact.url} rel="nofollow noopener">{hostname(e.official_contact.url)} →</a>}
+        {e.official_contact.phone && <span>{e.official_contact.phone}</span>}
+      </p>
+    )}
     <p class="rec-source">
       Source: {sourceHref(e.source.url) ? <a href={sourceHref(e.source.url)}>{e.source.name}</a> : e.source.name}.
       {e.site_check?.result === 'blocked' && <> Official site blocked AICV's check on {formatDate(e.site_check.date)}.</>}

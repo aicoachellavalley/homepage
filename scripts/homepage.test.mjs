@@ -23,6 +23,9 @@ test('primary navigation is commercial and the archive is in the footer', () => 
     ['Services', 'About', 'Contact']);
   assert.doesNotMatch(nav, /Research Archive|\/nodes|\/desks/);
   assert.match(read('../src/components/Footer.astro'), /href: '\/research-archive\/', label: 'Research Archive'/);
+  assert.match(read('../src/components/Footer.astro'), /foot-cities-label">Coachella Valley cities/);
+  assert.match(read('../src/components/Footer.astro'), /© \{new Date\(\)\.getFullYear\(\)\} AICV/);
+  assert.doesNotMatch(read('../src/components/Footer.astro'), /foot-cities-label">Nine incorporated cities/);
 });
 
 test('commercial site explains local services and makes no public report commitment', () => {
