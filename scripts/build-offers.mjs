@@ -1,5 +1,5 @@
 // One machine-readable list of what AICV sells, from the same source as the pages.
-// Three service lines, five offers (src/data/pricing.json). Every offer names its
+// Two service lines, four offers (src/data/pricing.json). Every offer names its
 // line and kind so a free self-serve option can never be read as a paid service,
 // and the two $500 services can never be read as one purchase.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -8,7 +8,6 @@ const offers = [...tiers, ...businessHub].map(t => ({
   id: t.id, line: t.line, kind: t.kind, name: t.name, description: t.llms,
   price: t.kind === 'inquiry-only' ? null : t.onetime ? { amount: t.onetime, currency: 'USD', cadence: 'one-time' } : (t.kind === 'free' || t.kind === 'free-self-serve' ? { amount: 0, currency: 'USD' } : null),
   ...(t.kind === 'inquiry-only' ? { status: t.status, reference_price: { amount: t.onetime, currency: 'USD', cadence: 'one-time' }, contact_url: t.contact, self_serve: false } : {}),
-  ...(t.id === 'consulting' ? { contact_url: t.url, contact_email: t.email, self_serve: false } : {}),
   ...(t.id === 'agent-preview' ? { tool_url: t.url } : {}),
   ...(t.id === 'business-hub-guide' ? { guide_url: t.url, provider_note: 'Claiming happens in OpenAI\'s Business Hub, not on AICV. AICV is not affiliated with OpenAI.' } : {}),
   ...(t.id === 'business-hub-setup' ? { contact_url: t.contact, self_serve: false, eligibility_check_first: true, refund_policy: t.refund, checkout_note: 'No public checkout. AICV confirms the business can claim a listing before sending a payment request. The owner must complete OpenAI\'s verification personally.' } : {}),

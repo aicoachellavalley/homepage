@@ -10,6 +10,11 @@ export function installConversions(doc) {
     }).catch(() => {});
   }
   doc.addEventListener('aicv:diagnostic-complete', () => record('agent_preview_completed'));
+  doc.addEventListener('submit', e => {
+    if (!e.isTrusted) return;
+    const action = e.target?.dataset?.conversion;
+    if (action === 'agent_ready_email_clicked' || action === 'business_hub_email_clicked') record(action);
+  });
   doc.addEventListener('click', e => {
     if (e.defaultPrevented || !e.isTrusted) return;
     const action = e.target?.closest?.('a[data-conversion]')?.dataset.conversion;

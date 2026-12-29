@@ -5,7 +5,7 @@ commercial AI services site and preserved Research Archive. Astro v7, deployed o
 
 ## What this serves
 
-AICV helps Coachella Valley businesses prepare for AI assistants and agents. The site offers the free Agent Preview diagnostic, ChatGPT Business Hub setup and individually scoped consulting. The commercial service catalog lives in `src/data/pricing.json`. Dated regional evidence remains available at `/research-archive/`.
+AICV helps Coachella Valley businesses prepare for AI assistants and agents. The site offers two services: Agent Ready (free Agent Preview or $500 one-time assisted implementation) and ChatGPT Business Hub (free self-serve guidance or $500 one-time setup after eligibility confirmation). The commercial service catalog lives in `src/data/pricing.json`. Dated regional evidence remains available at `/research-archive/`.
 
 ## Stack
 

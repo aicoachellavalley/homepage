@@ -26,7 +26,7 @@ export const GET: APIRoute = () => {
     '',
     '- [Commercial service data](https://aicoachellavalley.com/offers.json)',
     '- [About and ownership](https://aicoachellavalley.com/about/)',
-    '- [Contact and consulting](https://aicoachellavalley.com/contact/)',
+    '- [Contact and service requests](https://aicoachellavalley.com/contact/)',
     '- [Terms](https://aicoachellavalley.com/terms/) and [privacy](https://aicoachellavalley.com/privacy/)',
     '',
     '## Research Archive',

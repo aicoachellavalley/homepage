@@ -6,15 +6,17 @@ const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const page = read('../src/pages/index.astro');
 const nav = read('../src/components/CommercialNav.astro');
 
-test('homepage leads with the commercial question and three visible service choices', () => {
+test('homepage leads with the commercial question and two visible service choices', () => {
   assert.match(page, /Your future customers will have AI assistants\./);
   assert.match(page, /Is your business ready\?/);
   assert.match(page, /Accuracy\. Accessibility\. Assistance\./);
-  assert.equal([...page.matchAll(/<article class="home-service /g)].length, 3);
-  for (const label of ['Get Agent Ready', 'Your Business in ChatGPT', 'consulting.name']) assert.ok(page.includes(label));
+  assert.equal([...page.matchAll(/<article class="home-service /g)].length, 2);
+  for (const label of ['Get Agent Ready', 'ChatGPT Business Hub']) assert.ok(page.includes(label));
   assert.match(page, /href="\/get-agent-ready\/#diagnostic"/);
   assert.match(page, /href="\/chatgpt-business-hub\/#aicv-setup"/);
-  assert.match(page, /href="\/contact\/#consulting"/);
+  assert.match(page, /href="\/contact\/#agent-ready"/);
+  assert.match(page, /href="\/contact\/#business-hub"/);
+  assert.doesNotMatch(page, /consulting|home-consulting/i);
   assert.doesNotMatch(page, /Stripe|<form|onclick=|\bAmy\b|PreShift|Team Retreat/);
 });
 

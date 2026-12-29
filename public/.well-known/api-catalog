@@ -26,7 +26,7 @@
         {
           "href": "https://aicoachellavalley.com/contact/",
           "type": "text/html",
-          "title": "Current commercial service — Consulting and inquiry"
+          "title": "General contact and service requests"
         },
         {
           "href": "https://aicoachellavalley.com/llms-full.txt",
@@ -108,7 +108,7 @@
         {
           "href": "https://aicoachellavalley.com/offers.json",
           "type": "application/json",
-          "title": "SunshineFM LLC services: Get Agent Ready, ChatGPT Business Hub, Consulting & Custom Assistance"
+          "title": "SunshineFM LLC services: Get Agent Ready, ChatGPT Business Hub"
         }
       ],
       "service-meta": [
