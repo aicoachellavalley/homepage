@@ -36,5 +36,6 @@ Sitemap: https://aicoachellavalley.com/sitemap.xml
 Sitemap: https://aicoachellavalley.com/sitemap-index.xml
 
 # AI Agent Resources
-# Machine-readable intelligence layer: https://aicoachellavalley.com/llms.txt
-# Full content export: https://aicoachellavalley.com/llms-full.txt
+# Current commercial services and archive guide: https://aicoachellavalley.com/llms.txt
+# Current commercial service data: https://aicoachellavalley.com/offers.json
+# Historical research text export: https://aicoachellavalley.com/llms-full.txt

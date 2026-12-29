@@ -9,7 +9,7 @@ import Base from '../layouts/Base.astro';
 const [preview, assisted] = pricing.tiers;
 const assistedContact = new URL(assisted.contact);
 const pageTitle = 'Get Agent Ready | AI Coachella Valley';
-const pageDescription = 'See what AI can read and understand about your business with Agent Preview, and explore help correcting business information on your website.';
+const pageDescription = 'Check what AI can read about your business, verify accuracy and information freshness, and get help correcting your website.';
 const canonicalUrl = org.url + 'get-agent-ready/';
 const faq = [
   { q: 'Does Agent Preview verify business facts?', a: 'Agent Preview reads one public web page. It reports content clarity and observable access signals. A factual accuracy review needs an owner-confirmed reference and dated samples of what assistants actually say.' },
@@ -24,6 +24,8 @@ const schemaGraph = {
       "description": pageDescription, dateModified: pageDates['/get-agent-ready/'], about: { "@id": org.url + "#organization" } },
     { "@type": "Service", "@id": canonicalUrl + "#service-preview", name: preview.name, description: preview.llms,
       provider: { "@id": org.url + "#organization" }, offers: { "@type": "Offer", price: preview.onetime, priceCurrency: "USD", url: preview.url } },
+    { "@type": "Service", "@id": canonicalUrl + "#service-assisted", name: assisted.name, description: assisted.llms,
+      provider: { "@id": org.url + "#organization" }, url: assisted.contact },
     { "@type": "FAQPage", "@id": canonicalUrl + "#faq",
       "mainEntity": faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ],
@@ -111,7 +113,7 @@ const schemaGraph = {
     <p>{assisted.price_main} for one location and one website you control. We agree on the scope before accepting payment.</p>
     <ul class="assisted-scope">
       <li>Review up to five factual prompts per accessible assistant, including Google AI Mode and ChatGPT where available.</li>
-      <li>Identify discrepancies and accessibility issues, then confirm the facts with you.</li>
+      <li>Identify outdated or inaccurate information and accessibility issues, then confirm the facts with you.</li>
       <li>Make up to three agreed website corrections within two hours of website work, where feasible and authorized.</li>
       <li>Repeat the same checks once and share a before-and-after assessment.</li>
     </ul>

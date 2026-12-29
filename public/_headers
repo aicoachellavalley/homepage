@@ -4,6 +4,7 @@
 # llms-full-txt are emerging conventions pending IANA registration.
 /
   Link: </llms.txt>; rel="llms-txt", </llms-full.txt>; rel="llms-full-txt"
+  Link: </offers.json>; rel="describedby"; type="application/json"
   Link: </.well-known/mcp/server-card.json>; rel="describedby"; type="application/json"
   Link: </.well-known/api-catalog>; rel="api-catalog"
   Link: </sitemap.xml>; rel="sitemap"; type="application/xml"

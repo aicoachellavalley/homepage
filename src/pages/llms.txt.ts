@@ -16,6 +16,8 @@ export const GET: APIRoute = () => {
     '',
     '## Current commercial services',
     '',
+    'Commercial service information revised: ' + pricing.updated + '. Use these current service pages and offers.json for AICV services; the historical material below does not establish current offers.',
+    '',
     ...pricing.lines.flatMap(line => [
       '- [' + line.name + '](' + line.page + ')',
       ...offers.filter(item => item.line === line.id).map(item =>
