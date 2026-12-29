@@ -18,7 +18,7 @@ test('free diagnostic remains available before the proposal and states its limit
 });
 
 test('revised assisted implementation is scoped and has no payment destination or Offer schema', () => {
-  assert.deepEqual(tiers.map(tier => tier.id), ['agent-preview', 'agent-ready', 'consulting']);
+  assert.deepEqual(tiers.map(tier => tier.id), ['agent-preview', 'agent-ready']);
   const assisted = tiers[1];
   assert.equal(assisted.kind, 'inquiry-only');
   assert.equal(assisted.status, 'inquiry');
@@ -43,7 +43,10 @@ test('Business Hub still confirms eligibility and preserves verification and ref
   assert.equal(guide.onetime, 0);
   assert.equal(setup.onetime, 500);
   assert.equal(setup.eligibility_check_first, true);
-  assert.match(setup.contact, /^mailto:/);
+  assert.equal(setup.contact, "https://aicoachellavalley.com/contact/#business-hub");
+  assert.equal(setup.kind, "inquiry-only");
+  assert.equal(setup.status, "inquiry");
+  assert.equal(setup.url, null);
   assert.match(setup.refund, /full refund/);
   const hub = read('../src/pages/chatgpt-business-hub.astro');
   assert.match(hub, /verify it yourself/);

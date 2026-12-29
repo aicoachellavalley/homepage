@@ -1,0 +1,50 @@
+---
+interface Props {
+  kind: 'agent-ready' | 'business-hub';
+  price: string;
+}
+const { kind, price } = Astro.props;
+const isHub = kind === 'business-hub';
+const subject = isHub ? 'ChatGPT Business Hub setup request' : 'Agent Ready request';
+const fallbackBody = ['Business:', 'Website:', 'City/location:', 'Contact email:',
+  isHub ? 'Can you claim your listing? Yes / No / Unsure' : 'Information to check (optional):'].join('\n');
+const fallback = 'mailto:sat@aicv.co?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(fallbackBody);
+---
+<section id={kind} class="service-intake" aria-labelledby={kind + '-heading'}>
+  <h2 id={kind + '-heading'}>{isHub ? 'ChatGPT Business Hub setup' : 'Agent Ready assistance'} · {price} one-time</h2>
+  <p>{isHub ? 'We confirm that you can claim your listing before you pay.' : 'We agree the scope for one location and one website you control before you pay.'} <a href={isHub ? '/chatgpt-business-hub/#aicv-setup' : '/get-agent-ready/#tiers'}>What’s included</a>.</p>
+  <form hidden data-service-intake={kind} method="post" data-conversion={isHub ? 'business_hub_email_clicked' : 'agent_ready_email_clicked'}>
+    <fieldset disabled>
+      <div class="intake-fields">
+        <label>Business name<input name="business" required maxlength="120" autocomplete="organization" /></label>
+        <label>Website<input name="website" type="url" placeholder="https://..." required maxlength="300" autocomplete="url" /></label>
+        <label>City or location<input name="city" required maxlength="120" autocomplete="address-level2" /></label>
+        <label>Your email<input name="email" type="email" required maxlength="180" autocomplete="email" /></label>
+      </div>
+      {isHub ?
+        <label>Can you claim your listing in <a href="https://chatgpt.com/business-hub" target="_blank" rel="noopener noreferrer">Business Hub</a>?
+          <select name="eligibility" required><option value="">Choose one</option><option>Yes</option><option>No</option><option>Not sure</option></select>
+        </label> :
+        <label>What would you like us to check? (Optional)<textarea name="scope" rows="2" maxlength="400"></textarea></label>}
+      <button type="submit">Open email draft →</button>
+      <p class="intake-note">This opens your email app with your answers. Review the message and send it yourself. No payment is taken.</p>
+    </fieldset>
+  </form>
+  <p><a href={fallback} data-conversion={isHub ? 'business_hub_email_clicked' : 'agent_ready_email_clicked'}>Prefer to email us directly?</a></p>
+</section>
+<script>
+  import { installServiceIntakes } from '../scripts/service-intake.js';
+  installServiceIntakes(document);
+</script>
+<style>
+  .service-intake { scroll-margin-top: 1rem; }
+  form[hidden] { display: none; }
+  form { margin-top: 1rem; padding: 1rem; background: color-mix(in srgb, var(--sage) 18%, var(--ivory)); border-radius: .35rem; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .intake-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+  label { display: block; font-size: .9rem; font-weight: 650; margin-bottom: .8rem; }
+  input, select, textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; font-weight: 400; margin-top: .25rem; padding: .65rem; border: 1px solid var(--olive); border-radius: .25rem; background: var(--ivory); color: var(--charcoal); }
+  button { font: inherit; font-weight: 700; padding: .7rem 1rem; border: 0; border-radius: .25rem; background: var(--olive); color: var(--ivory); cursor: pointer; }
+  .intake-note { font-size: .85rem; margin-bottom: 0; }
+  @media (max-width: 540px) { .intake-fields { grid-template-columns: 1fr; } }
+</style>

@@ -51,16 +51,7 @@ const schema = {
       description: setup.llms,
       provider: { '@id': 'https://aicoachellavalley.com/#organization' },
       areaServed: { '@type': 'Place', name: 'Coachella Valley, California' },
-      offers: [
-        {
-          '@type': 'Offer',
-          name: `${setup.name} — ${setup.price_main}`,
-          price: setup.onetime.toFixed(2),
-          priceCurrency: 'USD',
-          description: setup.llms,
-          url: canonicalUrl + '#aicv-setup'
-        }
-      ]
+      url: setup.contact
     },
     {
       '@type': 'BreadcrumbList',
@@ -149,7 +140,7 @@ const schema = {
           <div class="bh-includes bh-excludes">
             <p class="bh-includes-heading">Not included</p>
             <ul>
-              <li>Management after launch. That is <a href="/contact/">Consulting</a>, scoped separately, or you can manage it yourself.</li>
+              <li>Management after launch. You remain in control of your profile.</li>
               <li>OpenAI's eligibility and approval decisions.</li>
               <li>Any visibility, recommendation or ranking in ChatGPT.</li>
             </ul>
@@ -158,8 +149,8 @@ const schema = {
             <div><span class="bh-price">{setup.price_amount}</span><span class="bh-price-unit">{setup.price_cadence}</span></div>
             <p>Eligibility confirmed before payment. Claiming is free from OpenAI.</p>
           </div>
-          <a class="bh-request-btn" href={setup.contact} data-conversion="business_hub_email_clicked">Email us to check eligibility <span aria-hidden="true">→</span></a>
-          <p class="bh-request-note">Email us your business name and website, and tell us whether you found your listing in Business Hub. If you can claim it, we'll reply with the scope and a payment request. Nothing is charged before then.</p>
+          <a class="bh-request-btn" href={setup.contact}>Request setup help <span aria-hidden="true">→</span></a>
+          <p class="bh-request-note">Tell us about your business in a short request. We confirm eligibility and scope before asking you to pay.</p>
           <p class="bh-request-note"><strong>Refunds.</strong> {setup.refund} Existing customer commitments are honored under their original terms.</p>
           <p class="bh-caveat">OpenAI currently offers business agents to eligible ecommerce and online-service businesses. Most local stores and restaurants are not eligible yet, so for them setup covers the claimed profile.</p>
         </div>
@@ -185,7 +176,7 @@ const schema = {
           </details>
           <details>
             <summary>What happens after launch?</summary>
-            <p>You stay the owner and can manage the profile yourself. If you'd like AICV to keep managing it, that is Consulting, scoped separately.</p>
+            <p>You stay the owner and can manage the profile yourself. Ongoing management is not included in this one-time setup.</p>
           </details>
           <details>
             <summary>Is this the same as AICV's Get Agent Ready?</summary>

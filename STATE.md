@@ -2,6 +2,10 @@
 
 > Operational state only. Strategic state lives in `aicv-playbook/STATE.md`.
 
+## 2026-12-29 — Simplify commercial service journey
+
+Base 77871c3. Two products only: Agent Ready and ChatGPT Business Hub, each free to start or $500 one-time assistance. Both paid options lead to a short local email-draft intake and require scope or eligibility confirmation before payment. No public checkout or payment integration. Legacy support, archive, routes and recovery remain unchanged.
+
 ## 2026-12-29 — Commercial agent discovery freshness
 
 Base cff2c0f. Direct HTTP verified the current commercial guide and catalog; older search extracts were stale. Updated the Agent Ready metadata, service schema (inquiry-only, no new Offer), information-freshness wording and authored date shared with the sitemap. Added the commercial catalog date and current-service discovery links; preserved historical content and URLs. Counts unchanged.

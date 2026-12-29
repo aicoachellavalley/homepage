@@ -6,7 +6,7 @@ import org from '../data/org.json';
 import pricing from '../data/pricing.json';
 import pageDates from '../data/page-dates.json';
 
-const [preview, implementation, consulting] = pricing.tiers;
+const [preview, implementation] = pricing.tiers;
 const [guide, setup] = pricing.business_hub;
 const { founder, headquarters: hq } = org;
 const aicvId = org.url + '#organization';
@@ -46,21 +46,16 @@ const schema = {
         <p class="home-description">Understand how AI sees your business and improve what it can find, read, and understand.</p>
         <ul>
           <li><div><a href="/get-agent-ready/#diagnostic">Agent Preview &amp; DIY guidance</a><span>Check one public page.</span></div><strong>{preview.price_amount}</strong></li>
-          <li><div><a href="/get-agent-ready/#tiers">Assisted implementation</a><span>Pilot. Scope agreed before payment.</span></div><strong>{implementation.price_amount}</strong></li>
+          <li><div><a href="/contact/#agent-ready">Get help</a><span>One-time. Scope agreed before payment. <a href="/get-agent-ready/#tiers">What's included</a></span></div><strong>{implementation.price_amount}</strong></li>
         </ul>
       </article>
       <article class="home-service home-hub">
-        <h2>Your Business in ChatGPT</h2>
+        <h2>ChatGPT Business Hub</h2>
         <p class="home-description">Claim and configure your eligible business through ChatGPT Business Hub.</p>
         <ul>
           <li><div><a href={guide.url}>Do it yourself</a><span>Follow OpenAI’s guide.</span></div><strong>{guide.price_amount}</strong></li>
-          <li><div><a href="/chatgpt-business-hub/#aicv-setup">Professional setup</a><span>We confirm eligibility first.</span></div><strong>{setup.price_amount}</strong></li>
+          <li><div><a href="/contact/#business-hub">Get setup help</a><span>One-time. Eligibility confirmed first. <a href="/chatgpt-business-hub/#aicv-setup">What's included</a></span></div><strong>{setup.price_amount}</strong></li>
         </ul>
-      </article>
-      <article class="home-service home-consulting">
-        <h2>{consulting.name}</h2>
-        <p class="home-description">Practical AI adoption, assistants, agents, workshops, and implementation.</p>
-        <a class="home-contact" href="/contact/#consulting">Talk with us <span aria-hidden="true">→</span></a>
       </article>
     </section>
   </main>
@@ -75,11 +70,10 @@ const schema = {
   h1 em { color: var(--olive); font-weight: 400; }
   .home-intro { max-width: 54ch; font-size: clamp(1.05rem, 2vw, 1.27rem); line-height: 1.5; margin: 0 0 1rem; text-wrap: pretty; }
   .home-principles { color: var(--olive); font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 650; }
-  .home-services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; scroll-margin-top: 2rem; }
+  .home-services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; scroll-margin-top: 2rem; }
   .home-service { display: flex; flex-direction: column; padding: clamp(1rem, 2.4vw, 1.65rem); min-width: 0; color: var(--charcoal); border-radius: .35rem; }
   .home-ready { background: color-mix(in srgb, var(--sage) 59%, var(--ivory)); }
   .home-hub { background: color-mix(in srgb, var(--lavender) 55%, var(--ivory)); }
-  .home-consulting { background: color-mix(in srgb, var(--ochre) 48%, var(--ivory)); }
   .home-service h2 { font: 500 clamp(1.6rem, 3vw, 2.15rem)/1.08 var(--font-serif); margin: 0 0 .65rem; }
   .home-description { margin-bottom: 1.25rem; }
   .home-service ul { list-style: none; margin-top: auto; }

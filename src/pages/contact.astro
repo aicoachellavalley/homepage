@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Footer from '../components/Footer.astro';
 import CommercialNav from '../components/CommercialNav.astro';
 import pricing from '../data/pricing.json';
+import ServiceIntake from '../components/ServiceIntake.astro';
 import org from '../data/org.json';
 import pageDates from '../data/page-dates.json';
 
@@ -50,21 +51,13 @@ const schema = {
     </div>
   </header>
   <main class="contact-inner contact-main">
-    <section>
-      <h2>Talk with Sat</h2>
+    <ServiceIntake kind="agent-ready" price={pricing.tiers[1].price_amount} />
+    <ServiceIntake kind="business-hub" price={pricing.business_hub[1].price_amount} />
+    <section id="consulting">
+      <h2>Other questions or existing service support?</h2>
       <p><strong>{org.founder.name}</strong>, {org.founder.jobTitle}</p>
       <p><a class="contact-email" href={`mailto:${org.email}`}>{org.email}</a></p>
-      <p>For business services, include your business name and website. For ChatGPT Business Hub setup, also tell us whether you found your listing in Business Hub; we confirm eligibility before you pay. For a correction, include the page link and the source we should check.</p>
-    </section>
-    <section id="consulting">
-      <h2>Consulting &amp; Custom Assistance</h2>
-      <p>{pricing.tiers[2].blurb}</p>
-      <p><a href={pricing.tiers[2].url} data-conversion="schedule_clicked">Schedule a conversation</a> or <a href={`mailto:${org.email}?subject=Consulting%20inquiry`} data-conversion="consulting_email_clicked">email Sat about consulting</a>.</p>
-    </section>
-    <section id="agent-ready">
-      <h2>Ask about assisted implementation</h2>
-      <p>Send your website and the detail you want to check. We’ll confirm what’s feasible and agree the work with you before accepting payment.</p>
-      <p><a data-conversion="agent_ready_email_clicked" href="mailto:sat@aicv.co?subject=Get%20Agent%20Ready%20inquiry">Email about your business</a></p>
+      <p>For a correction, include the page link and the source we should check.</p>
     </section>
     <section>
       <h2>Based in Palm Desert</h2>
