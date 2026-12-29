@@ -2,6 +2,10 @@
 
 > Operational state only. Strategic state lives in `aicv-playbook/STATE.md`.
 
+## 2026-12-29 — Commercial agent discovery freshness
+
+Base cff2c0f. Direct HTTP verified the current commercial guide and catalog; older search extracts were stale. Updated the Agent Ready metadata, service schema (inquiry-only, no new Offer), information-freshness wording and authored date shared with the sitemap. Added the commercial catalog date and current-service discovery links; preserved historical content and URLs. Counts unchanged.
+
 ## 2026-12-16 — CV Giving Day corrections
 
 Source 3c39dd6. Counts unchanged (three existing nodes and two existing briefs amended). Updated partner roles, DCF service area, registration and donation routing, 2027 dates and awards, event schema, and the distinction between 173 participants and 149 gift recipients. March 4 and June 1 briefs retain publication dates and carry correction notices. Focused build verified nodes.json, briefs.json and llms-full.txt with IndexNow disabled. Four entity tests passed.

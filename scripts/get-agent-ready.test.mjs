@@ -65,3 +65,24 @@ test('historical sales examples remain fictional, index-protected, and non-actio
   }
   assert.match(read('../public/_headers'), /\/get-agent-ready\/examples\/\*\n  X-Robots-Tag: noindex, nofollow/);
 });
+
+test('current service discovery distinguishes freshness, inquiry and historical research', () => {
+  const pricing = JSON.parse(read('../src/data/pricing.json'));
+  const dates = JSON.parse(read('../src/data/page-dates.json'));
+  assert.match(pricing.updated, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(dates['/get-agent-ready/'] >= pricing.updated);
+  assert.match(pricing.tiers[1].llms, /information freshness/);
+  assert.match(page, /Identify outdated or inaccurate information/);
+  assert.match(page, /dateModified: pageDates\['\/get-agent-ready\/'\]/);
+  assert.match(page, /"#service-assisted", name: assisted.name, description: assisted.llms/);
+  assert.match(read('../src/pages/sitemap.xml.ts'), /lastmod: pd\['\/get-agent-ready\/'\]/);
+  assert.match(read('../src/pages/llms.txt.ts'), /Commercial service information revised: ' \+ pricing.updated/);
+  assert.match(read('../public/robots.txt'), /Current commercial service data: https:\/\/aicoachellavalley.com\/offers.json/);
+  assert.match(read('../public/robots.txt'), /Historical research text export: https:\/\/aicoachellavalley.com\/llms-full.txt/);
+  assert.match(read('../public/_headers'), /<\/offers.json>; rel="describedby"/);
+  const catalog = JSON.parse(read('../public/.well-known/api-catalog')).linkset[0];
+  for (const line of pricing.lines) {
+    assert.ok(catalog['service-doc'].some(entry => entry.href === line.page && entry.title.startsWith('Current commercial service')));
+  }
+  assert.ok(catalog['service-doc'].some(entry => entry.href.endsWith('/llms-full.txt') && entry.title.startsWith('Historical research')));
+});

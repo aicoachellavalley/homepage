@@ -14,6 +14,21 @@
           "title": "Current commercial services and archive links"
         },
         {
+          "href": "https://aicoachellavalley.com/get-agent-ready/",
+          "type": "text/html",
+          "title": "Current commercial service — Agent Preview and scoped assisted implementation"
+        },
+        {
+          "href": "https://aicoachellavalley.com/chatgpt-business-hub/",
+          "type": "text/html",
+          "title": "Current commercial service — ChatGPT Business Hub guidance and setup"
+        },
+        {
+          "href": "https://aicoachellavalley.com/contact/",
+          "type": "text/html",
+          "title": "Current commercial service — Consulting and inquiry"
+        },
+        {
           "href": "https://aicoachellavalley.com/llms-full.txt",
           "type": "text/plain",
           "title": "Historical research text export"
