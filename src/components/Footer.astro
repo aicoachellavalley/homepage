@@ -113,7 +113,7 @@ const COMMUNITIES = [
     <div class="foot-bottom">
       <div class="foot-copy">
         {variant !== 'full' && <div class="foot-tagline">Built for agents. Powered by humans.</div>}
-        © {new Date().getFullYear()} AICV · A product and service of SunshineFM LLC · <a href="mailto:sat@aicv.co">sat@aicv.co</a><slot />
+        © <span data-copyright-year>{new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric' }).format(new Date())}</span> AICV · A product and service of SunshineFM LLC · <a href="mailto:sat@aicv.co">sat@aicv.co</a><slot />
       </div>
       <div class="foot-links">
         {nav.map((l) => <a href={l.href}>{l.label}</a>)}
@@ -122,6 +122,11 @@ const COMMUNITIES = [
     </div>
   </div>
 </footer>
+<script is:inline>
+  document.querySelectorAll('[data-copyright-year]').forEach((el) => {
+    el.textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric' }).format(new Date());
+  });
+</script>
 
 <style>
   /* Consolidated from the six distinct per-page blocks that preceded this file.

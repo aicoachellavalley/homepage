@@ -26,7 +26,7 @@ test('primary navigation is commercial and the archive is in the footer', () => 
   assert.doesNotMatch(nav, /Research Archive|\/nodes|\/desks/);
   assert.match(read('../src/components/Footer.astro'), /href: '\/research-archive\/', label: 'Research Archive'/);
   assert.match(read('../src/components/Footer.astro'), /foot-cities-label">Coachella Valley cities/);
-  assert.match(read('../src/components/Footer.astro'), /© \{new Date\(\)\.getFullYear\(\)\} AICV/);
+  assert.match(read('../src/components/Footer.astro'), /© <span data-copyright-year>\{new Intl\.DateTimeFormat\(.*?year: .numeric.*?\.format\(new Date\(\)\)\}<\/span> AICV/);
   assert.doesNotMatch(read('../src/components/Footer.astro'), /foot-cities-label">Nine incorporated cities/);
 });
 
